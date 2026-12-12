@@ -99,9 +99,19 @@ export function transcendIntent(n) {
 }
 
 // Pick (or switch) the branch of intent key: side 'a' | 'b'. actEnv is the action env (the game logs it).
+// The game only picks when no branch is set, so the old one is cleared first; if the new pick is refused,
+// the old branch (and its kind) is put back.
 export function chooseBranch(actEnv, key, side, kind) {
   const n = actEnv.run.nhanVat;
-  if (n.intentBranch && n.intentBranch[key]) call(BRANCH, 'clearIntentBranch', actEnv, key);
+  const had = n.intentBranch && n.intentBranch[key];
+  const hadKind = n.intentBranchKind && n.intentBranchKind[key];
+  if (had && had === side && (!kind || kind === hadKind)) return '';
+  if (had) call(BRANCH, 'clearIntentBranch', actEnv, key);
   const err = call(BRANCH, 'chooseIntentBranch', actEnv, key, side, kind);
-  return typeof err === 'string' ? err : '';
+  if (typeof err !== 'string' || !err) return '';
+  if (had) {
+    (n.intentBranch || (n.intentBranch = {}))[key] = had;
+    if (hadKind !== undefined) (n.intentBranchKind || (n.intentBranchKind = {}))[key] = hadKind;
+  }
+  return err;
 }

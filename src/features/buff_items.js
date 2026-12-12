@@ -1,4 +1,4 @@
-// 🧪 Linh bổ: one-cell tâm pháp (content/items/linh_bo.yaml), 12 kinds × every element + Vô sắc,
+// 🧪 Linh bổ: one-cell tâm pháp (content/items/linh_bo.yaml), 14 kinds × every element + Vô sắc,
 // each buffing ONE thing. Placed like thần khí: no nghịch, fully mastered, no realm requirement.
 import { getCharacter, getLiveCharacter } from '../core/helper.js';
 import { runAction } from '../core/actions.js';

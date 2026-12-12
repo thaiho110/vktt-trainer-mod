@@ -37,7 +37,7 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
 - Actions: `mod.addAction(name, (env, arg) => …)` mutate `env.run.nhanVat` and return `'khong_tick'`.
 - New item ids: `item.tien_trainer_<name>`. One invalid item is dropped by the game ("Bỏ mục …").
 - Validator: `di_bao` tag only on `pham_cap: 8`; grade 8 needs `goi_y`; other grades need uy/giá dạng in
-  0.9–1.15 and cost within 20 %; harmful effect chance ≤ 0.85; sunder/chill ratio 0.05–0.15; ≤ 2 effects;
+  0.9–1.15 and cost within 20 %; harmful effect chance ≤ 0.85; `bi_dong.vu_khi_uy.<kind>` ≤ 0.3 (any grade); sunder/chill ratio 0.05–0.15; ≤ 2 effects;
   `mark` needs a mark code and ratio ≤ 0.5; control skills need `controlChance`; multi-element `hinh` uses
   letters A, B, … in `he` order; a heart technique (`cong_phap` without `chieu`) needs `linh_luc`.
 - Vô sắc (`vo_sac`) never causes nghịch.

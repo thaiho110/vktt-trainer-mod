@@ -38,7 +38,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | 🎁 Add items (Thêm vật phẩm) | Search and add any item |
 | 🎒 Storage (Túi chứa đồ) | Equip a storage pouch |
 | 🔱 Divine artifacts (Thần khí) | Grade-8 attack / support pieces for every element and every root combination |
-| 🧪 Spirit tonics (Linh bổ) | One-cell heart techniques, 12 kinds × every element, each buffs one stat |
+| 🧪 Spirit tonics (Linh bổ) | One-cell heart techniques, 14 kinds × every element, each buffs one stat |
 | 🌊 Water/Ice treasures (Pháp bảo Thủy/Băng) | Water and ice treasures balanced for their realm |
 | 💞 NPC affinity · 💒 Offspring · ⏳ NPC lifespan | NPC helpers |
 | 🎲 Mini-games (Trò chơi nhỏ) | Go, mandarin square capturing: hints, or play to win / to lose; formation and mechanism puzzles: show the answer or auto-solve; fishing, chores, kids' games: done for you; tracking, stealth, inquiry, race: show the answer or play it; casino (opt-in): hints / win for you |

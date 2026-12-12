@@ -23,6 +23,15 @@ export const CASTS = Object.freeze({ 1: '1 mẻ', 3: '3 mẻ', 6: '6 mẻ', 12: 
 const fishTable = (q) => (q.params && Array.isArray(q.params.bang_ca) ? q.params.bang_ca : []);
 // The fish on the line now, or null: no fish here, or the fish demon (which starts a fight).
 const fishNow = (q) => fishTable(q)[q.data.fish] || null;
+// The fish demon is on the line. The game's castOf gives nothing when there is no fish (fish -2), and a
+// 'spirit' shadow for the demon (fish -1).
+const demonNow = (q) => {
+  const f = gameModule(FISHING);
+  try {
+    if (f && typeof f.castOf === 'function') { const c = f.castOf(q); return !!c && c.shadow === 'spirit'; }
+  } catch (e) { /* fall through */ }
+  return q.data.fish === -1;
+};
 
 export const fishing = {
   kind: 'fishing',
@@ -43,7 +52,7 @@ export const fishing = {
   },
   status(q, a, mode) {
     const caught = (q.data.catches || []).filter((c) => c.kept).length;
-    if (!fishNow(q)) return q.data.fish >= 0 || q.data.fish === undefined ? 'Hết cá ở chỗ này.' : 'Có vật lạ cắn câu: tự quyết định (Trainer không kéo hộ).';
+    if (!fishNow(q)) return demonNow(q) ? 'Có vật lạ cắn câu: tự quyết định (Trainer không kéo hộ).' : 'Hết cá ở chỗ này.';
     if (mode !== 'auto') return 'Đã câu ' + q.data.cast + ' mẻ, giữ ' + caught + ' con.';
     return 'Tự câu: mỗi mẻ kéo trọn vẹn · đã câu ' + q.data.cast + ' mẻ, giữ ' + caught + ' con. Đủ số mẻ thì dừng, bấm Thu cần để về.';
   },

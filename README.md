@@ -25,6 +25,7 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 
 | Bảng | Công dụng |
 | --- | --- |
+| 🪟 Cửa sổ riêng | Mở mọi bảng trong một cửa sổ trình duyệt riêng, kê cạnh game thay vì che lên game |
 | 💎 Tài nguyên | Linh thạch, cống hiến, thọ nguyên (không giới hạn, số lớn viết gọn) |
 | 📊 Chỉ số & thân thể | Cộng chỉ số, hồi phục thương thế, đặt lại số lần dùng đan |
 | ⚡ Tu luyện | Hệ số tu luyện, nhảy thẳng số năm tu vi |

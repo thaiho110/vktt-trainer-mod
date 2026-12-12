@@ -19,9 +19,11 @@ const KIT_FUNCTIONS = [
 const FLEX_ROW = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;';
 const LIST_ROW = 'display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--vien-trong,rgba(43,43,43,.18));';
 
-export function createScope() {
+// A scope can belong to another document (the separate window, see core/popout.js): children inherit it.
+export function createScope(doc) {
   let disposers = [];
   const scope = {
+    doc: doc || null,
     // Register a cleanup; returns a function that unregisters it.
     add(fn) {
       disposers.push(fn);
@@ -32,7 +34,7 @@ export function createScope() {
       return kitEl;
     },
     child() {
-      const c = createScope();
+      const c = createScope(scope.doc);
       const off = scope.add(() => c.dispose());
       const dispose = c.dispose;
       c.dispose = () => { off(); dispose(); };
@@ -81,6 +83,32 @@ function numericKeyboard(el) {
   if (input) { input.inputMode = 'numeric'; input.autocomplete = 'off'; }
 }
 
+// <select> with the kit's props ({ options: [{ value, label }], value, onChange }) and update()/destroy().
+export function nativeSelect(doc, props = {}) {
+  const wrap = doc.createElement('span');
+  wrap.className = 'mod-kit mod-kit-select tt-native-select';
+  const sel = doc.createElement('select');
+  const fill = (p) => {
+    sel.replaceChildren(...(p.options || []).map((o) => {
+      const opt = doc.createElement('option');
+      opt.value = String(o.value);
+      opt.textContent = o.label ?? String(o.value);
+      return opt;
+    }));
+    if (p.value !== undefined) sel.value = String(p.value);
+  };
+  let cur = { ...props };
+  fill(cur);
+  sel.addEventListener('change', () => {
+    const o = (cur.options || []).find((x) => String(x.value) === sel.value);
+    if (cur.onChange) cur.onChange(o ? o.value : sel.value);
+  });
+  wrap.append(sel);
+  wrap.update = (p) => { cur = { ...cur, ...p }; fill(cur); };
+  wrap.destroy = () => wrap.remove();
+  return wrap;
+}
+
 function safeRead(fn) {
   try { return fn(); } catch (e) { return undefined; }
 }
@@ -94,6 +122,9 @@ export function createUi(tt, scope) {
   KIT_FUNCTIONS.forEach((name) => {
     ui[name] = (props) => scope.track(kit[name](props));
   });
+  // In the separate window the kit's dropdown list would open in the game window: use a native select.
+  const foreign = typeof document !== 'undefined' && scope.doc && scope.doc !== document;
+  if (foreign) ui.select = (props) => nativeSelect(scope.doc, props);
 
   // ---- Plain DOM ------------------------------------------------------------
   ui.div = (style, ...kids) => {
@@ -205,7 +236,7 @@ export function createUi(tt, scope) {
 // Panel mount: (el, tt) => cleanup. The body is rebuilt when a run starts / ends.
 export function panelMount(build, { needsRun = true } = {}) {
   return function mount(el, tt) {
-    const scope = createScope();
+    const scope = createScope(el && el.ownerDocument);
     const ui = createUi(tt, scope);
     const inRun = () => !!getLiveCharacter();
     const body = ui.region((box, inner) => {

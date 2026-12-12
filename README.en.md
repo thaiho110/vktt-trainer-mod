@@ -26,6 +26,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 
 | Panel | What it does |
 | --- | --- |
+| 🪟 Separate window (Cửa sổ riêng) | Every panel in its own browser window, beside the game instead of on top of it |
 | 💎 Resources (Tài nguyên) | Spirit stones, contribution, lifespan (no limits; big numbers shortened) |
 | 📊 Stats & body (Chỉ số & thân thể) | Raise traits, heal injuries, reset pill counters |
 | ⚡ Cultivation (Tu luyện) | Cultivation multiplier, jump years of cultivation |

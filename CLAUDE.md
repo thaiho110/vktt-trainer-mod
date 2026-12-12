@@ -14,6 +14,9 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
   `src/features/minigames.js` (list new adapters in `GAMES`). The open game is `run.active.questMode`; moves go through
   `game.questModeAct` like a click; searches reuse the game's own engines (`core/encounter/quest_mode/*`). It runs from
   `ready()`, not from the panel.
+- `src/core/popout.js` + `src/features/popout.js`: "Cửa sổ riêng", a same-origin popup that mounts any panel
+  (features' `mount(el, tt)`) in its own window; the game's stylesheets are mirrored into it. In a scope whose
+  document is the popup's, `ui.select` is a native `<select>` (the kit's dropdown list would open in the game window).
 - `src/ui/`: wrappers over the game's UI kit (`tt.ui.kit`).
   Show numbers with `formatCompact` (helper.js) so big ones fit a row. Amount boxes use `ui.amountPicker` /
   `ui.inputRow` / `ui.presets`, laid out by `LAYOUT_CSS` in `kit.js`: the game rebuilds kit buttons, so inline

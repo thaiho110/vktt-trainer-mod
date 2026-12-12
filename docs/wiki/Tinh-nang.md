@@ -6,7 +6,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 **⬆️ Cập nhật** dùng được mọi lúc). Số lượng không giới hạn, số lớn được viết gọn (xem
 [Số lượng và cách hiện số](#gioi-han)).
 
-**Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
+**Mục lục:** [Cửa sổ riêng](#cua-so-rieng) · [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
 [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
 [Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
@@ -22,6 +22,24 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 - cần ô đã thông: thiếu chỗ thì dùng **Thông hết kinh mạch** ở bảng [Kinh mạch](#kinh-mach).
 
 ---
+
+<a id="cua-so-rieng"></a>
+
+## 🪟 Cửa sổ riêng
+
+<img src="images/p-popout.png" align="right" width="260" alt="Bảng Trainer trong cửa sổ riêng">
+
+Bấm **Mở cửa sổ riêng** để đưa mọi bảng Trainer sang một cửa sổ trình duyệt riêng. Kê cửa sổ đó cạnh game (hoặc sang
+màn hình thứ hai) là chơi game không bị bảng che nữa.
+
+- Chọn bảng ở ô trên cùng của cửa sổ; lần sau mở lại đúng bảng đang dùng.
+- Mọi nút chạy như trong game, số liệu tự cập nhật. Thông báo hiện cả ở dòng cuối cửa sổ.
+- Hộp thoại của game (ví dụ hỏi cập nhật) vẫn hiện trong cửa sổ game.
+- Cửa sổ tự đóng khi tải lại game; mở lại bằng nút trong bảng **Cửa sổ riêng**. Nút **Đóng** cũng đóng nó.
+- Nếu trình duyệt chặn popup, hãy cho phép popup cho trang game. Trên điện thoại cửa sổ mở thành thẻ mới, không tiện
+  bằng trên máy tính.
+
+<br clear="right">
 
 <a id="tai-nguyen"></a>
 

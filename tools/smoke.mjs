@@ -72,7 +72,7 @@ console.log('datCanCot ->', JSON.stringify(state.run.nhanVat.linhCan), state.run
 tt.game.modAction('tien_trainer','datCanCot',{pham:'bogus', theChat:'the_chat.huyet_ho'});
 console.log('invalid pham leaves char unchanged:', state.run.nhanVat.theChat, '| log:', logs[logs.length-1]);
 // no-run case
-state = { run: null }; const p0 = new El('p'); panels[0].mount(p0, tt); console.log('no run panel shows:', p0.children[0].children[0].tag);
+state = { run: null }; const p0 = new El('p'); panels.find((p) => p.id === 'tai_nguyen').mount(p0, tt); console.log('no run panel shows:', p0.children[0].children[0].tag);
 if (p0.children[0].children[0].tag !== 'kit-empty') failures.push('no-run panel does not show the empty state');
 
 const IT = await import(new URL('../src/core/items.js', import.meta.url).href);

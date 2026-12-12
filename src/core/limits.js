@@ -1,21 +1,25 @@
 // =========================================================================
-//  TRAINER - Upper limits for everything the trainer adds.
-//  Totals are clamped (not only the amount added), so a value that already overflowed in a save is
-//  brought back the next time it is touched, or at once with the "Đưa về giới hạn" button.
-//  Numbers past ~9e15 lose integer precision in JS and break the game's own formatting / math.
+//  TRAINER - Upper bounds for what the trainer writes.
+//  Amounts are free: the only bound is MAX, the largest whole number JS stores exactly (~9 triệu tỷ).
+//  Past it numbers lose precision, and past ~1.8e308 they become Infinity, which breaks the game's maths
+//  and save. Affinity keeps the game's own 0–100 scale. Totals are clamped (not only the amount added),
+//  so a value that already broke in a save is fixed the next time it is touched, or at once with the
+//  "Sửa số lỗi" button.
 // =========================================================================
 import { setNum } from './helper.js';
 
+export const MAX = Number.MAX_SAFE_INTEGER; // 9.007.199.254.740.991
+
 export const LIMITS = Object.freeze({
-  linhThach: 999_999_999_999, // < 1.000 tỷ
-  congHien: 99_999_999,
-  thoNguyenThem: 100_000, // years added to lifespan
-  chiSo: 999, // each trait (căn cốt, ngộ tính, ...)
-  tucTue: 999, // cultivation multiplier ×1000 at most
-  themNam: 10_000, // years of cultivation per click
-  itemStack: 99_999, // per item in the bag
-  npcLifespan: 100_000,
-  haoCam: 100,
+  linhThach: MAX,
+  congHien: MAX,
+  thoNguyenThem: MAX, // years added to lifespan
+  chiSo: MAX, // each trait (căn cốt, ngộ tính, ...)
+  tucTue: MAX, // cultivation multiplier - 1
+  themNam: MAX, // years of cultivation per click
+  itemStack: MAX, // per item in the bag
+  npcLifespan: MAX,
+  haoCam: 100, // the game's scale
 });
 
 // Integer in [min, max]; non-numbers become min.

@@ -9,6 +9,8 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
 [New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) · [Meridians](#meridians) · [Strange fire](#strange-fire) ·
 [Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
+[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) ·
+[NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
 [Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
 [NPC lifespan](#npc-lifespan) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
@@ -251,6 +253,21 @@ only raises, never lowers. The panel is empty until you've met someone.
 
 - **Bỏ giới hạn**: no waiting years between attempts, 100 % chance.
 - **Sinh con NGAY**: have a child with your partner right away.
+
+<br clear="right">
+
+<a id="familiars"></a>
+
+## 🐾 Ngự linh — Familiars
+
+<img src="images/p-familiar.png" align="right" width="260" alt="Familiars panel">
+
+- **Thu nhận ngự linh** (take a familiar): pick a kind (spirit pet, beast, insect, puppet, corpse, soul) and one of the
+  game's templates, then **Thu nhận**. It is made with the game's own function (skills, traits), at the highest
+  aptitude (Thánh huyết / Thông thần); its realm never passes yours.
+- **Hoàn mỹ** (perfect): one familiar gets the highest aptitude, your realm, and its wounds healed.
+- **Nới rộng tối đa**: the familiar pouch at its largest. **Chữa lành tất cả**: heals every familiar.
+- Bonding, feeding, evolving… stay in the game's own Familiars screen.
 
 <br clear="right">
 

@@ -31,6 +31,8 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
 - `npm run validate`, `npm run test:placement`: run the REAL game (live site, headless Chrome) — validator on
   our items, and placement on a real meridian grid. Need Chrome (`CHROME_PATH`) and network.
 - `npm run build`: `tien_trainer.zip`.
+- `npm run dev [-- --watch] [-- --launch]`: install the working tree into a game tab in a Chrome with remote
+  debugging on `DEV_PORT` (default 9222) and reload it; `--watch` repeats on every save.
 
 ## Game rules that bite
 

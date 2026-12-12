@@ -327,7 +327,7 @@ the loot without a fight) or *Chặn đầu* (cut it off: a fight with the upper
 
 **Chỉ cách** (show the way): the trainer knows each station's hidden luck roll, so it works out the whole run: the
 way in and when, then at each station sneak or wait, hold breath or not, open the chest or not, to get through unseen
-with the most chests. **Tự lẻn** (auto): the trainer does it. If you are caught, you choose fight or retreat.
+with the most chests. **Tự lẻn** (auto): the trainer does it, unless every way ends in capture. If you are caught, you choose fight or retreat.
 
 ### 🔎 Điều tra — Inquiry
 
@@ -342,8 +342,8 @@ real motive), then accuses the culprit with that motive: the case is fully solve
 
 This game's dice are fixed per turn, so the trainer tries the moves ahead (move, shortcut, rest, block, provoke…) and
 finds a way to **take the treasure alone**. **Gợi ý** (hint) lists the moves; **Tự tranh** (auto) plays them. The
-trainer never asks for an alliance (allies may betray); if every way ends in a fight, it only shows the closest one and
-leaves the choice to you.
+trainer never asks for an alliance (allies may betray); if no way gets the treasure without a fight, it only shows the
+closest one and leaves the choice to you.
 
 <a id="updates"></a>
 

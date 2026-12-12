@@ -317,7 +317,7 @@ nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **C
 
 **Chỉ cách**: Trainer biết trước số may rủi ẩn của từng trạm, nên tính được cả đường: chọn lối vào, lúc vào, rồi ở mỗi
 trạm Lách bóng hay Chờ sơ hở, có Nín khí, có Ghé rương không, để lọt vào không ai hay mà lấy được nhiều rương nhất.
-**Tự lẻn**: Trainer làm theo. Bị phát hiện thì bạn tự chọn Đánh hay Rút.
+**Tự lẻn**: Trainer làm theo, trừ khi đường nào cũng bị bắt. Bị phát hiện thì bạn tự chọn Đánh hay Rút.
 
 ### 🔎 Điều tra
 
@@ -332,7 +332,7 @@ hung thủ kèm động cơ ấy: phá án trọn vẹn, chỉ tốn một canh.
 
 Xúc xắc của trò này định sẵn theo từng lượt, nên Trainer thử trước các nước đi (đi tiếp, đi tắt, nghỉ, cản, khích…)
 và tìm đường **một mình đoạt báu vật**. **Gợi ý** ghi cả chuỗi nước; **Tự tranh** đi theo. Trainer không rủ liên thủ
-(dễ bị phản); nếu không có đường nào khỏi phải đánh, Trainer chỉ ghi ra để bạn tự quyết.
+(dễ bị phản); nếu không có đường nào lấy được báu vật mà khỏi phải đánh, Trainer chỉ ghi ra để bạn tự quyết.
 
 <a id="cap-nhat"></a>
 

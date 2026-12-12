@@ -172,14 +172,21 @@ function stealthSteps(st) {
   return out;
 }
 
-export function stealthPlan(q) {
+// Each simulated pass is counted against STEALTH_BUDGET; the search yields every SLICE_MS so a long run
+// (many stations, chests, scans) never freezes the tab. Hitting the budget marks the plan `partial`.
+const STEALTH_BUDGET = 200000;
+
+export async function stealthPlan(q) {
   const m = gameModule(STEALTH);
   if (!m || typeof m.actStealth !== 'function') return null;
   let best = null;
-  let tries = 0;
-  const walk = (st, actions) => {
-    if (tries++ > 60000) return;
+  let work = 0;
+  let partial = false;
+  let sliceAt = now();
+  const walk = async (st, actions) => {
     for (const act of stealthSteps(st)) {
+      if (work++ > STEALTH_BUDGET) { partial = true; return; }
+      if (now() - sliceAt > SLICE_MS) { await nextTick(); sliceAt = now(); }
       const next = copy(st);
       let r;
       try { r = m.actStealth(next, act); } catch (e) { continue; }
@@ -191,12 +198,16 @@ export function stealthPlan(q) {
         if (!best || score > best.score) best = { score, actions: line, end: r.end ? r.end.key : 'caught', chests: next.chests, days: next.days, maxExposure: next.maxExposure };
         continue;
       }
-      walk(next, line);
+      await walk(next, line);
     }
   };
-  walk(copy(q), []);
-  return best;
+  await walk(copy(q), []);
+  return best && { ...best, partial };
 }
+
+// Auto play only follows a plan that reaches the end unseen or merely spotted; a plan that ends in
+// capture stays a hint.
+const STEALTH_AUTO = new Set(['vo_hinh', 'bi_lo']);
 
 const stealthStepText = (q, act) => {
   if (act.type === 'prep') return ((q.params.loi_vao || [])[act.entry] || (act.entry ? 'Lối sau' : 'Lối chính')) + ', ' + PREP_WAIT[act.wait];
@@ -216,8 +227,8 @@ export const stealth = {
   myTurn: (q) => q.phase === 'prep' || q.phase === 'station',
   over: (q) => q.phase === 'caught',
   needsAnalysis: () => true,
-  analyse: async (q) => ({ plan: stealthPlan(q) }),
-  decide: (q, goal, a) => (a && a.plan && a.plan.actions.length ? a.plan.actions[0] : null),
+  analyse: async (q) => ({ plan: await stealthPlan(q) }),
+  decide: (q, goal, a) => (a && a.plan && a.plan.actions.length && STEALTH_AUTO.has(a.plan.end) ? a.plan.actions[0] : null),
   status(q, a, mode) {
     if (q.phase === 'caught') return 'Đã bị phát hiện: tự chọn Đánh hoặc Rút.';
     if (!a) return 'Đang tính…';
@@ -227,7 +238,8 @@ export const stealth = {
     const first = stealthStepText(q, p.actions[0]);
     const head = (mode === 'auto' ? 'Đang tự lẻn: ' : 'Nên: ') + first + '.';
     const rest = p.actions.length > 1 ? ' Sau đó: ' + p.actions.slice(1).map((s) => stealthStepText(q, s)).join(' → ') + '.' : '';
-    return head + rest + ' Kết quả: ' + res + ', ' + p.chests + ' rương, ' + fmtDays(p.days) + ' ngày.';
+    const stop = mode === 'auto' && !STEALTH_AUTO.has(p.end) ? ' Trainer không tự đi đường này: tự quyết định.' : '';
+    return head + rest + ' Kết quả: ' + res + ', ' + p.chests + ' rương, ' + fmtDays(p.days) + ' ngày' + (p.partial ? ' (chưa xét hết mọi cách)' : '') + '.' + stop;
   },
   info(q, a) {
     return [['Lộ', Math.round(q.exposure) + (a && a.plan ? ' (đỉnh ' + Math.round(a.plan.maxExposure) + ')' : '')], ['Ngày', fmtDays(q.days) + (q.params.han !== undefined ? '/' + q.params.han : '')]];
@@ -378,6 +390,9 @@ function raceStepText(q, act) {
     default: return act.type;
   }
 }
+// Auto play only follows a line that ends with the treasure; others (a loss, betrayal, empty hands,
+// a fight) stay a hint.
+const RACE_AUTO = new Set(['doc_doat', 'chia', 'tro_mat']);
 const RACE_END = { doc_doat: 'một mình đoạt báu vật', chia: 'chia báu vật', tro_mat: 'trở mặt cướp báu vật', tay_trang: 'về tay trắng', bi_phan: 'bị phản', bai: 'thua', fight: 'phải giao chiến' };
 
 export const race = {
@@ -394,7 +409,7 @@ export const race = {
   over: () => false,
   needsAnalysis: () => true,
   analyse: async (q) => ({ plan: await racePlan(q) }),
-  decide: (q, goal, a) => (a && a.plan && a.plan.actions.length && a.plan.end !== 'fight' ? a.plan.actions[0] : null),
+  decide: (q, goal, a) => (a && a.plan && a.plan.actions.length && RACE_AUTO.has(a.plan.end) ? a.plan.actions[0] : null),
   status(q, a, mode) {
     if (q.fighting) return 'Đang giao chiến.';
     if (q.split) return 'Tự chọn Chia đôi hay Trở mặt.';
@@ -404,6 +419,7 @@ export const race = {
     const line = p.actions.map((s) => raceStepText(q, s)).join(' → ');
     const res = RACE_END[p.end] || p.end;
     if (p.end === 'fight') return 'Không có đường lấy báu vật mà khỏi đánh. Gần nhất: ' + line + ' (rồi ' + res + '). Tự quyết định.';
+    if (!RACE_AUTO.has(p.end)) return 'Không có đường nào giành được báu vật. Tốt nhất: ' + line + ' (' + res + ' sau ' + p.days + ' ngày). Tự quyết định.';
     return (mode === 'auto' ? 'Đang tự tranh: ' : 'Nên: ') + line + '. Kết quả: ' + res + ' sau ' + p.days + ' ngày.';
   },
   info: (q) => [['Sức', String(q.power)], ['Chặng', (Math.min(q.pos, q.params.chang.length - 1) + 1) + '/' + q.params.chang.length]],

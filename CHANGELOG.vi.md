@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 2.2.1 — 2026-12-12
+
+### Thay đổi khác
+
+- **release:** Chỉ bản phát hành có phiên bản cao nhất được đánh dấu Latest (3de2193)
+
 ## 2.2.0 — 2026-12-12
 
 ### Tính năng mới

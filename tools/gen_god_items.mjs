@@ -136,8 +136,9 @@ fs.writeFileSync(OUT, header.map((l) => '# ' + l).join('\n') + '\n# Tổ hợp �
 console.log(`wrote ${items.length} items (${SINGLES.length} single + ${combos.size} combos, ×2) to ${OUT}`);
 
 // ---- Linh bổ: one-cell tâm pháp per element, each buffs ONE thing ------------------------------
-// Game facts: bi_dong keys = STAT_DEFS (toc_do, khi_huyet, ho_the, dot_pha, khang_tam_ma, an_tuc,
-// chi_so.<than_thuc|ngo_tinh|khi_van|than_phap|can_cot|dao_tam|tam_ma>); pct units are fractions
+// Game facts: bi_dong keys = STAT_DEFS (toc_do, khi_huyet, phap_luc, ho_the, dot_pha, khang_tam_ma, an_tuc,
+// chi_so.<than_thuc|ngo_tinh|khi_van|than_phap|can_cot|dao_tam|tam_ma>, vu_khi_uy.<kiem|dao|trong_binh|am_khi>,
+// the weapon kinds of item.vu_khi); pct units are fractions
 // (khi_huyet 0.3 = +30%). Real grade-7 tops: toc_do 1, khi_huyet 0.34, ho_the 0.18, dot_pha 0.1,
 // khang_tam_ma 0.24, chi_so 8–14. Grade 8 skips the passive budget check; ho_the / khang_tam_ma are
 // soft-capped and dot_pha hard-capped by the game itself. A cong_phap without chieu is a tâm pháp and
@@ -150,6 +151,9 @@ export const BUFFS = [
   { key: 'dot_pha', ten: 'Phá Cảnh Tâm Pháp', mo: '+50% tỉ lệ đột phá đại cảnh (game kẹp tổng)', bi_dong: { dot_pha: 0.5 } },
   { key: 'tam_ma', ten: 'Thanh Tâm Chú', mo: '+90% kháng tâm ma', bi_dong: { khang_tam_ma: 0.9 } },
   { key: 'linh_luc', ten: 'Linh Hải Quyết', mo: '+50 linh lực (pháp lực ra chiêu)', linh_luc: 50 },
+  { key: 'phap_luc', ten: 'Pháp Hải Kinh', mo: '+200% pháp lực', bi_dong: { phap_luc: 2 } },
+  // vu_khi_uy: the validator allows at most 0.3 per weapon kind, even at grade 8.
+  { key: 'vu_khi', ten: 'Binh Hồn Quyết', mo: '+30% uy chiêu của kiếm, đao, trọng binh, ám khí (mức trần của game)', bi_dong: { vu_khi_uy: { kiem: 0.3, dao: 0.3, trong_binh: 0.3, am_khi: 0.3 } } },
   { key: 'ngo_tinh', ten: 'Ngộ Đạo Kinh', mo: '+30 Ngộ tính', bi_dong: { chi_so: { ngo_tinh: 30 } } },
   { key: 'than_thuc', ten: 'Minh Thần Quyết', mo: '+30 Thần thức', bi_dong: { chi_so: { than_thuc: 30 } } },
   { key: 'than_phap', ten: 'Lưu Ảnh Bộ', mo: '+30 Thân pháp', bi_dong: { chi_so: { than_phap: 30 } } },

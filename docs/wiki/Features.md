@@ -7,10 +7,12 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
-[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Meridians](#meridians) ·
+[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) · [Meridians](#meridians) · [Strange fire](#strange-fire) ·
 [Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
 [Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) ·
 [NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
+[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
+[NPC lifespan](#npc-lifespan) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
@@ -105,6 +107,23 @@ and bonuses; the current one is marked. Some constitutions (Cửu Âm, Cửu U�
 
 <br clear="right">
 
+<a id="intent"></a>
+
+## 🌀 Ý cảnh — Intent
+
+<img src="images/p-intent.png" align="right" width="260" alt="Intent panel">
+
+- **Các đạo ý** (intents): each intent (sword, body, slaughter, mercy, blade, hammer, needle, beast taming, the
+  elements) has a tier by points: 100 sơ hiện, 300 tiểu thành, 700 đại thành, 1500 viên mãn. **Viên mãn** sets it to
+  1500, **Làm chính** makes it the active one (★), **Xóa** clears it.
+- **Thông thần** (transcend): the main intent and the two strongest others go to viên mãn; three at viên mãn make the
+  main intent thông thần.
+- **Nhánh của ý chính** (branch): once the main intent is đại thành (and the realm allows it), pick or switch its
+  branch (e.g. Kiếm ý phá thế / Kiếm linh hóa hình) right in the panel.
+- Intents only act from a certain realm on (the panel says which); points set earlier are kept.
+
+<br clear="right">
+
 <a id="meridians"></a>
 
 ## 🕳️ Kinh mạch — Meridians
@@ -116,6 +135,22 @@ and bonuses; the current one is marked. Some constitutions (Cửu Âm, Cửu U�
   no marrow-cleansing turns are used.
 - **Hồi lượt tẩy tủy**: the game limits marrow-cleansing pills per run; this clears the count and gives extra
   element-change turns so you can recolour single cells in the game's own screen.
+
+<br clear="right">
+
+<a id="strange-fire"></a>
+
+## 🔥 Dị hỏa — Strange fire
+
+<img src="images/p-fire.png" align="right" width="260" alt="Strange fire panel">
+
+- **Nhập thân** (refine): puts any strange fire in your dantian at once: no fight with the fire spirit, no backlash,
+  no realm requirement. The old fire (if any) is replaced; the fire item is added to the bag if missing.
+- **Bậc tối đa** (max tier): raises the fire to its grade's tier cap. **Xóa hỏa độc**: clears fire toxin. **Tán
+  lửa**: removes the fire from your body.
+- **Phẩm** (grade): raises the fire's grade (up to 9) for a higher tier cap, as devouring a higher-grade fire does.
+- **Hệ thứ hai** (second element): fuses one more element into a one-element fire, as devouring a fire of another
+  element does: it gains the fusion skill and +1 tier cap.
 
 <br clear="right">
 
@@ -169,7 +204,7 @@ The mod's grade-8 artifacts for every element and every spirit-root combination.
 
 <img src="images/p-tonics.png" align="right" width="260" alt="Spirit tonics panel">
 
-12 single-cell heart techniques, each boosting **one** thing, in every element:
+14 single-cell heart techniques, each boosting **one** thing, in every element:
 
 | Technique | Effect |
 | --- | --- |
@@ -179,6 +214,8 @@ The mod's grade-8 artifacts for every element and every spirit-root combination.
 | Phá Cảnh Tâm Pháp | +50 % breakthrough chance (the game caps the total) |
 | Thanh Tâm Chú | +90 % heart-demon resistance |
 | Linh Hải Quyết | +50 spiritual power |
+| Pháp Hải Kinh | +200 % mana (pháp lực) |
+| Binh Hồn Quyết | +30 % power of sword, blade, heavy-weapon and hidden-weapon skills (the game's cap) |
 | Ngộ Đạo Kinh · Minh Thần Quyết · Lưu Ảnh Bộ · Luyện Cốt Kinh · Phúc Vận Chú · Kiên Đạo Tâm Kinh | +30 Comprehension · Divine sense · Agility · Root bone · Luck · Dao heart |
 
 Pick an element (your grid colour by default), then **Đặt cả bộ** (place the whole set) or **Đặt** one by one.
@@ -245,35 +282,130 @@ don't die of old age. It does not prevent deaths from tribulations or failed bre
 
 <br clear="right">
 
-<a id="go"></a>
+<a id="mini-games"></a>
 
-## ⚫ Cờ vây — Go
+## 🎲 Trò chơi nhỏ — Mini-games
+
+<img src="images/p-minigames.png" align="right" width="260" alt="Mini-games panel">
+
+Helpers for the game's mini-games. Games are **really played**, not rolled from your stats like the game's **Bỏ qua**
+(Skip) button. Each game has its own mode, remembered, so you can pick it first and then start the game; it works with
+the panel closed:
+
+- **Gợi ý** (hint): shows the move to make on the board; you still play.
+- **Đánh thắng** (play to win): the trainer plays to the end and tries to win.
+- **Đánh thua** (play to lose): the trainer plays to the end and tries to lose.
+- For puzzles: **Tự giải** / **Tự đi** (the trainer does it to the end) and **Lộ bẫy** (show the answer).
+- **Tắt** (off).
+
+The game's window covers mod panels, so it also gets a **🎲 Trainer** box to switch modes while playing. While a game
+is open the panel also has **Làm hộ một nước** (one move for me) and **Phân tích** (analyse). At the end, press the
+game's finish button (for example **Xong ván**) to get the result.
+
+**Hạ đối thủ xuống mức yếu nhất khi vào ván** (weaken the opponent when a game starts; one box per game, off by
+default): easier wins, but they no longer count as beating a strong player and rewards based on the opponent's skill
+(where there are any) are lower.
+
+<br clear="right">
+
+### ⚫ Cờ vây — Go
 
 <img src="images/go-hint.png" alt="Move hints on the Go board, with the Trainer box on the right">
 
-Helps with the Go mini-game (7×7 board, you play black) at tea houses, with fellow disciples, elders… The game is
-**really played**, not rolled from your stats like the game's **Bỏ qua** (Skip) button. Four modes:
+7×7 board, you play black. **Gợi ý** circles the 3 best points (1 is the best) with the trial win rate and who leads
+by how many points. **Đánh thắng**: when white passes and black is ahead, the trainer passes too to close the game.
+**Đánh thua**: passes every turn.
 
-- **Gợi ý** (hint): circles the 3 best points on the board (1 is the best) and shows the trial win rate and who
-  leads by how many points. You still place the stones.
-- **Đánh thắng** (play to win): the trainer plays black to the end of the game. When white passes and black is
-  ahead, it passes too to close the game.
-- **Đánh thua** (play to lose): the trainer passes every turn and white wins.
-- **Tắt** (off).
+**Sức tính** (strength): trial games per move, 3,000 / 8,000 / 20,000. More is stronger but slower (20,000 takes a few
+seconds a move; the game stays smooth meanwhile). The game's strongest opponent tries 1,500 a move. Without weakening
+the opponent, playing to win is not a 100 % sure win.
 
-Switch modes inside the Go window (the **⚫ Trainer** box under "Ván cờ") or in the **⚫ Cờ vây** panel. The mode
-is remembered, so you can pick it first and then sit down at the board; it works with the panel closed. At the end,
-press the game's **Xong ván** (finish) to get the result.
+### 🪨 Ô ăn quan — Mandarin square capturing
 
-The panel also has:
+<img src="images/mancala-hint.png" alt="The cell to sow from and the direction, marked on the board">
 
-- **Sức tính** (strength): trial games per move, 3,000 / 8,000 / 20,000. More is stronger but slower (20,000 takes a
-  few seconds a move; the game stays smooth meanwhile). The game's strongest opponent tries 1,500 a move.
-- **Đi hộ một nước** (play one move for me) and **Phân tích** (analyse the current position).
-- **Hạ đối thủ xuống mức yếu nhất khi vào ván** (weaken the opponent when a game starts, off by default): an almost
-  sure win, but it no longer counts as beating a strong player and rewards based on the opponent's skill (where there are any) are lower.
+You play the bottom row. **Gợi ý** frames the cell to sow from and draws an arrow for the direction; the Trainer box
+lists the two best moves (cells counted from the left, as in the game's log) and who leads on points. Nothing is
+hidden in this game, so the trainer looks many more moves ahead than the opponent and almost always wins.
 
-Without weakening, playing to win is not a 100 % sure win against the strongest opponents.
+- **Sức tính** (strength): thinking time per move, 0.8 / 2 / 5 seconds.
+- **Tiền cược** (bet): with *Cược tối đa khi đánh thắng*, the first move in play-to-win mode places the highest bet
+  the game allows.
+
+### 🔮 Giải trận — Formation puzzle
+
+<img src="images/formation-hint.png" alt="Turns still needed on each cell of the formation board">
+
+The rotate-the-tiles puzzle in secret realms. **Gợi ý** (hint) writes on each wrong cell how many turns it still needs
+(↻1–↻3); **red** cells are danger cells, turn them only while no energy flows through them. **Tự giải** (auto-solve):
+the trainer spends its scans on the costliest cells, turns danger cells before they light up, then the rest; it
+usually breaks the formation cleanly (the full treasure).
+
+### 🪤 Phá cơ quan — Mechanism puzzle
+
+<img src="images/mechanism-reveal.png" alt="Traps marked in red and the safe path on the mechanism board">
+
+The find-the-traps puzzle. **Lộ bẫy** (reveal) crosses out every trap and draws the shortest safe path to the door
+(gold ring). **Tự đi** (auto-walk): the trainer walks that path to the door without stepping on a trap.
+
+### 🎣 Câu cá — Fishing
+
+**Tự câu** (auto-fish): every cast, the trainer lands the fish cleanly (no snapped line, no escape), up to the number
+set in **Số lần quăng** (casts: 1 / 3 / 6 / 12, default 6).
+
+### 🧹 Việc vặt — Chores
+
+Copying scripture, killing pests, tracing ore veins… **Làm hộ** (do it for me): the trainer finishes the chore with
+the best result ("Làm tốt.").
+
+### 🧒 Đám trẻ — Kids' games
+
+<img src="images/kids-hide.png" alt="The kids' hiding spots circled on the hide-and-seek map">
+
+Games with the village kids. **Gợi ý** (hint): hide-and-seek circles each kid's spot and names it; mandarin square
+capturing marks the best move as above; marbles gives the angle and power to shoot. **Chơi thắng** (play to win): the
+trainer plays until it wins (opens the right spots, works out marble shots, beats the record in shuttlecock and kite
+flying). **Nhường** (let them win): the trainer gives the game to the kids.
+
+### 👣 Truy tung — Tracking
+
+<img src="images/tracking-reveal.png" alt="The target's route (gold), the plan (green), where it is now (red) and its lair (gold ring)">
+
+**Lộ dấu** (reveal): draws the target's route (gold), where it is now (red ring), its lair (gold ring) and the plan
+(green). **Tự truy** (auto): the trainer walks the plan. **Đích khi tự truy** (goal): *Tới hang ổ* (the lair, default:
+the loot without a fight) or *Chặn đầu* (cut it off: a fight with the upper hand).
+
+### 🥷 Tiềm hành — Stealth
+
+**Chỉ cách** (show the way): the trainer knows each station's hidden luck roll, so it works out the whole run: the
+way in and when, then at each station sneak or wait, hold breath or not, open the chest or not, to get through unseen
+with the most chests. **Tự lẻn** (auto): the trainer does it, unless every way ends in capture. If you are caught, you choose fight or retreat.
+
+### 🔎 Điều tra — Inquiry
+
+<img src="images/inquiry-reveal.png" alt="The Trainer box naming the culprit on the Việc làm tab">
+
+**Lộ hung thủ** (reveal): names the culprit. **Tự phá án** (auto): the trainer asks the first witness (to learn the
+real motive), then accuses the culprit with that motive: the case is fully solved in one watch.
+
+### ⛰️ Tranh đoạt — Race
+
+<img src="images/race-hint.png" alt="The hint: the moves up to taking the treasure">
+
+This game's dice are fixed per turn, so the trainer tries the moves ahead (move, shortcut, rest, block, provoke…) and
+finds a way to **take the treasure alone**. **Gợi ý** (hint) lists the moves; **Tự tranh** (auto) plays them. The
+trainer never asks for an alliance (allies may betray); if no way gets the treasure without a fight, it only shows the
+closest one and leaves the choice to you.
+
+### 🎰 Sòng bạc — Casino
+
+<img src="images/casino-hint.png" alt="The hint names the winning door at the dice table">
+
+**Off by default**: it only runs when you turn it on. Every roll in the casino (the house's cheating too) is fixed by
+the number of moves made so far, so the trainer knows which round wins. **Gợi ý** (hint): how to win the next round
+(which door, which bowl, hit or stand, which bug). **Thắng hộ** (win for me): the trainer plays at the table you sit
+at, sits down again a few times if needed to "turn the luck", then wins; it stops after the number set in **Số ván
+thắng hộ mỗi lần bật** (rounds: 1 / 3 / 5 / 10). It never peeks, so the house never grows suspicious.
 
 <a id="updates"></a>
 

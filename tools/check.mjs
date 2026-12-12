@@ -41,7 +41,8 @@ const ELEMENTS = ['kim', 'moc', 'thuy', 'hoa', 'tho', 'loi', 'bang', 'phong', 'a
 const LETTERS = 'ABCDE';
 const EFFECTS = ['poison', 'burn', 'bleed', 'mark', 'empower', 'chill', 'haste', 'sunder', 'decay', 'regen', 'shieldBreak', 'cleanse', 'endure', 'detonate', 'steal'];
 const BUFF_EFFECTS = ['empower', 'haste', 'regen', 'cleanse', 'endure'];
-const PASSIVE = ['toc_do', 'khi_huyet', 'ho_the', 'dot_pha', 'khang_tam_ma', 'an_tuc', 'chi_so'];
+const PASSIVE = ['toc_do', 'khi_huyet', 'phap_luc', 'ho_the', 'dot_pha', 'khang_tam_ma', 'an_tuc', 'chi_so', 'vu_khi_uy'];
+const WEAPONS = ['kiem', 'dao', 'trong_binh', 'am_khi']; // item.vu_khi kinds
 const STATS = ['than_thuc', 'ngo_tinh', 'khi_van', 'than_phap', 'can_cot', 'dao_tam', 'tam_ma'];
 const seen = new Set();
 let itemCount = 0;
@@ -74,6 +75,12 @@ for (const file of fs.readdirSync(path.join(ROOT, 'content/items')).filter((f) =
     for (const k of Object.keys(it.bi_dong || {})) {
       if (!PASSIVE.includes(k)) fail(`${at}: bi_dong key "${k}" unknown`);
       if (k === 'chi_so') for (const s of Object.keys(it.bi_dong.chi_so || {})) if (!STATS.includes(s)) fail(`${at}: chi_so "${s}" unknown`);
+      if (k === 'vu_khi_uy') {
+        for (const [w, v] of Object.entries(it.bi_dong.vu_khi_uy || {})) {
+          if (!WEAPONS.includes(w)) fail(`${at}: vu_khi_uy "${w}" unknown`);
+          if (!(v > 0 && v <= 0.3)) fail(`${at}: vu_khi_uy.${w} must be in (0, 0.3]`);
+        }
+      }
     }
     const c = it.chieu;
     if (!c) continue;

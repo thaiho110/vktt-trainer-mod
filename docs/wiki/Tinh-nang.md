@@ -10,7 +10,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
 [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+[Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
@@ -225,6 +225,36 @@ Cộng thọ nguyên cho **Gia đình & đạo lữ** hoặc **Tất cả NPC đ
 do độ kiếp hay đột phá thất bại.
 
 <br clear="right">
+
+<a id="co-vay"></a>
+
+## ⚫ Cờ vây
+
+<img src="images/go-hint.png" alt="Gợi ý nước đi trên bàn cờ vây, với ô Trainer bên phải">
+
+Giúp chơi trò cờ vây (bàn 7×7, ngươi cầm đen) ở trà lâu, với đồng môn, trưởng lão… Ván vẫn **đánh thật**, không
+phải tính theo chỉ số như nút **Bỏ qua** của game. Có bốn chế độ:
+
+- **Gợi ý**: khoanh 3 chỗ nên đi ngay trên bàn (1 là tốt nhất) và ghi tỉ lệ thắng thử, ai đang hơn bao nhiêu mục.
+  Ngươi vẫn tự đặt quân.
+- **Đánh thắng**: Trainer tự đi quân đen tới hết ván, cố thắng. Khi trắng bỏ lượt mà đen đang hơn, Trainer bỏ lượt
+  theo để chốt ván.
+- **Đánh thua**: Trainer bỏ lượt mỗi nước, trắng thắng.
+- **Tắt**.
+
+Đổi chế độ ngay trong cửa sổ bàn cờ (ô **⚫ Trainer** dưới ô "Ván cờ") hoặc ở bảng **⚫ Cờ vây**. Chế độ được nhớ,
+nên chọn trước rồi ngồi vào bàn là trợ thủ tự chạy, kể cả khi đóng bảng. Hết ván vẫn bấm **Xong ván** của game để
+nhận kết quả.
+
+Trong bảng còn có:
+
+- **Sức tính**: số ván thử mỗi nước, 3.000 / 8.000 / 20.000. Càng nhiều càng chắc nhưng càng lâu (20.000 mất vài giây
+  một nước; game vẫn chạy mượt trong lúc chờ). Đối thủ mạnh nhất của game thử 1.500 ván mỗi nước.
+- **Đi hộ một nước** và **Phân tích** cho nước hiện tại.
+- **Hạ đối thủ xuống mức yếu nhất khi vào ván** (mặc định tắt): thắng gần như chắc, nhưng thắng như vậy không tính là
+  thắng cao thủ, và phần thưởng tính theo sức đối thủ (nếu có) cũng thấp hơn.
+
+Đánh thắng không chắc 100 % trước đối thủ mạnh nhất nếu không hạ sức đối thủ.
 
 <a id="cap-nhat"></a>
 

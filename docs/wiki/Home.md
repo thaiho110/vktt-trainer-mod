@@ -15,7 +15,7 @@ Immortality*). Mỗi tính năng là một bảng riêng, mở từ nút **Mod**
 | Trang | Nội dung |
 | --- | --- |
 | [Cài đặt](Cai-dat) | Cài từ link (khuyên dùng), từ tệp zip, hoặc bản Windows |
-| [Tính năng](Tinh-nang) | 16 bảng và cách dùng từng bảng, kèm ảnh |
+| [Tính năng](Tinh-nang) | 17 bảng và cách dùng từng bảng, kèm ảnh |
 | [Cập nhật](Cap-nhat) | Mod tự kiểm bản mới, cập nhật và quay về bản trước |
 | [Hỏi đáp](Hoi-dap) | Lỗi thường gặp, chế độ an toàn, Tỉ thí bị khóa… |
 

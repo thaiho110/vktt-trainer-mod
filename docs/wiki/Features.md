@@ -10,7 +10,7 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Meridians](#meridians) ·
 [Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
 [Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
-[NPC lifespan](#npc-lifespan) · [Updates](#updates) · [Amounts](#limits)
+[NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
@@ -229,6 +229,36 @@ Add lifespan to **Gia đình & đạo lữ** (family and partner) or **Tất c�
 don't die of old age. It does not prevent deaths from tribulations or failed breakthroughs.
 
 <br clear="right">
+
+<a id="go"></a>
+
+## ⚫ Cờ vây — Go
+
+<img src="images/go-hint.png" alt="Move hints on the Go board, with the Trainer box on the right">
+
+Helps with the Go mini-game (7×7 board, you play black) at tea houses, with fellow disciples, elders… The game is
+**really played**, not rolled from your stats like the game's **Bỏ qua** (Skip) button. Four modes:
+
+- **Gợi ý** (hint): circles the 3 best points on the board (1 is the best) and shows the trial win rate and who
+  leads by how many points. You still place the stones.
+- **Đánh thắng** (play to win): the trainer plays black to the end of the game. When white passes and black is
+  ahead, it passes too to close the game.
+- **Đánh thua** (play to lose): the trainer passes every turn and white wins.
+- **Tắt** (off).
+
+Switch modes inside the Go window (the **⚫ Trainer** box under "Ván cờ") or in the **⚫ Cờ vây** panel. The mode
+is remembered, so you can pick it first and then sit down at the board; it works with the panel closed. At the end,
+press the game's **Xong ván** (finish) to get the result.
+
+The panel also has:
+
+- **Sức tính** (strength): trial games per move, 3,000 / 8,000 / 20,000. More is stronger but slower (20,000 takes a
+  few seconds a move; the game stays smooth meanwhile). The game's strongest opponent tries 1,500 a move.
+- **Đi hộ một nước** (play one move for me) and **Phân tích** (analyse the current position).
+- **Hạ đối thủ xuống mức yếu nhất khi vào ván** (weaken the opponent when a game starts, off by default): an almost
+  sure win, but it no longer counts as beating a strong player and rewards based on the opponent's skill (where there are any) are lower.
+
+Without weakening, playing to win is not a 100 % sure win against the strongest opponents.
 
 <a id="updates"></a>
 

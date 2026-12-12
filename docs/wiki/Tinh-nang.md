@@ -32,7 +32,7 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 - **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn.
 - **Thọ nguyên**: cộng thêm năm sống (+100 / +500 hoặc tùy chọn).
 - **Sửa số lỗi**: sửa các số đã hỏng (rỗng, vô cực, quá lớn), ví dụ từ save cũ.
-- Số lớn hiện dạng gọn, ví dụ **9.007,19 nghìn tỷ**.
+- Số lớn hiện dạng gọn, ví dụ **1.000 nghìn tỷ**.
 
 <br clear="right">
 
@@ -242,9 +242,9 @@ Xem bản đang chạy và bản mới nhất, **Kiểm tra bản mới**, cập
 ## Số lượng và cách hiện số
 
 - **Không giới hạn**: linh thạch, cống hiến, thọ nguyên, chỉ số, số năm nhảy tu vi và số vật phẩm cộng bao nhiêu cũng
-  được; hệ số tu luyện tới ×1 tỷ (game nhân hệ số này mỗi lượt, lớn hơn sẽ tràn số). Mức trần duy nhất là **9.007.199.254.740.991** (khoảng 9.007 nghìn tỷ): số lớn hơn thì máy tính
-  không lưu chính xác được và game sẽ tính sai. Hào cảm vẫn theo thang 0–100 của game.
-- **Số lớn được viết gọn** trong bảng và thông báo để không tràn khung: `1,23 triệu`, `45,6 tỷ`, `9.007,19 nghìn tỷ`.
+  được; hệ số tu luyện tới ×1 tỷ (game nhân hệ số này mỗi lượt, lớn hơn sẽ tràn số). Mức trần duy nhất là **1.000.000.000.000.000** (1 triệu tỷ): gần mức đó máy tính không còn lưu số
+  chính xác, game sẽ tính sai. Hào cảm vẫn theo thang 0–100 của game.
+- **Số lớn được viết gọn** trong bảng và thông báo để không tràn khung: `1,23 triệu`, `45,6 tỷ`, `1.000 nghìn tỷ`.
   Số dưới 1 triệu vẫn viết đủ.
 - **Ô nhập số** nhận cả cách viết có dấu chấm hay dấu cách: `1.000.000`, `1 000 000` đều là một triệu. Trên điện thoại
   ô này mở bàn phím số.

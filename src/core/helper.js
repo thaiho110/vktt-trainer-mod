@@ -109,7 +109,7 @@ export function getRealmLabel(n) {
 
 export const round = (v, digits = 2) => Math.round(v * 10 ** digits) / 10 ** digits;
 export const formatNumber = (v) => setNum(v).toLocaleString('vi-VN');
-// Short form for big numbers so they fit a panel row: 999.999 as is, then "1,23 triệu", "45,6 tỷ", "9.007,2 nghìn tỷ".
+// Short form for big numbers so they fit a panel row: 999.999 as is, then "1,23 triệu", "45,6 tỷ", "1.000 nghìn tỷ".
 const COMPACT = new Intl.NumberFormat('vi-VN', { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 2, roundingMode: 'trunc', useGrouping: 'always' });
 export const formatCompact = (v) => {
   const n = setNum(v);

@@ -33,7 +33,7 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 - **Cống hiến** (sect contribution): +100 / +1,000 or a custom amount.
 - **Thọ nguyên** (lifespan): extra years of life (+100 / +500 or custom).
 - **Sửa số lỗi** (fix broken numbers): repairs empty, infinite or too-large values, for example from an old save.
-- Big numbers are shown short, for example **9.007,19 nghìn tỷ** (9,007.19 trillion).
+- Big numbers are shown short, for example **1.000 nghìn tỷ** (1,000 trillion).
 
 <br clear="right">
 
@@ -246,10 +246,10 @@ previous version) and the auto-check toggle. Details on the [Updates](Updates) p
 ## Amounts and how numbers are shown
 
 - **No limits**: spirit stones, contribution, lifespan, traits, years per jump and item counts take any amount; the
-  cultivation multiplier goes up to ×1 billion (the game applies it every tick, so more would overflow). The only ceiling is **9,007,199,254,740,991** (about 9 quadrillion): past it a computer can't
+  cultivation multiplier goes up to ×1 billion (the game applies it every tick, so more would overflow). The only ceiling is **1,000,000,000,000,000** (1 quadrillion): not far above it a computer can't
   store whole numbers exactly and the game would miscalculate. Affinity keeps the game's 0–100 scale.
 - **Big numbers are shortened** in panels and toasts so they fit: `1,23 triệu` (1.23 million), `45,6 tỷ` (45.6
-  billion), `9.007,19 nghìn tỷ` (9,007.19 trillion). Numbers under a million are shown in full.
+  billion), `1.000 nghìn tỷ` (1,000 trillion). Numbers under a million are shown in full.
 - **Amount boxes** accept `1.000.000` or `1 000 000` as one million, and open the number keyboard on phones.
 - **Sửa số lỗi** (fix broken numbers, Resources panel): repairs numbers that broke (empty, infinite, past the
   ceiling), for example in an old save or from another mod.

@@ -49,10 +49,10 @@ export function createScope() {
   return scope;
 }
 
-// "1.000.000", "1 000 000", "1,000,000" → 1000000 (groups of 3 digits); "1,5" or "1.5" → 1.5.
+// "1.000.000", "1 000 000", "1,000,000" → 1000000 (groups of 3 digits); "1,5", "1.5", "0,500" → decimals.
 export function parseAmount(v, fallback = 0) {
   const t = String(v ?? '').trim();
-  if (/^-?\d{1,3}([.,\s_]\d{3})+$/.test(t)) return setNum(t.replace(/[.,\s_]/g, ''), fallback);
+  if (/^-?[1-9]\d{0,2}([.,\s_]\d{3})+$/.test(t)) return setNum(t.replace(/[.,\s_]/g, ''), fallback);
   return setNum(t.replace(',', '.'), fallback);
 }
 

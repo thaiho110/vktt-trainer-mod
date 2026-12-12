@@ -1,14 +1,14 @@
 // =========================================================================
 //  TRAINER - Upper bounds for what the trainer writes.
-//  Amounts are free: the only bound is MAX, the largest whole number JS stores exactly (~9 triệu tỷ).
-//  Past it numbers lose precision, and past ~1.8e308 they become Infinity, which breaks the game's maths
+//  Amounts are free: the only bound is MAX = 1 triệu tỷ (1e15). JS stores whole numbers exactly up to
+//  ~9e15, so the game still has room to add its own amounts on top. Past that numbers lose precision, and past ~1.8e308 they become Infinity, which breaks the game's maths
 //  and save. Affinity keeps the game's own 0–100 scale. Totals are clamped (not only the amount added),
 //  so a value that already broke in a save is fixed the next time it is touched, or at once with the
 //  "Sửa số lỗi" button.
 // =========================================================================
 import { setNum } from './helper.js';
 
-export const MAX = Number.MAX_SAFE_INTEGER; // 9.007.199.254.740.991
+export const MAX = 1e15; // 1.000.000.000.000.000, ~1/9 of Number.MAX_SAFE_INTEGER
 
 export const LIMITS = Object.freeze({
   linhThach: MAX,

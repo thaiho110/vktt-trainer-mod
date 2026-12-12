@@ -38,7 +38,7 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 | 🧪 Linh bổ | Tâm pháp 1 ô, 12 loại × mọi hệ, mỗi món bổ một chỉ số |
 | 🌊 Pháp bảo Thủy/Băng | Pháp bảo hệ Thủy / Băng cân bằng theo cảnh giới |
 | 💞 Hào cảm NPC · 💒 Cầu tự · ⏳ Thọ nguyên NPC | Công cụ cho NPC |
-| 🎲 Trò chơi nhỏ | Cờ vây, Ô ăn quan: gợi ý hoặc tự chơi hộ để thắng / thua; Giải trận, Phá cơ quan: lộ đáp án hoặc tự giải |
+| 🎲 Trò chơi nhỏ | Cờ vây, Ô ăn quan: gợi ý hoặc tự chơi hộ để thắng / thua; Giải trận, Phá cơ quan: lộ đáp án hoặc tự giải; Câu cá, Việc vặt, Đám trẻ: tự làm hộ |
 
 Mảnh do Trainer đặt vào kinh mạch **không bao giờ sinh nghịch**, được luyện hóa trọn ngay và không cần cảnh giới
 (`src/core/placement.js`).

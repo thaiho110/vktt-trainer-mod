@@ -25,7 +25,7 @@ const dirName = (cell, dir) => {
   if (body && typeof body.dirText === 'function') { try { return body.dirText(cell, dir); } catch (e) { /* fall through */ } }
   return (cell >= 7 ? dir === 1 : dir === -1) ? 'sang trái' : 'sang phải';
 };
-const moveName = (m) => cellName(m.cell) + ' ' + dirName(m.cell, m.dir);
+export const moveName = (m) => cellName(m.cell) + ' ' + dirName(m.cell, m.dir);
 
 // Score every move of the player by alpha-beta search, deepening until the time budget is used.
 // Resolves { moves: [{ cell, dir, value }] best first, depth }.
@@ -58,11 +58,32 @@ export async function rankMoves(st, budgetMs = 1500, maxDepth = 14) {
 export const STRENGTH = Object.freeze({ 800: 'Nhanh (0,8 giây)', 2000: 'Kỹ (2 giây)', 5000: 'Rất kỹ (5 giây)' });
 export const BET = Object.freeze({ 0: 'Không cược', max: 'Cược tối đa khi đánh thắng' });
 
-const points = (st, side) => { const m = mancalaEngine(); return m ? m.mancalaPoints(st, side) : 0; };
-const leadText = (st) => {
+export const points = (st, side) => { const m = mancalaEngine(); return m ? m.mancalaPoints(st, side) : 0; };
+export const leadText = (st) => {
   const d = points(st, 0) - points(st, 1);
   return d === 0 ? 'ngang điểm' : d > 0 ? 'mình hơn ' + d + ' điểm' : 'mình kém ' + (-d) + ' điểm';
 };
+
+// Box + arrow (the sowing direction) on the best cell of the board (svg.qm-oaq-svg inside `root`).
+export function drawMancala(a, again, root) {
+  if (!hasDom() || !a || !a.moves.length) return;
+  // While the window still animates the last sowing it shows the old board: draw once it is done.
+  const chip = document.querySelector(root + ' .qm-chip small');
+  if (chip && /đang rải/.test(chip.textContent)) { clearMarkLayers(); return; }
+  const body = gameModule(BODY_MODULE);
+  if (!body || typeof body.cellRect !== 'function') return;
+  const layer = markLayer(document.querySelector(root + ' svg.qm-oaq-svg'), again);
+  if (!layer) return;
+  const m = a.moves[0]; // only the best: the 2nd is often the same cell
+  const r = body.cellRect(m.cell);
+  const left = dirName(m.cell, m.dir) === 'sang trái';
+  const color = MARK_COLORS[0];
+  layer.append(svgEl('rect', { x: r.x + 6, y: r.y + 6, width: r.w - 12, height: r.h - 12, fill: 'none', stroke: color, 'stroke-width': 5, rx: 6 }));
+  const y = r.y + r.h - 18;
+  const x1 = r.cx + (left ? 22 : -22);
+  const x2 = r.cx + (left ? -22 : 22);
+  layer.append(svgEl('path', { d: `M${x1} ${y} L${x2} ${y} M${x2} ${y} l${left ? 8 : -8} -7 M${x2} ${y} l${left ? 8 : -8} 7`, stroke: color, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }));
+}
 
 export default {
   kind: 'mancala',
@@ -107,26 +128,6 @@ export default {
     if (a && !st.over && st.turn === ME) rows.push(['Nên rải', a.moves.slice(0, 3).map((m, i) => (i + 1) + '. ' + moveName(m)).join('  ')], ['Độ sâu', a.depth + ' nước']);
     return rows;
   },
-  // Box + arrow (the sowing direction) on the best cell of the game's board (svg.qm-oaq-svg).
-  draw(q, a, again) {
-    if (!hasDom() || !a || !a.moves.length) return;
-    // While the window still animates the last sowing it shows the old board: draw once it is done.
-    const chip = document.querySelector('.qm-mancala .qm-chip small');
-    if (chip && /đang rải/.test(chip.textContent)) { clearMarkLayers(); return; }
-    const body = gameModule(BODY_MODULE);
-    if (!body || typeof body.cellRect !== 'function') return;
-    const layer = markLayer(document.querySelector('svg.qm-oaq-svg'), again);
-    if (!layer) return;
-    a.moves.slice(0, 1).forEach((m, i) => { // only the best: the 2nd is often the same cell
-      const r = body.cellRect(m.cell);
-      const left = dirName(m.cell, m.dir) === 'sang trái';
-      const color = MARK_COLORS[i];
-      layer.append(svgEl('rect', { x: r.x + 6, y: r.y + 6, width: r.w - 12, height: r.h - 12, fill: 'none', stroke: color, 'stroke-width': i === 0 ? 5 : 3, ...(i > 0 && { 'stroke-dasharray': '6 4' }), rx: 6 }));
-      const y = r.y + r.h - 18;
-      const x1 = r.cx + (left ? 22 : -22);
-      const x2 = r.cx + (left ? -22 : 22);
-      layer.append(svgEl('path', { d: `M${x1} ${y} L${x2} ${y} M${x2} ${y} l${left ? 8 : -8} -7 M${x2} ${y} l${left ? 8 : -8} 7`, stroke: color, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }));
-    });
-  },
+  draw: (q, a, again) => drawMancala(a, again, '.qm-mancala'),
   clear: clearMarkLayers,
 };

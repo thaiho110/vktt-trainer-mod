@@ -219,6 +219,7 @@ function tick() {
   // A game already open when the page loaded (no state change yet) gets its first look here.
   const key = currentKey(o);
   if (key !== s.key) { s.key = key; step(); notify(); }
+  syncBox(); // also when off: the box is how the player turns the helper on
   if (s.mode === 'off') return;
   const nudge = !game.over(q) && !game.myTurn(q) && game.nudge ? game.nudge(q) : null;
   if (!nudge) s.nudgeSince = 0;
@@ -228,7 +229,6 @@ function tick() {
   if ((s.mode === 'hint' || s.mode === 'reveal') && s.analysis && s.analysis.key === key && game.draw && game.myTurn(q) && !game.over(q)) {
     try { game.draw(q, s.analysis, true); } catch (e) { /* the window is gone */ }
   }
-  syncBox();
 }
 
 export function startHelper(tt) {

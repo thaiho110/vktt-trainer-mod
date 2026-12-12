@@ -288,6 +288,23 @@ xoay ô sát văn trước khi chúng sáng, rồi xoay nốt, thường phá tr
 Câu đố dò bẫy để tới cửa. **Lộ bẫy** gạch đỏ mọi ô bẫy và vẽ lối an toàn ngắn nhất tới cửa (vòng vàng). **Tự đi**:
 Trainer đi theo lối ấy tới cửa, không giẫm bẫy nào.
 
+### 🎣 Câu cá
+
+**Tự câu**: mỗi lần quăng cần, Trainer kéo cá lên gọn (không đứt dây, không sổng), tới số lần quăng chọn ở **Số lần
+quăng** (1 / 3 / 6 / 12, mặc định 6).
+
+### 🧹 Việc vặt
+
+Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt.").
+
+### 🧒 Đám trẻ
+
+<img src="images/kids-hide.png" alt="Chỗ trốn của bọn trẻ được khoanh trên bản đồ trốn tìm">
+
+Trò chơi với bọn trẻ trong làng. **Gợi ý**: trốn tìm khoanh chỗ từng đứa trốn và ghi tên chỗ; ô ăn quan đánh dấu
+nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **Chơi thắng**: Trainer tự chơi tới khi thắng (trốn tìm mở
+đúng chỗ, bắn bi tính đường bi, đá cầu và thả diều ghi điểm vượt kỷ lục). **Nhường**: Trainer chịu thua cho bọn trẻ.
+
 <a id="cap-nhat"></a>
 
 ## ⬆️ Cập nhật

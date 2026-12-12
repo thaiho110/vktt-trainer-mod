@@ -3,6 +3,23 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.0.3 — 2026-12-12
+
+### Sửa lỗi
+
+- Bỏ giới hạn số lượng; số lớn được viết gọn để không tràn khung (a4bf056)
+- Bảng mod không còn nhảy ô nhập số trên màn hình nhỏ; nút đều hàng, nhập được 1.000.000 (40732a3)
+- Keep cultivation numbers below the safe ceiling (a59fb42)
+- Sửa số lỗi brings the cultivation multiplier back to its own cap (e385bc3)
+- Cap amounts at 1 triệu tỷ to leave the game headroom; read "0,500" as a decimal (dbfa97f)
+- Free amounts, steady panel layout; add the wiki (#9) (89833ff)
+
+### Thay đổi khác
+
+- Thêm wiki: hướng dẫn cài đặt, cách dùng từng bảng kèm ảnh, cập nhật và hỏi đáp (def739b)
+- Describe free amounts and short numbers; new panel screenshots (46bcce1)
+- CLAUDE.md states the 1e15 cap (af4e647)
+
 ## 1.0.2 — 2026-12-12
 
 ### Tính năng mới

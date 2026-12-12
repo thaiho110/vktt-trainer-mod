@@ -305,6 +305,35 @@ Trò chơi với bọn trẻ trong làng. **Gợi ý**: trốn tìm khoanh chỗ
 nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **Chơi thắng**: Trainer tự chơi tới khi thắng (trốn tìm mở
 đúng chỗ, bắn bi tính đường bi, đá cầu và thả diều ghi điểm vượt kỷ lục). **Nhường**: Trainer chịu thua cho bọn trẻ.
 
+### 👣 Truy tung
+
+<img src="images/tracking-reveal.png" alt="Lối kẻ bị truy (vàng), kế hoạch (xanh), chỗ hắn đang ở (đỏ) và hang ổ (vòng vàng)">
+
+**Lộ dấu**: vẽ đường kẻ bị truy đi (vàng), chỗ hắn đang ở (vòng đỏ), hang ổ (vòng vàng) và kế hoạch đi (xanh).
+**Tự truy**: Trainer đi theo kế hoạch. **Đích khi tự truy**: *Tới hang ổ* (mặc định, lấy đồ không phải đánh) hoặc
+*Chặn đầu* (đánh, có ưu thế).
+
+### 🥷 Tiềm hành
+
+**Chỉ cách**: Trainer biết trước số may rủi ẩn của từng trạm, nên tính được cả đường: chọn lối vào, lúc vào, rồi ở mỗi
+trạm Lách bóng hay Chờ sơ hở, có Nín khí, có Ghé rương không, để lọt vào không ai hay mà lấy được nhiều rương nhất.
+**Tự lẻn**: Trainer làm theo, trừ khi đường nào cũng bị bắt. Bị phát hiện thì bạn tự chọn Đánh hay Rút.
+
+### 🔎 Điều tra
+
+<img src="images/inquiry-reveal.png" alt="Hộp Trainer chỉ tên hung thủ trên thẻ Việc làm">
+
+**Lộ hung thủ**: ghi tên hung thủ. **Tự phá án**: Trainer hỏi nhân chứng thứ nhất (để biết động cơ thật) rồi chỉ mặt
+hung thủ kèm động cơ ấy: phá án trọn vẹn, chỉ tốn một canh.
+
+### ⛰️ Tranh đoạt
+
+<img src="images/race-hint.png" alt="Gợi ý các nước tới lúc đoạt báu vật">
+
+Xúc xắc của trò này định sẵn theo từng lượt, nên Trainer thử trước các nước đi (đi tiếp, đi tắt, nghỉ, cản, khích…)
+và tìm đường **một mình đoạt báu vật**. **Gợi ý** ghi cả chuỗi nước; **Tự tranh** đi theo. Trainer không rủ liên thủ
+(dễ bị phản); nếu không có đường nào lấy được báu vật mà khỏi phải đánh, Trainer chỉ ghi ra để bạn tự quyết.
+
 <a id="cap-nhat"></a>
 
 ## ⬆️ Cập nhật

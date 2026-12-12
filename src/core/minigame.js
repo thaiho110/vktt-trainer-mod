@@ -336,13 +336,14 @@ export const svgEl = (tag, attrs) => {
   Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, String(v)));
   return e;
 };
-// Put a <g class="tt-mg-mark"> on an svg; `again` (the periodic redraw) only adds it if it is missing.
-export function markLayer(svg, again) {
+// Put a <g class="tt-mg-mark"> on an svg; `again` (the periodic redraw) only adds it if it is missing, or
+// if `sig` (what the marks were placed from, e.g. the board's coordinates) changed since.
+export function markLayer(svg, again, sig = '') {
   if (!svg) return null;
   const old = svg.querySelector(':scope > g.tt-mg-mark');
-  if (old && again) return null;
+  if (old && again && old.getAttribute('data-sig') === sig) return null;
   if (old) old.remove();
-  const g = svgEl('g', { class: 'tt-mg-mark' });
+  const g = svgEl('g', { class: 'tt-mg-mark', 'data-sig': sig });
   svg.append(g);
   return g;
 }

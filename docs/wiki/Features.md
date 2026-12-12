@@ -315,6 +315,36 @@ capturing marks the best move as above; marbles gives the angle and power to sho
 trainer plays until it wins (opens the right spots, works out marble shots, beats the record in shuttlecock and kite
 flying). **Nhường** (let them win): the trainer gives the game to the kids.
 
+### 👣 Truy tung — Tracking
+
+<img src="images/tracking-reveal.png" alt="The target's route (gold), the plan (green), where it is now (red) and its lair (gold ring)">
+
+**Lộ dấu** (reveal): draws the target's route (gold), where it is now (red ring), its lair (gold ring) and the plan
+(green). **Tự truy** (auto): the trainer walks the plan. **Đích khi tự truy** (goal): *Tới hang ổ* (the lair, default:
+the loot without a fight) or *Chặn đầu* (cut it off: a fight with the upper hand).
+
+### 🥷 Tiềm hành — Stealth
+
+**Chỉ cách** (show the way): the trainer knows each station's hidden luck roll, so it works out the whole run: the
+way in and when, then at each station sneak or wait, hold breath or not, open the chest or not, to get through unseen
+with the most chests. **Tự lẻn** (auto): the trainer does it, unless every way ends in capture. If you are caught, you choose fight or retreat.
+
+### 🔎 Điều tra — Inquiry
+
+<img src="images/inquiry-reveal.png" alt="The Trainer box naming the culprit on the Việc làm tab">
+
+**Lộ hung thủ** (reveal): names the culprit. **Tự phá án** (auto): the trainer asks the first witness (to learn the
+real motive), then accuses the culprit with that motive: the case is fully solved in one watch.
+
+### ⛰️ Tranh đoạt — Race
+
+<img src="images/race-hint.png" alt="The hint: the moves up to taking the treasure">
+
+This game's dice are fixed per turn, so the trainer tries the moves ahead (move, shortcut, rest, block, provoke…) and
+finds a way to **take the treasure alone**. **Gợi ý** (hint) lists the moves; **Tự tranh** (auto) plays them. The
+trainer never asks for an alliance (allies may betray); if no way gets the treasure without a fight, it only shows the
+closest one and leaves the choice to you.
+
 <a id="updates"></a>
 
 ## ⬆️ Cập nhật — Updates

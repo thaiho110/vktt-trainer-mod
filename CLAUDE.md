@@ -8,7 +8,7 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
 - `mod.yaml`, `main.js`: manifest and entry. `main.js` imports `src/features/index.js`.
 - `src/features/*.js`: one panel per file, registered in `src/features/index.js` (order = menu order).
 - `src/core/*.js`: game access and logic. `helper.js`/`env.js` wrap the game; `limits.js` caps every value
-  the mod writes at `Number.MAX_SAFE_INTEGER` (amounts are otherwise free; affinity stays 0–100); `placement.js` places pieces on the meridian grid without nghịch (reverse-element points).
+  the mod writes at `MAX` = 1e15 (amounts are otherwise free; multiplier ×1e9; affinity stays 0–100); `placement.js` places pieces on the meridian grid without nghịch (reverse-element points).
 - `src/ui/`: wrappers over the game's UI kit (`tt.ui.kit`).
   Show numbers with `formatCompact` (helper.js) so big ones fit a row. Amount boxes use `ui.amountPicker` /
   `ui.inputRow` / `ui.presets`, laid out by `LAYOUT_CSS` in `kit.js`: the game rebuilds kit buttons, so inline

@@ -1,4 +1,5 @@
 // Dev tool: node tools/game_eval.mjs <file.js> — runs an async JS body in the live game page (helpers: mod(k), content(extraItems)).
+import { CONTENT_URL_JS } from './game_content_url.mjs';
 import { spawn } from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
 const body = fs.readFileSync(process.argv[2], 'utf8');
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'vkttc-'));
@@ -16,7 +17,7 @@ await send('Page.navigate', { url: 'https://van-kiep-tu-tien.vuhaiquan2k1.worker
 for (let i = 0; i < 60; i++) { await sleep(500); if (await evalJs("!!(window.__tuTienPatch && __tuTienPatch['game/content'])")) break; }
 const res = await evalJs(`(async () => { try {
   const mod = (k) => { const [names, get] = __tuTienPatch[k]; const vals = get(); const o = {}; names.split(',').forEach((n, i) => o[n] = vals[i]); return o; };
-  const content = async (extra) => { const docs = await mod('game/content').fetchDocs(location.origin + '/assets/content-DbO7cx7G.json'); for (const k of Object.keys(docs)) if (!k.startsWith('/content/')) delete docs[k]; if (extra) docs['/content/items/zz_tien_trainer.yaml'] = extra; return mod('core/content/load').buildContentFromDocs(docs); };
+  const content = async (extra) => { const docs = await mod('game/content').fetchDocs(await (${CONTENT_URL_JS})()); for (const k of Object.keys(docs)) if (!k.startsWith('/content/')) delete docs[k]; if (extra) docs['/content/items/zz_tien_trainer.yaml'] = extra; return mod('core/content/load').buildContentFromDocs(docs); };
   ${body}
 } catch (e) { return 'ERR ' + (e && e.stack || e); } })()`);
 console.log(typeof res === 'string' ? res : JSON.stringify(res, null, 1));

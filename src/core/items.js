@@ -8,6 +8,7 @@ import { getAllItems, getBag, getCharacter, getItemDef, setNum } from './helper.
 import { callAction, runAction } from './actions.js';
 import { PLACE_REASON, placeSafely } from './placement.js';
 import { recalcGrid } from './meridian.js';
+import { EXPECTED_ITEMS } from './item_count.js';
 
 // Id prefixes used in content/items/*.yaml (rule: item.<mod id>_<name>).
 export const ITEM_PREFIX = 'item.tien_trainer_';
@@ -68,7 +69,13 @@ export function bestGodItem(items, colors) {
 // Warn once if the game dropped the content section (a validator error drops all of it).
 export function checkItemsLoaded() {
   const count = loadItems(ITEM_PREFIX).length;
-  if (count) { logRecord(`Loaded ${count} items from content/items.`); return true; }
+  if (count >= EXPECTED_ITEMS) { logRecord(`Loaded ${count} items from content/items.`); return true; }
+  if (count) {
+    logRecord(`Only ${count}/${EXPECTED_ITEMS} trainer items loaded: the game dropped the rest (see the errors above). `
+      + 'The installed content/items is probably from an old version — remove the mod and install the latest tien_trainer.zip.');
+    toast(`Trainer: chỉ nạp được ${count}/${EXPECTED_ITEMS} vật phẩm — có thể đang cài bản cũ, hãy cài lại tien_trainer.zip mới nhất.`);
+    return true;
+  }
   logRecord('No trainer items in content: content/items/*.yaml was rejected — see the mod log for the validator error.');
   toast('Trainer: không nạp được vật phẩm của mod (xem nhật ký mod).');
   return false;

@@ -334,6 +334,15 @@ Xúc xắc của trò này định sẵn theo từng lượt, nên Trainer thử
 và tìm đường **một mình đoạt báu vật**. **Gợi ý** ghi cả chuỗi nước; **Tự tranh** đi theo. Trainer không rủ liên thủ
 (dễ bị phản); nếu không có đường nào lấy được báu vật mà khỏi phải đánh, Trainer chỉ ghi ra để bạn tự quyết.
 
+### 🎰 Sòng bạc
+
+<img src="images/casino-hint.png" alt="Gợi ý cửa thắng ở bàn đổ xúc xắc">
+
+**Mặc định tắt**: chỉ chạy khi bạn tự bật. Mọi lượt gieo của sòng (cả lúc nhà cái gian) đều định sẵn theo số nước đã
+đi, nên Trainer biết trước ván nào thắng. **Gợi ý**: ghi cách thắng ván tới (cửa nào, bát nào, rút hay dằn, con trùng
+nào). **Thắng hộ**: Trainer chơi ở bàn bạn đang ngồi, ngồi lại bàn vài lần nếu cần để "xoay vận", rồi thắng; dừng sau
+số ván chọn ở **Số ván thắng hộ mỗi lần bật** (1 / 3 / 5 / 10). Trainer không nhìn lén, nên sòng không nghi.
+
 <a id="cap-nhat"></a>
 
 ## ⬆️ Cập nhật

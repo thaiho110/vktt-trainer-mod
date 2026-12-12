@@ -3,14 +3,14 @@
 **Tiếng Việt** · [English](Features)
 
 Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết các bảng cần đang ở trong một kiếp (riêng bảng
-**⬆️ Cập nhật** dùng được mọi lúc). Mọi giá trị mod ghi đều có giới hạn trên để game không hỏng (xem
-[Giới hạn](#gioi-han)).
+**⬆️ Cập nhật** dùng được mọi lúc). Số lượng không giới hạn, số lớn được viết gọn (xem
+[Số lượng và cách hiện số](#gioi-han)).
 
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
 [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cập nhật](#cap-nhat)
+[Thọ nguyên NPC](#tho-nguyen-npc) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
@@ -31,7 +31,8 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 - **Linh thạch**: +1.000 / +10.000 / +100.000, hoặc nhập số rồi **+ Cộng**.
 - **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn.
 - **Thọ nguyên**: cộng thêm năm sống (+100 / +500 hoặc tùy chọn).
-- **Đưa về giới hạn**: kéo các giá trị đã vượt giới hạn (ví dụ từ save cũ) về mức an toàn.
+- **Sửa số lỗi**: sửa các số đã hỏng (rỗng, vô cực, quá lớn), ví dụ từ save cũ.
+- Số lớn hiện dạng gọn, ví dụ **9.007,19 nghìn tỷ**.
 
 <br clear="right">
 
@@ -42,7 +43,6 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 <img src="images/p-stats.png" align="right" width="260" alt="Bảng Chỉ số & thân thể">
 
 - **Chỉ số**: cộng cùng lúc cho mọi chỉ số (căn cốt, ngộ tính, thần thức…), hoặc **+ Cộng riêng** cho một chỉ số.
-  Mỗi chỉ số tối đa 999.
 - **Hồi phục thương thế**: chữa hết thương.
 - **Reset nhờn thuốc**: xóa bộ đếm nhờn đan để đan dược có tác dụng lại như mới.
 
@@ -54,9 +54,9 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 
 <img src="images/p-cultivation.png" align="right" width="260" alt="Bảng Tu luyện">
 
-- **Hệ số tu luyện**: nhân thẳng tốc độ tu luyện khi ngồi thiền / bế quan (×2, ×5, ×10, ×50 hoặc tự nhập, tối đa
-  ×1000). Lưu vào save; **↺ Về ×1** để trả về bình thường.
-- **Nhảy thẳng tu vi**: cộng ngay lượng tu vi bằng X năm ngồi thiền tự nhiên (tối đa 10.000 năm mỗi lần). Game tự
+- **Hệ số tu luyện**: nhân thẳng tốc độ tu luyện khi ngồi thiền / bế quan (×2, ×5, ×10, ×50 hoặc tự nhập bao
+  nhiêu cũng được). Lưu vào save; **↺ Về ×1** để trả về bình thường.
+- **Nhảy thẳng tu vi**: cộng ngay lượng tu vi bằng X năm ngồi thiền tự nhiên (không giới hạn số năm). Game tự
   lên tiểu cảnh giới; **đột phá đại cảnh giới vẫn phải tự làm**, tu vi dư dồn vào bình cảnh.
 
 <br clear="right">
@@ -124,7 +124,7 @@ lại; thể chất đang dùng được đánh dấu. Một số thể chất (
 <img src="images/p-items.png" align="right" width="260" alt="Bảng Thêm vật phẩm">
 
 Gõ ít nhất 2 ký tự để tìm theo tên trong **toàn bộ vật phẩm của game** (đan dược, pháp bảo, công pháp, nguyên liệu…).
-Chỉnh **SL** (số lượng) rồi bấm **Thêm**. Mỗi món tối đa 99.999 trong túi.
+Chỉnh **SL** (số lượng) rồi bấm **Thêm**.
 
 <br clear="right">
 
@@ -239,18 +239,13 @@ Xem bản đang chạy và bản mới nhất, **Kiểm tra bản mới**, cập
 
 <a id="gioi-han"></a>
 
-## Giới hạn
+## Số lượng và cách hiện số
 
-| Giá trị | Tối đa |
-| --- | --- |
-| Linh thạch | 999.999.999.999 |
-| Cống hiến | 99.999.999 |
-| Thọ nguyên cộng thêm | 100.000 năm |
-| Mỗi chỉ số | 999 |
-| Hệ số tu luyện | ×1000 |
-| Nhảy tu vi mỗi lần | 10.000 năm |
-| Mỗi vật phẩm trong túi | 99.999 |
-| Thọ nguyên NPC cộng thêm | 100.000 năm |
-| Hào cảm | 100 |
-
-Số lớn hơn sẽ làm hỏng cách game tính toán và hiển thị, nên mod kẹp lại.
+- **Không giới hạn**: linh thạch, cống hiến, thọ nguyên, chỉ số, hệ số tu luyện, số năm nhảy tu vi và số vật phẩm cộng
+  bao nhiêu cũng được. Mức trần duy nhất là **9.007.199.254.740.991** (khoảng 9.007 nghìn tỷ): số lớn hơn thì máy tính
+  không lưu chính xác được và game sẽ tính sai. Hào cảm vẫn theo thang 0–100 của game.
+- **Số lớn được viết gọn** trong bảng và thông báo để không tràn khung: `1,23 triệu`, `45,6 tỷ`, `9.007,19 nghìn tỷ`.
+  Số dưới 1 triệu vẫn viết đủ.
+- **Ô nhập số** nhận cả cách viết có dấu chấm hay dấu cách: `1.000.000`, `1 000 000` đều là một triệu. Trên điện thoại
+  ô này mở bàn phím số.
+- **Sửa số lỗi** (bảng Tài nguyên): sửa các số đã hỏng (rỗng, vô cực, vượt mức trần), ví dụ từ save cũ hay mod khác.

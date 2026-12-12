@@ -3,14 +3,14 @@
 [Tiếng Việt](Tinh-nang) · **English**
 
 Open the **Mod** button in the bottom-right corner and pick a panel. Most panels need a run in progress (only
-**⬆️ Cập nhật** works at any time). Every value the mod writes has an upper limit so the game doesn't break (see
-[Limits](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
+**⬆️ Cập nhật** works at any time). Amounts have no limits and big numbers are shortened (see
+[Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
 [New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Meridians](#meridians) ·
 [Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
 [Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
-[NPC lifespan](#npc-lifespan) · [Updates](#updates)
+[NPC lifespan](#npc-lifespan) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
@@ -32,7 +32,8 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 - **Linh thạch** (spirit stones): +1,000 / +10,000 / +100,000, or type an amount and click **+ Cộng**.
 - **Cống hiến** (sect contribution): +100 / +1,000 or a custom amount.
 - **Thọ nguyên** (lifespan): extra years of life (+100 / +500 or custom).
-- **Đưa về giới hạn**: brings values that went over the limits (from an old save, say) back to safe levels.
+- **Sửa số lỗi** (fix broken numbers): repairs empty, infinite or too-large values, for example from an old save.
+- Big numbers are shown short, for example **9.007,19 nghìn tỷ** (9,007.19 trillion).
 
 <br clear="right">
 
@@ -42,7 +43,7 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 
 <img src="images/p-stats.png" align="right" width="260" alt="Stats panel">
 
-- **Chỉ số** (traits): raise every trait at once, or one trait with **+ Cộng riêng**. Each trait caps at 999.
+- **Chỉ số** (traits): raise every trait at once, or one trait with **+ Cộng riêng**.
 - **Hồi phục thương thế**: heal all injuries.
 - **Reset nhờn thuốc**: reset pill tolerance so pills work at full strength again.
 
@@ -55,9 +56,9 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 <img src="images/p-cultivation.png" align="right" width="260" alt="Cultivation panel">
 
 - **Hệ số tu luyện** (multiplier): multiplies your cultivation speed while meditating or in closed-door training
-  (×2, ×5, ×10, ×50 or custom, up to ×1000). Saved with the run; **↺ Về ×1** resets it.
-- **Nhảy thẳng tu vi** (jump): adds the cultivation of X years of natural meditation at once (up to 10,000 years per
-  click). The game raises minor realms by itself; **major breakthroughs are still up to you**, and the surplus waits
+  (×2, ×5, ×10, ×50 or any custom amount). Saved with the run; **↺ Về ×1** resets it.
+- **Nhảy thẳng tu vi** (jump): adds the cultivation of X years of natural meditation at once (any number of
+  years). The game raises minor realms by itself; **major breakthroughs are still up to you**, and the surplus waits
   at the bottleneck.
 
 <br clear="right">
@@ -125,7 +126,7 @@ and bonuses; the current one is marked. Some constitutions (Cửu Âm, Cửu U�
 <img src="images/p-items.png" align="right" width="260" alt="Add items panel">
 
 Type at least 2 letters to search **every item in the game** by name (pills, treasures, techniques, materials…).
-Set **SL** (quantity) and click **Thêm**. Up to 99,999 of each item in the bag.
+Set **SL** (quantity) and click **Thêm**.
 
 <br clear="right">
 
@@ -242,18 +243,13 @@ previous version) and the auto-check toggle. Details on the [Updates](Updates) p
 
 <a id="limits"></a>
 
-## Limits
+## Amounts and how numbers are shown
 
-| Value | Maximum |
-| --- | --- |
-| Spirit stones | 999,999,999,999 |
-| Sect contribution | 99,999,999 |
-| Extra lifespan | 100,000 years |
-| Each trait | 999 |
-| Cultivation multiplier | ×1000 |
-| Cultivation jump per click | 10,000 years |
-| Each item in the bag | 99,999 |
-| Extra NPC lifespan | 100,000 years |
-| Affinity | 100 |
-
-Larger numbers break the game's maths and display, so the mod clamps them.
+- **No limits**: spirit stones, contribution, lifespan, traits, the cultivation multiplier, years per jump and item
+  counts take any amount. The only ceiling is **9,007,199,254,740,991** (about 9 quadrillion): past it a computer can't
+  store whole numbers exactly and the game would miscalculate. Affinity keeps the game's 0–100 scale.
+- **Big numbers are shortened** in panels and toasts so they fit: `1,23 triệu` (1.23 million), `45,6 tỷ` (45.6
+  billion), `9.007,19 nghìn tỷ` (9,007.19 trillion). Numbers under a million are shown in full.
+- **Amount boxes** accept `1.000.000` or `1 000 000` as one million, and open the number keyboard on phones.
+- **Sửa số lỗi** (fix broken numbers, Resources panel): repairs numbers that broke (empty, infinite, past the
+  ceiling), for example in an old save or from another mod.

@@ -12,6 +12,7 @@ import spiritRoot from './spirit_root.js';
 import constitution from './constitution.js';
 import intent from './intent.js';
 import meridian from './meridian.js';
+import fire from './fire.js';
 import items from './items.js';
 import storage from './storage.js';
 import godItems from './god_items.js';
@@ -20,7 +21,7 @@ import waterItems from './water_items.js';
 import affinity from './affinity.js';
 import offspring from './offspring.js';
 import npcLifespan from './npc_lifespan.js';
-import go from './go.js';
+import minigames from './minigames.js';
 import update from './update.js';
 
 export const FEATURES = Object.freeze([
@@ -32,6 +33,7 @@ export const FEATURES = Object.freeze([
   constitution,
   intent,
   meridian,
+  fire,
   items,
   storage,
   godItems,
@@ -40,6 +42,6 @@ export const FEATURES = Object.freeze([
   affinity,
   offspring,
   npcLifespan,
-  go,
+  minigames,
   update,
 ]);

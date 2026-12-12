@@ -9,9 +9,11 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
 - `src/features/*.js`: one panel per file, registered in `src/features/index.js` (order = menu order).
 - `src/core/*.js`: game access and logic. `helper.js`/`env.js` wrap the game; `limits.js` caps every value
   the mod writes at `MAX` = 1e15 (amounts are otherwise free; multiplier ×1e9; affinity stays 0–100); `placement.js` places pieces on the meridian grid without nghịch (reverse-element points).
-- `src/core/go.js` + `src/features/go.js`: Go mini-game helper. The open game is `run.active.questMode` (kind `go`);
-  moves go through `game.questModeAct` like a click; search reuses the game's engine (`core/encounter/quest_mode/go`).
-  It runs from `ready()` (not the panel) and puts its mode buttons inside the game's Go window, which covers mod panels.
+- Mini-game helpers: `src/core/minigame.js` (shared engine: modes, auto-play loop, the "Trainer" box injected into the
+  game's window, which covers mod panels), one adapter per game kind in `src/core/games/*.js`, panel
+  `src/features/minigames.js` (list new adapters in `GAMES`). The open game is `run.active.questMode`; moves go through
+  `game.questModeAct` like a click; searches reuse the game's own engines (`core/encounter/quest_mode/*`). It runs from
+  `ready()`, not from the panel.
 - `src/ui/`: wrappers over the game's UI kit (`tt.ui.kit`).
   Show numbers with `formatCompact` (helper.js) so big ones fit a row. Amount boxes use `ui.amountPicker` /
   `ui.inputRow` / `ui.presets`, laid out by `LAYOUT_CSS` in `kit.js`: the game rebuilds kit buttons, so inline

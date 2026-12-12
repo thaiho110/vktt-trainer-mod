@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.0.2 — 2026-12-12
+
+### Tính năng mới
+
+- Mod tự kiểm và cập nhật bản mới ngay trong game, có nút quay về bản trước (4303d7c)
+
 ## 1.0.1 — 2026-12-12
 
 ### Sửa lỗi

@@ -43,6 +43,7 @@ const modEvents = []; window.dispatchEvent = (e) => modEvents.push(e.type+':'+e.
 entry.boot(tt, mod); entry.ready(tt, mod);
 console.log('actions:', Object.keys(actions).join(','));
 console.log('panels:', panels.map(p=>p.id+'='+p.title).join(' | '));
+const readySubs = subs.size; // features may keep one page-wide listener from ready()
 const cleanups = panels.map(p => p.mount(new El('panel'), tt));
 console.log('kit created', created, 'subs', subs.size, 'buttons', clicks.length);
 for (const [text, fn] of clicks.slice()) { try { fn(); } catch (e) { failures.push('click ' + text + ': ' + e.message); console.log('CLICK FAIL', text, e.message); } }
@@ -58,7 +59,7 @@ logs.filter(l=>/fail|Error|Duplicate/i.test(l)).forEach((l) => failures.push('mo
 toasts.filter(t=>t.startsWith('Lỗi')).forEach((t) => failures.push('toast: ' + t));
 cleanups.forEach(c => c && c());
 console.log('after close: subs', subs.size, 'destroyed', destroyed, 'of created', created);
-if (subs.size) failures.push(subs.size + ' subscriptions left after closing panels');
+if (subs.size > readySubs) failures.push((subs.size - readySubs) + ' subscriptions left after closing panels');
 const saved = structuredClone(state.run);
 // runStart -> birth dialog
 listeners.runStart.forEach(f => f({origin:'x', constitution:'the_chat.pham_the'}));

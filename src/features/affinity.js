@@ -52,8 +52,8 @@ export default {
 
     el.append(
       ui.note('Đặt thẳng thiện cảm (Thân thiết ≥60, Có thiện cảm ≥20). Chỉ nâng, không hạ. Thân thiết là nền để tỏ tình → cầu hôn.'),
+      ui.inputRow(ui.text('Điểm (0–100)'), points.el),
       ui.line(
-        ui.text('Điểm'), points.el,
         ui.button({
           text: '💞 Tất cả người đã quen', kind: 'chinh',
           onClick: () => {

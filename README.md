@@ -25,7 +25,7 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 
 | Bảng | Công dụng |
 | --- | --- |
-| 💎 Tài nguyên | Linh thạch, cống hiến, thọ nguyên (có giới hạn trên) |
+| 💎 Tài nguyên | Linh thạch, cống hiến, thọ nguyên (không giới hạn, số lớn viết gọn) |
 | 📊 Chỉ số & thân thể | Cộng chỉ số, hồi phục thương thế, đặt lại số lần dùng đan |
 | ⚡ Tu luyện | Hệ số tu luyện, nhảy thẳng số năm tu vi |
 | ✨ Khởi đầu kiếp | Chọn linh căn và căn cốt; tự hỏi mỗi khi vào kiếp mới |
@@ -64,6 +64,10 @@ Bản Windows cài từ thư mục mod thì vẫn cập nhật bằng cách ché
 
 Mỗi bản phát hành ghi rõ phiên bản game đã thử (`game_version` trong `mod.yaml`). Bản web luôn tự cập nhật nên mod
 có thể hỏng sau khi game cập nhật. Muốn chơi ổn định thì nên dùng bản Windows.
+
+## Wiki
+
+Hướng dẫn cài đặt, cách dùng từng bảng (có ảnh) và hỏi đáp: <https://github.com/thaiho110/vktt-trainer-mod/wiki>.
 
 ## Phát triển
 

@@ -1,10 +1,10 @@
 // ⚡ Tu luyện: cultivation speed multiplier + jump +X years of cultivation.
 import {
-  gameModule, getCharacter, getCultivationMultiplier, getCultivationSpeed, getRealmLabel, round, setNum,
+  formatCompact, gameModule, getCharacter, getCultivationMultiplier, getCultivationSpeed, getRealmLabel, round, setNum,
 } from '../core/helper.js';
 import { logRecord } from '../core/env.js';
 import { runAction } from '../core/actions.js';
-import { clamp, LIMITS } from '../core/limits.js';
+import { clamp, LIMITS, MAX } from '../core/limits.js';
 import { panelMount } from '../ui/kit.js';
 
 export default {
@@ -28,23 +28,24 @@ export default {
       if (!ch || typeof ch.addTuVi !== 'function') { logRecord('themNam: missing character.addTuVi'); return undefined; }
       const rate = getCultivationSpeed(n, actEnv.content);
       if (!(rate > 0)) return undefined;
-      ch.addTuVi(actEnv, years * rate);
-      return `Trainer · Nhảy +${years} năm tu vi → ${getRealmLabel(n)}`;
+      // years × rate can pass MAX at high realms: add at most what keeps tu vi a safe number.
+      ch.addTuVi(actEnv, Math.max(0, Math.min(years * rate, MAX - setNum(n.tuVi))));
+      return `Trainer · Nhảy +${formatCompact(years)} năm tu vi → ${getRealmLabel(n)}`;
     },
   },
   mount: panelMount((el, ui) => {
     const setMultiplier = (x) => runAction('tocTuLuyen', { x },
       (r) => '⚡ Hệ số tu luyện: ×' + round(getCultivationMultiplier(r.nv)));
     const addYears = (nam) => runAction('themNam', { nam: (nam = Math.min(nam, LIMITS.themNam)) },
-      (r) => '🚀 +' + nam + ' năm tu vi → ' + getRealmLabel(r.nv));
+      (r) => '🚀 +' + formatCompact(nam) + ' năm tu vi → ' + getRealmLabel(r.nv));
 
     el.append(
       ui.section({ title: 'Hệ số tu luyện' }),
       ui.charRow('Đang', (n) => {
         const x = getCultivationMultiplier(n);
-        return '×' + round(x) + (x > 1 ? '' : ' (bình thường)');
+        return '×' + (x >= 1e6 ? formatCompact(x) : round(x)) + (x > 1 ? '' : ' (bình thường)');
       }),
-      ui.note(`Nhân thẳng vào tốc độ tu luyện cuối — ngồi thiền/bế quan lên tu vi nhanh hơn. Lưu vào save, chỉ ảnh hưởng bạn. Tối đa ×${LIMITS.tucTue + 1}.`),
+      ui.note(`Nhân thẳng vào tốc độ tu luyện cuối — ngồi thiền/bế quan lên tu vi nhanh hơn. Lưu vào save, chỉ ảnh hưởng bạn. Tối đa ×${formatCompact(LIMITS.tucTue + 1)}.`),
       ui.amountPicker({
         presets: [2, 5, 10, 50].map((x) => ({ text: '×' + x, value: x })),
         placeholder: 'vd 100', applyText: '⚡ Đặt ×', min: 0, onApply: setMultiplier,
@@ -54,7 +55,7 @@ export default {
       ui.section({ title: 'Nhảy thẳng tu vi (+năm)' }),
       ui.charRow('Cảnh giới', getRealmLabel),
       ui.charRow('Tu vi tự nhiên / năm', (n) => round(getCultivationSpeed(n), 3)),
-      ui.note(`Cộng ngay tu vi bằng X năm ngồi thiền tự nhiên — game tự tinh tiến tiểu cảnh giới & dồn bình cảnh. Tối đa ${LIMITS.themNam} năm mỗi lần.`),
+      ui.note(`Cộng ngay tu vi bằng X năm ngồi thiền tự nhiên — game tự tinh tiến tiểu cảnh giới & dồn bình cảnh. Không giới hạn số năm.`),
       ui.amountPicker({
         presets: [10, 50, 100, 500].map((nam) => ({ text: '+' + nam + ' năm', value: nam })),
         placeholder: 'số năm', applyText: '🚀 Cộng năm', min: 0, onApply: addYears,

@@ -1,0 +1,39 @@
+// =========================================================================
+//  TRAINER - FEATURE LIST
+//  Each feature = one panel. Shape:
+//    { id, title, actions?: { name: handler(env, arg) }, boot?(tt, mod), ready?(tt, mod), mount(el, tt) }
+//  Order here = order in the floating "Mod" button. Add a feature: write the file, list it here.
+// =========================================================================
+import resources from './resources.js';
+import stats from './stats.js';
+import cultivation from './cultivation.js';
+import birth from './birth.js';
+import spiritRoot from './spirit_root.js';
+import constitution from './constitution.js';
+import meridian from './meridian.js';
+import items from './items.js';
+import storage from './storage.js';
+import godItems from './god_items.js';
+import buffItems from './buff_items.js';
+import waterItems from './water_items.js';
+import affinity from './affinity.js';
+import offspring from './offspring.js';
+import npcLifespan from './npc_lifespan.js';
+
+export const FEATURES = Object.freeze([
+  resources,
+  stats,
+  cultivation,
+  birth,
+  spiritRoot,
+  constitution,
+  meridian,
+  items,
+  storage,
+  godItems,
+  buffItems,
+  waterItems,
+  affinity,
+  offspring,
+  npcLifespan,
+]);

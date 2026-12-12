@@ -1,0 +1,203 @@
+# Pháp bảo Thủy/Băng chính đạo của Trainer. Game tự nạp file này từ gói mod (content/items/).
+# Cân bằng theo vật thật cùng cảnh giới (KHÔNG mạnh như thần khí). Dùng làm bản mệnh hoặc đặt vào kinh mạch.
+# Chính đạo: tag kiem/tran/phu (di_bao chỉ dành cho phẩm 8), effect chill/cleanse/regen/endure/mark.
+# Panel tự chia nhóm theo canh_gioi: 5 = Hóa Thần (phẩm 7), 4 = Nguyên Anh (phẩm 6).
+
+- id: item.tien_trainer_thuy_han_giang_kiem
+  ten: "Hàn Giang Kiếm"
+  loai: phap_khi
+  pham_cap: 7
+  canh_gioi: 5
+  he: [thuy]
+  gia: 24000
+  tag: [kiem]
+  hinh: ["XXXX", ".X.."]
+  mo_ta: "Kiếm rèn từ hàn thiết đáy Hàn Giang, lưỡi phủ một tầng sương mỏng không tan. Thuần chính thủy đạo, một trảm cuốn cả khúc sông dựng sóng. (Hợp làm bản mệnh — nội tại Liệt.)"
+  chieu:
+    dang: cong
+    ten: "Hàn Giang Nhất Trảm"
+    phi: 31
+    hoi: 2
+    uy: 1.25
+
+- id: item.tien_trainer_thuy_huyen_bang_tien
+  ten: "Huyền Băng Thần Tiễn"
+  loai: phap_khi
+  pham_cap: 7
+  canh_gioi: 5
+  he: [bang]
+  gia: 20000
+  hinh: ["X.", "XX", "XX"]
+  mo_ta: "Cung băng vạn năm, dây kết linh ti sương tuyết. Mũi tên trúng đích thì hàn khí bám xương, địch chậm hẳn một nhịp. (Hợp làm bản mệnh — nội tại Hàn.)"
+  chieu:
+    dang: cong
+    ten: "Huyền Băng Hàn Tiễn"
+    phi: 31
+    hoi: 1
+    uy: 0.9
+    effects:
+      - { kind: chill, turns: 2, ratio: 0.15, chance: 0.8 }
+
+- id: item.tien_trainer_thuy_lao_phuoc_tran
+  ten: "Thủy Lao Phược Trận"
+  loai: phap_khi
+  pham_cap: 7
+  canh_gioi: 5
+  he: [thuy]
+  gia: 22000
+  tag: [tran]
+  hinh: ["XXX", ".X."]
+  mo_ta: "Trận bàn thủy đạo chính tông, bày ra thì nước dâng thành lao ngục vô hình trói địch tại chỗ. (Hợp làm bản mệnh — nội tại Trói.)"
+  chieu:
+    dang: khong_che
+    ten: "Thủy Lao Thiên Phược"
+    phi: 31
+    hoi: 3
+    uy: 0.78
+    scope: spread
+    controlTurns: 1
+    controlChance: 0.8
+    effects:
+      - { kind: mark, mark: thuy_lao_an, markName: "Thủy lao ấn", turns: 2, ratio: 0.3, chance: 0.85 }
+
+- id: item.tien_trainer_thuy_bang_tam_giap
+  ten: "Băng Tâm Hộ Đạo Giáp"
+  loai: phap_khi
+  pham_cap: 7
+  canh_gioi: 5
+  he: [bang, thuy]
+  gia: 26000
+  hinh: ["AB", "BA", "A."]
+  bi_dong: { khi_huyet: 2, ho_the: 2 }
+  mo_ta: "Giáp luyện từ băng tâm ngàn năm, dựng lên thì độc, lửa, dấu ấn đều đông lại rồi vỡ. Hộ đạo giữ thân, thuần chính. (Hợp làm bản mệnh — nội tại Kim Chung.)"
+  chieu:
+    dang: thu
+    ten: "Băng Tâm Hộ Đạo"
+    phi: 30
+    hoi: 3
+    uy: 1.12
+    shieldTurns: 3
+    effects:
+      - { kind: cleanse, turns: 1, chance: 1, count: 2 }
+      - { kind: endure, turns: 2, chance: 1 }
+
+- id: item.tien_trainer_thuy_thanh_lien_quyet
+  ten: "Thanh Liên Tịnh Thủy Quyết"
+  loai: cong_phap
+  pham_cap: 7
+  canh_gioi: 5
+  he: [thuy]
+  gia: 18000
+  tag: [phu]
+  bi_dong: { khi_huyet: 2 }
+  hinh: ["XX.", ".XX", "..X"]
+  mo_ta: "Công pháp tịnh thủy nhà Phật, cam lộ thanh liên rưới xuống gột thương thế cả tổ đội. Chính đạo hồi phục. (Hợp làm bản mệnh — nội tại Hút Huyết.)"
+  chieu:
+    dang: hoi_phuc
+    ten: "Thanh Liên Cam Lộ"
+    phi: 31
+    hoi: 2
+    uy: 1.05
+    scope: allies
+    effects:
+      - { kind: regen, turns: 2, ratio: 0.2, chance: 1 }
+      - { kind: cleanse, turns: 1, chance: 1, count: 1 }
+
+- id: item.tien_trainer_thuy_lanh_tuyen_kiem
+  ten: "Lãnh Tuyền Kiếm"
+  loai: phap_khi
+  pham_cap: 6
+  canh_gioi: 4
+  he: [thuy]
+  gia: 9000
+  tag: [kiem]
+  hinh: ["XXX", ".X."]
+  mo_ta: "Kiếm tôi trong lãnh tuyền đầu non, lưỡi lạnh buốt tay. Thủy đạo chính tông, một kiếm rạch nước thành vệt. (Hợp làm bản mệnh — nội tại Liệt.)"
+  chieu:
+    dang: cong
+    ten: "Lãnh Tuyền Trảm"
+    phi: 18
+    hoi: 2
+    uy: 1.05
+
+- id: item.tien_trainer_thuy_bang_lang_tien
+  ten: "Băng Lăng Tiễn"
+  loai: phap_khi
+  pham_cap: 6
+  canh_gioi: 4
+  he: [bang]
+  gia: 8600
+  hinh: ["X.", "XX", "X."]
+  mo_ta: "Tên kết từ lăng băng sắc như dao, trúng đích thì hàn khí lan ra ghìm bước địch. (Hợp làm bản mệnh — nội tại Hàn.)"
+  chieu:
+    dang: cong
+    ten: "Băng Lăng Xuyên Tâm"
+    phi: 17
+    hoi: 1
+    uy: 0.85
+    effects:
+      - { kind: chill, turns: 2, ratio: 0.12, chance: 0.75 }
+
+- id: item.tien_trainer_thuy_van_khon_tran
+  ten: "Thủy Vân Khốn Trận"
+  loai: phap_khi
+  pham_cap: 6
+  canh_gioi: 4
+  he: [thuy]
+  gia: 8800
+  tag: [tran]
+  hinh: ["XXX", "X.."]
+  mo_ta: "Trận nước xoay thành vực, giam địch trong dòng xoáy không thoát. Thủy đạo chính tông. (Hợp làm bản mệnh — nội tại Trói.)"
+  chieu:
+    dang: khong_che
+    ten: "Thủy Vân Khốn Long"
+    phi: 16
+    hoi: 3
+    uy: 0.75
+    scope: spread
+    controlChance: 0.6
+    effects:
+      - { kind: mark, mark: thuy_van_an, markName: "Thủy vân ấn", turns: 2, ratio: 0.3, chance: 0.85 }
+
+- id: item.tien_trainer_thuy_huyen_vu_bang_giap
+  ten: "Huyền Vũ Băng Giáp"
+  loai: phap_khi
+  pham_cap: 6
+  canh_gioi: 4
+  he: [bang, thuy]
+  gia: 9800
+  hinh: ["AB", "BA", "A."]
+  bi_dong: { khi_huyet: 2, ho_the: 1 }
+  mo_ta: "Giáp mai Huyền Quy phủ băng, đòn đánh vào bị sương đóng cuốn lệch. Hộ thân thuần chính. (Hợp làm bản mệnh — nội tại Kim Chung.)"
+  chieu:
+    dang: thu
+    ten: "Huyền Vũ Băng Thuẫn"
+    phi: 18
+    hoi: 3
+    uy: 1.15
+    shieldTurns: 2
+    effects:
+      - { kind: endure, turns: 2, ratio: 0.25, chance: 1 }
+      - { kind: cleanse, turns: 1, chance: 1, count: 1 }
+
+- id: item.tien_trainer_thuy_tinh_thuy_lien
+  ten: "Tịnh Thủy Liên Hoa"
+  loai: cong_phap
+  pham_cap: 6
+  canh_gioi: 4
+  he: [thuy]
+  gia: 8300
+  tag: [phu]
+  bi_dong: { khi_huyet: 1 }
+  hinh: ["XX.", ".XX"]
+  mo_ta: "Đóa sen tịnh thủy nở trên mặt nước, cam lộ rưới gột thương thế tổ đội. Chính đạo hồi phục. (Hợp làm bản mệnh — nội tại Hút Huyết.)"
+  chieu:
+    dang: hoi_phuc
+    ten: "Tịnh Thủy Cam Lộ"
+    phi: 17
+    hoi: 2
+    uy: 1.05
+    scope: allies
+    effects:
+      - { kind: regen, turns: 2, ratio: 0.25, chance: 1 }
+      - { kind: cleanse, turns: 1, chance: 1, count: 1 }

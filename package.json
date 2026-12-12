@@ -1,0 +1,17 @@
+{
+  "name": "tien-trainer",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Trainer mod for Vạn Kiếp Tu Tiên (dev tooling only; the mod itself has no dependencies).",
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/gen_god_items.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "validate": "node tools/validate_items.mjs .",
+    "test:placement": "node tools/test_placement.mjs .",
+    "build": "node tools/build_zip.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

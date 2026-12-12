@@ -1,0 +1,14 @@
+id: tien_trainer
+name: Trainer
+version: 2.1.0
+api_version: 1
+game_version: 0.3.2
+author: VKTT Modder
+description: >-
+  Bộ cheat an toàn, mỗi tính năng một panel (mở từ nút nổi "Mod"): Tài nguyên, Chỉ số & thân thể,
+  Tu luyện (hệ số + nhảy năm), Khởi đầu kiếp (hỏi linh căn + căn cốt khi vào kiếp mới), Linh căn,
+  Căn cốt (thể chất), Kinh mạch, Thêm vật phẩm, Túi chứa đồ, Thần khí, Linh bổ (tâm pháp bổ từng chỉ số, mọi hệ),
+  Pháp bảo Thủy/Băng, Hào cảm NPC, Cầu tự, và Thọ nguyên NPC.
+  Chỉ sửa env.run.nhanVat / run.npc qua action, giao diện dựng bằng ui.kit của game.
+  Vật phẩm của mod (thần khí, pháp bảo Thủy/Băng) khai trong content/items/*.yaml.
+script: main.js

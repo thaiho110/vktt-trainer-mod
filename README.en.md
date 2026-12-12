@@ -119,7 +119,7 @@ Releasing takes no manual version edits:
 
 | Workflow | When | What |
 | --- | --- | --- |
-| **CI** (`ci.yml`) | every push to `beta`/`main`, every PR, weekly | `check` and `smoke` on Node 22 and 24, generated files up to date, zip build; a job running the live game's validator (reports, never blocks); on PRs into `main`, checks the PR comes from `beta` |
+| **CI** (`ci.yml`) | every push to `beta`/`main`, every PR | `check` and `smoke` on Node 22 and 24, generated files up to date, zip build; on PRs into `main`, checks the PR comes from `beta` |
 | **Release PR** (`release-pr.yml`) | every push to `beta` | keeps the `chore(release)` PR and then the `Release` PR open (steps 1–2 above) |
 | **Publish release** (`publish.yml`) | every push to `main`, or by hand for an existing tag | tags the version and publishes the GitHub Release with the zip |
 | **Claude Code** (`claude.yml`) | `@claude` in an issue or PR comment, by someone with write access | Claude answers, reviews or makes the change |

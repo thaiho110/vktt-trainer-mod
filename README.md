@@ -118,7 +118,7 @@ Phát hành không cần sửa phiên bản bằng tay:
 
 | Workflow | Khi nào | Làm gì |
 | --- | --- | --- |
-| **CI** (`ci.yml`) | mỗi lần push vào `beta`/`main`, mỗi PR, hằng tuần | `check` và `smoke` trên Node 22 và 24, kiểm tra tệp sinh tự động đã cập nhật, đóng gói zip; một job chạy bộ kiểm tra của game thật (chỉ báo, không chặn); với PR vào `main`, kiểm tra PR đến từ `beta` |
+| **CI** (`ci.yml`) | mỗi lần push vào `beta`/`main`, mỗi PR | `check` và `smoke` trên Node 22 và 24, kiểm tra tệp sinh tự động đã cập nhật, đóng gói zip; với PR vào `main`, kiểm tra PR đến từ `beta` |
 | **Release PR** (`release-pr.yml`) | mỗi lần push vào `beta` | giữ PR `chore(release)` rồi PR `Release` (bước 1–2 ở trên) |
 | **Publish release** (`publish.yml`) | mỗi lần push vào `main`, hoặc chạy tay cho tag có sẵn | gắn tag phiên bản và đăng GitHub Release kèm zip |
 | **Claude Code** (`claude.yml`) | `@claude` trong issue hoặc bình luận PR, bởi người có quyền ghi | Claude trả lời, review hoặc sửa code |

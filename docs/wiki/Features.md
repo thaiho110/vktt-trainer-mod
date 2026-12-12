@@ -243,6 +243,7 @@ the panel closed:
 - **Gợi ý** (hint): shows the move to make on the board; you still play.
 - **Đánh thắng** (play to win): the trainer plays to the end and tries to win.
 - **Đánh thua** (play to lose): the trainer plays to the end and tries to lose.
+- For puzzles: **Tự giải** / **Tự đi** (the trainer does it to the end) and **Lộ bẫy** (show the answer).
 - **Tắt** (off).
 
 The game's window covers mod panels, so it also gets a **🎲 Trainer** box to switch modes while playing. While a game
@@ -278,6 +279,22 @@ hidden in this game, so the trainer looks many more moves ahead than the opponen
 - **Sức tính** (strength): thinking time per move, 0.8 / 2 / 5 seconds.
 - **Tiền cược** (bet): with *Cược tối đa khi đánh thắng*, the first move in play-to-win mode places the highest bet
   the game allows.
+
+### 🔮 Giải trận — Formation puzzle
+
+<img src="images/formation-hint.png" alt="Turns still needed on each cell of the formation board">
+
+The rotate-the-tiles puzzle in secret realms. **Gợi ý** (hint) writes on each wrong cell how many turns it still needs
+(↻1–↻3); **red** cells are danger cells, turn them only while no energy flows through them. **Tự giải** (auto-solve):
+the trainer spends its scans on the costliest cells, turns danger cells before they light up, then the rest; it
+usually breaks the formation cleanly (the full treasure).
+
+### 🪤 Phá cơ quan — Mechanism puzzle
+
+<img src="images/mechanism-reveal.png" alt="Traps marked in red and the safe path on the mechanism board">
+
+The find-the-traps puzzle. **Lộ bẫy** (reveal) crosses out every trap and draws the shortest safe path to the door
+(gold ring). **Tự đi** (auto-walk): the trainer walks that path to the door without stepping on a trap.
 
 <a id="updates"></a>
 

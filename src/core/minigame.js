@@ -9,7 +9,7 @@
 //   - optional: weaken the opponent to the lowest skill when a game starts.
 //
 //  Adapter shape (every function gets the questMode object q):
-//   { kind, title, modes: { mode: 'short label' }, window: { side, after? } (CSS selectors),
+//   { kind, title, classic? (state on q, not q.data), modes: { mode: 'short label' }, window: { side, after? } (CSS selectors),
 //     available(), key(q), myTurn(q), over(q),
 //     analyse?(q, settings) → Promise<analysis|null>, needsAnalysis?(mode) (default: hint & win),
 //     decide?(q, goal, analysis, settings) → action | action[] | null, draw?(q, analysis), clear?(),
@@ -77,7 +77,7 @@ export const helperOf = (kind) => state.get(kind);
 export function openGame(run = getRun()) {
   const q = run && run.active && run.active.questMode;
   const game = q && ADAPTERS.get(q.kind);
-  if (!game || !q.data) return null;
+  if (!game || (!q.data && !game.classic)) return null; // classic kinds keep their state on q itself
   try { if (!game.available()) return null; } catch (e) { return null; }
   return { q, game, s: state.get(q.kind) };
 }
@@ -216,13 +216,16 @@ function tick() {
   const o = openGame();
   if (!o) return;
   const { s, game, q } = o;
+  // A game already open when the page loaded (no state change yet) gets its first look here.
+  const key = currentKey(o);
+  if (key !== s.key) { s.key = key; step(); notify(); }
   if (s.mode === 'off') return;
   const nudge = !game.over(q) && !game.myTurn(q) && game.nudge ? game.nudge(q) : null;
   if (!nudge) s.nudgeSince = 0;
   else if (!s.nudgeSince) s.nudgeSince = Date.now();
   else if (Date.now() - s.nudgeSince > (game.nudgeAfter ?? NUDGE_AFTER)) { s.nudgeSince = 0; playAction(nudge); }
   if ((s.mode === 'win' || s.mode === 'lose' || s.mode === 'auto') && !game.over(q) && game.myTurn(q) && Date.now() - s.movedAt > RETRY_AFTER) step();
-  if ((s.mode === 'hint' || s.mode === 'reveal') && s.analysis && s.analysis.key === currentKey(o) && game.draw && game.myTurn(q) && !game.over(q)) {
+  if ((s.mode === 'hint' || s.mode === 'reveal') && s.analysis && s.analysis.key === key && game.draw && game.myTurn(q) && !game.over(q)) {
     try { game.draw(q, s.analysis, true); } catch (e) { /* the window is gone */ }
   }
   syncBox();

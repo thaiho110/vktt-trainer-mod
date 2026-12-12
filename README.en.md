@@ -39,7 +39,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | 🧪 Spirit tonics (Linh bổ) | One-cell heart techniques, 12 kinds × every element, each buffs one stat |
 | 🌊 Water/Ice treasures (Pháp bảo Thủy/Băng) | Water and ice treasures balanced for their realm |
 | 💞 NPC affinity · 💒 Offspring · ⏳ NPC lifespan | NPC helpers |
-| 🎲 Mini-games (Trò chơi nhỏ) | Go, mandarin square capturing: move hints, or let the trainer play to win / to lose |
+| 🎲 Mini-games (Trò chơi nhỏ) | Go, mandarin square capturing: hints, or play to win / to lose; formation and mechanism puzzles: show the answer or auto-solve |
 
 Pieces the trainer places on the meridian grid **never add backlash (nghịch)**, are fully mastered at once and ignore
 the realm requirement (`src/core/placement.js`).

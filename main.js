@@ -7,8 +7,7 @@ import { setEnv, logRecord } from './src/core/env.js';
 import { runFunction } from './src/core/helper.js';
 import { safeHandler } from './src/core/actions.js';
 import { FEATURES } from './src/features/index.js';
-
-const MOD_ID = 'tien_trainer'; // must match mod.yaml
+import { MOD_ID, VERSION } from './src/core/version.js';
 
 function boot(tuTien, mod) {
   setEnv(tuTien, mod);
@@ -36,7 +35,7 @@ function ready(tuTien, mod) {
 (window.tuTienMods ??= []).push({
   id: MOD_ID,
   name: 'Trainer',
-  version: '1.0.1',
+  version: VERSION,
   apiVersion: 1,
   boot,
   ready,

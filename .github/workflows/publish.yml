@@ -76,3 +76,23 @@ jobs:
             gh release create "$TAG" tien_trainer.zip --title "Trainer $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag --latest=$LATEST
           fi
           echo "### Published $TAG" >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the dist branch (in-game updater)
+        if: steps.tag.outputs.tag != ''
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          # The mod's ⬆️ Cập nhật panel reads latest.json + tien_trainer.zip from this branch through
+          # raw.githubusercontent.com. Only the highest version goes there.
+          HIGHEST=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
+          [ "$TAG" = "$HIGHEST" ] || { echo "$TAG is not the latest release; dist unchanged."; exit 0; }
+          node tools/dist_manifest.mjs tien_trainer.zip "$RUNNER_TEMP/latest.json" "${TAG#v}"
+          git worktree add -q --orphan -b dist-new "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          cp "$GITHUB_WORKSPACE/tien_trainer.zip" "$RUNNER_TEMP/latest.json" .
+          printf '%s\n' "# Trainer — latest build" "" \
+            "Written by publish.yml for the mod's in-game updater. Do not edit; every release replaces this branch." "" \
+            "- latest.json: version, game version, size, SHA-256, notes" "- tien_trainer.zip: $TAG" > README.md
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "dist: $TAG"
+          git push -f origin HEAD:dist
+          echo "### dist branch now serves $TAG" >> "$GITHUB_STEP_SUMMARY"

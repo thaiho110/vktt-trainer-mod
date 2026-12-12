@@ -2,7 +2,8 @@
 //   node tools/bump_version.mjs <patch|minor|major|auto|X.Y.Z> [--since <git ref>]
 // "auto" picks the bump from the commit messages since the last v* tag (Conventional Commits):
 //   "type!:" or "BREAKING CHANGE" → major, "feat" → minor, anything else → patch.
-// Files: mod.yaml (version), main.js (version: '…'), package.json + package-lock.json.
+//   A "Release-As: X.Y.Z" line in a commit body overrides that (the highest one wins).
+// Files: mod.yaml (version), src/core/version.js (VERSION = '…'), package.json + package-lock.json.
 // Prints the new version on stdout (last line) so CI can read it.
 import { execFileSync } from 'child_process';
 import fs from 'fs';
@@ -39,6 +40,8 @@ export function commitsSince(ref, until = 'HEAD') {
 }
 
 export function bumpKind(commits) {
+  const pinned = commits.flatMap((c) => [...c.body.matchAll(/^Release-As:\s*(\d+\.\d+\.\d+)\s*$/gim)].map((m) => m[1]));
+  if (pinned.length) return pinned.sort((x, y) => { const p = x.split('.').map(Number); const q = y.split('.').map(Number); return q[0] - p[0] || q[1] - p[1] || q[2] - p[2]; })[0];
   if (commits.some((c) => /^\w+(\([^)]*\))?!:/.test(c.subject) || /BREAKING CHANGE/.test(c.body))) return 'major';
   if (commits.some((c) => /^feat(\([^)]*\))?:/.test(c.subject))) return 'minor';
   return 'patch';
@@ -60,9 +63,9 @@ export function currentVersion() {
 
 export function setVersion(v) {
   write('mod.yaml', read('mod.yaml').replace(/^version:.*$/m, `version: ${v}`));
-  const main = read('main.js');
-  if (!/version: '[^']*'/.test(main)) throw new Error("main.js has no version: '…'");
-  write('main.js', main.replace(/version: '[^']*'/, `version: '${v}'`));
+  const vjs = read('src/core/version.js');
+  if (!/VERSION = '[^']*'/.test(vjs)) throw new Error("src/core/version.js has no VERSION = '…'");
+  write('src/core/version.js', vjs.replace(/VERSION = '[^']*'/, `VERSION = '${v}'`));
   const pkg = JSON.parse(read('package.json'));
   pkg.version = v;
   write('package.json', JSON.stringify(pkg, null, 2) + '\n');

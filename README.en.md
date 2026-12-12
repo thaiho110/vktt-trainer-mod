@@ -96,15 +96,36 @@ generated from the commits:
 | `feat!: …` or `BREAKING CHANGE` | major (1.0.0 → 2.0.0) | marked Breaking |
 
 Add a `Vi: …` line to the commit body to give the Vietnamese changelog its own sentence. Without it the Vietnamese
-changelog reuses the English subject (older commits can be filled in through `docs/changelog-vi.json`). Put
-`[skip release]` in a commit message to skip releasing it.
+changelog reuses the English subject (older commits can be filled in through `docs/changelog-vi.json`).
+
+### Branches and releases
+
+| Branch | Role |
+| --- | --- |
+| `beta` | default branch: every pull request goes here |
+| `main` | release branch: only takes the `beta → main` PR; each merge is a release |
+
+Neither branch accepts direct pushes. Both need CI (`Check (Node 22)`, `Check (Node 24)`) to pass. The `beta → main` PR
+must be merged with **Create a merge commit**.
+
+Releasing takes no manual version edits:
+
+1. Merge your PRs into `beta`. After each push, the bot keeps one PR **`chore(release): vX.Y.Z`** (`release/next → beta`)
+   up to date: it bumps the version and writes `CHANGELOG.md`, `CHANGELOG.vi.md` and `docs/releases/vX.Y.Z.md`.
+2. Merge that PR. The bot then opens **`Release vX.Y.Z`** (`beta → main`).
+3. Merge it. The tag `vX.Y.Z` and the GitHub Release with `tien_trainer.zip` are created.
 
 ### Automation (GitHub Actions)
 
 | Workflow | When | What |
 | --- | --- | --- |
-| **CI** (`ci.yml`) | every push / pull request, and weekly | `check` and `smoke` on Node 22 and 24, generated files up to date, zip build; plus a job running the live game's validator (reports, never blocks) |
-| **Version bump** (`version-bump.yml`) | after CI passes on `main`, or by hand | bumps the version in `mod.yaml`, `main.js` and `package.json` from the commits, commits and tags `vX.Y.Z` |
-| **Release docs** (`release-docs.yml`) | after Version bump, or when a `v*` tag is pushed | writes `CHANGELOG.md`, `CHANGELOG.vi.md` and `docs/releases/vX.Y.Z.md`, publishes the GitHub Release with `tien_trainer.zip` |
+| **CI** (`ci.yml`) | every push to `beta`/`main`, every PR | `check` and `smoke` on Node 22 and 24, generated files up to date, zip build; on PRs into `main`, checks the PR comes from `beta` |
+| **Release PR** (`release-pr.yml`) | every push to `beta` | keeps the `chore(release)` PR and then the `Release` PR open (steps 1–2 above) |
+| **Publish release** (`publish.yml`) | every push to `main`, or by hand for an existing tag | tags the version and publishes the GitHub Release with the zip |
+| **Claude Code** (`claude.yml`) | `@claude` in an issue or PR comment, by someone with write access | Claude answers, reviews or makes the change |
+| **Claude Code Review** (`claude-code-review.yml`) | every PR into `beta` | Claude reviews the PR with inline comments |
+
+The Claude workflows need the [Claude GitHub App](https://github.com/apps/claude) on the repository and a
+`CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`). Project notes for Claude are in [CLAUDE.md](CLAUDE.md).
 
 Changelog: [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG.vi.md](CHANGELOG.vi.md) (Vietnamese).

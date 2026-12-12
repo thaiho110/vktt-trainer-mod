@@ -3,6 +3,18 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.0.1 — 2026-12-12
+
+### Sửa lỗi
+
+- Hỗ trợ game v0.3.3; báo khi chỉ nạp được một phần vật phẩm (thường do đang cài bản mod cũ) (116874c)
+
+### Thay đổi khác
+
+- Nhánh beta nhận mọi PR, main chỉ nhận bản phát hành; phát hành qua PR tự động; thêm Claude Code trên GitHub Actions (3aadf87)
+- Approve the checks of the bot's release PRs (ab89a81)
+- Drop the real-game validator job and the weekly run (3f275aa)
+
 ## 1.0.0 — 2026-12-12
 
 ### Tính năng mới

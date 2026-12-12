@@ -95,15 +95,36 @@ từ các commit:
 | `feat!: …` hoặc `BREAKING CHANGE` | tăng số đầu (1.0.0 → 2.0.0) | đánh dấu Thay đổi lớn |
 
 Thêm một dòng `Vi: …` vào thân commit để có câu tiếng Việt cho nhật ký. Không có dòng đó thì nhật ký tiếng Việt
-dùng câu tiếng Anh (commit cũ có thể bổ sung trong `docs/changelog-vi.json`). Ghi `[skip release]` trong commit để
-không phát hành lần đó.
+dùng câu tiếng Anh (commit cũ có thể bổ sung trong `docs/changelog-vi.json`).
+
+### Nhánh và phát hành
+
+| Nhánh | Vai trò |
+| --- | --- |
+| `beta` | nhánh mặc định: mọi pull request vào đây |
+| `main` | nhánh phát hành: chỉ nhận PR `beta → main`; mỗi lần gộp là một bản phát hành |
+
+Không nhánh nào cho push thẳng. Cả hai cần CI (`Check (Node 22)`, `Check (Node 24)`) đạt. PR `beta → main` phải gộp
+bằng **Create a merge commit**.
+
+Phát hành không cần sửa phiên bản bằng tay:
+
+1. Gộp PR vào `beta`. Sau mỗi lần push, bot giữ một PR **`chore(release): vX.Y.Z`** (`release/next → beta`): tăng phiên
+   bản và viết `CHANGELOG.md`, `CHANGELOG.vi.md`, `docs/releases/vX.Y.Z.md`.
+2. Gộp PR đó. Bot mở tiếp **`Release vX.Y.Z`** (`beta → main`).
+3. Gộp nó. Tag `vX.Y.Z` và GitHub Release kèm `tien_trainer.zip` được tạo.
 
 ### Quy trình tự động (GitHub Actions)
 
 | Workflow | Khi nào | Làm gì |
 | --- | --- | --- |
-| **CI** (`ci.yml`) | mỗi lần push / pull request, và hằng tuần | `check` và `smoke` trên Node 22 và 24, kiểm tra tệp sinh tự động đã cập nhật, đóng gói zip; thêm một job chạy bộ kiểm tra của game thật (chỉ báo, không chặn) |
-| **Version bump** (`version-bump.yml`) | sau khi CI đạt trên `main`, hoặc chạy tay | tăng phiên bản trong `mod.yaml`, `main.js`, `package.json` theo commit, commit và gắn tag `vX.Y.Z` |
-| **Release docs** (`release-docs.yml`) | sau Version bump, hoặc khi push tag `v*` | viết `CHANGELOG.md`, `CHANGELOG.vi.md`, `docs/releases/vX.Y.Z.md`, đăng GitHub Release kèm `tien_trainer.zip` |
+| **CI** (`ci.yml`) | mỗi lần push vào `beta`/`main`, mỗi PR | `check` và `smoke` trên Node 22 và 24, kiểm tra tệp sinh tự động đã cập nhật, đóng gói zip; với PR vào `main`, kiểm tra PR đến từ `beta` |
+| **Release PR** (`release-pr.yml`) | mỗi lần push vào `beta` | giữ PR `chore(release)` rồi PR `Release` (bước 1–2 ở trên) |
+| **Publish release** (`publish.yml`) | mỗi lần push vào `main`, hoặc chạy tay cho tag có sẵn | gắn tag phiên bản và đăng GitHub Release kèm zip |
+| **Claude Code** (`claude.yml`) | `@claude` trong issue hoặc bình luận PR, bởi người có quyền ghi | Claude trả lời, review hoặc sửa code |
+| **Claude Code Review** (`claude-code-review.yml`) | mỗi PR vào `beta` | Claude review PR bằng bình luận trên từng dòng |
+
+Hai workflow Claude cần [Claude GitHub App](https://github.com/apps/claude) trên kho và secret `CLAUDE_CODE_OAUTH_TOKEN`
+(`claude setup-token`). Ghi chú dự án cho Claude nằm trong [CLAUDE.md](CLAUDE.md).
 
 Nhật ký thay đổi: [CHANGELOG.vi.md](CHANGELOG.vi.md) · [CHANGELOG.md](CHANGELOG.md) (tiếng Anh).

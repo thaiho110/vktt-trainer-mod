@@ -1,5 +1,6 @@
 // Dev tool: run src/core/placement.js against the live game (headless Chrome). Usage: node tools/test_placement.mjs <trainer-rework path>
 // Real-game test of src/core/placement.js: build content with our items, a fresh character grid, place pieces.
+import { CONTENT_URL_JS } from './game_content_url.mjs';
 import { spawn } from 'child_process';
 import * as yaml from 'js-yaml';
 import fs from 'fs'; import os from 'os'; import path from 'path';
@@ -25,7 +26,7 @@ const res = await evalJs(`(async () => {
   const gameModule = (k) => mod(k);
   ${placementSrc}
   try {
-    const docs = await mod('game/content').fetchDocs(location.origin + '/assets/content-DbO7cx7G.json');
+    const docs = await mod('game/content').fetchDocs(await (${CONTENT_URL_JS})());
     for (const k of Object.keys(docs)) if (!k.startsWith('/content/')) delete docs[k];
     docs['/content/items/zz_tien_trainer.yaml'] = ${JSON.stringify(items)};
     const content = mod('core/content/load').buildContentFromDocs(docs);

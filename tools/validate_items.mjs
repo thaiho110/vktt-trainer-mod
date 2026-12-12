@@ -1,6 +1,7 @@
 // Dev tool: load the live game in headless Chrome and run ITS content validator on content/items/*.yaml.
 // Usage: node tools/validate_items.mjs <path to trainer-rework>   (needs js-yaml installed and Chrome at the default path)
 // Load the real game in headless Chrome and run its content validator on our item YAML.
+import { CONTENT_URL_JS } from './game_content_url.mjs';
 import { spawn } from 'child_process';
 import * as yaml from 'js-yaml';
 import fs from 'fs';
@@ -29,7 +30,7 @@ const res = await evalJs(`(async () => {
   const P = (k, n) => { const [names, get] = __tuTienPatch[k]; return get()[names.split(',').indexOf(n)]; };
   const ours = ${JSON.stringify(items)};
   try {
-    const docs = await P('game/content', 'fetchDocs')(location.origin + '/assets/content-DbO7cx7G.json');
+    const docs = await P('game/content', 'fetchDocs')(await (${CONTENT_URL_JS})());
     const keys = Object.keys(docs);
     const itemKey = keys.find(k => /items/.test(k));
     for (const k of keys) if (!k.startsWith('/content/')) delete docs[k];

@@ -14,11 +14,19 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 
-export function lastTag() {
-  try { return git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*'); } catch (e) { return null; }
+// Highest release tag (optionally the highest one below `below`, e.g. '1.2.0'), or null.
+// By version, not by ancestry: release tags sit on main's merge commits, which beta never contains.
+export function lastTag(below) {
+  const cmp = (x, y) => { const p = x.split('.').map(Number); const q = y.split('.').map(Number); return p[0] - q[0] || p[1] - q[1] || p[2] - q[2]; };
+  let tags = [];
+  try { tags = git('tag', '--list', 'v[0-9]*').split('\n').filter((t) => /^v\d+\.\d+\.\d+$/.test(t)); } catch (e) { return null; }
+  if (below) tags = tags.filter((t) => cmp(t.slice(1), below) < 0);
+  tags.sort((a, b) => cmp(b.slice(1), a.slice(1)));
+  return tags[0] || null;
 }
 
-// Commits in ref..until (all history up to `until` when ref is null): [{ hash, subject, body }], oldest first, release commits skipped.
+// Commits in ref..until (all history up to `until` when ref is null): [{ hash, subject, body }], oldest first,
+// release and merge commits skipped.
 export function commitsSince(ref, until = 'HEAD') {
   const SEP = '\u001e';
   const END = '\u001f';
@@ -27,7 +35,7 @@ export function commitsSince(ref, until = 'HEAD') {
   return raw.split(END).map((c) => c.trim()).filter(Boolean).map((c) => {
     const [hash, subject, body = ''] = c.split(SEP);
     return { hash, subject: subject.trim(), body: body.trim() };
-  }).filter((c) => !/^(chore\(release\)|docs\(changelog\))/.test(c.subject));
+  }).filter((c) => !/^(chore\(release\)|docs\(changelog\)|Merge )/.test(c.subject));
 }
 
 export function bumpKind(commits) {
@@ -70,7 +78,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const arg = process.argv[2] || 'auto';
   const sinceIdx = process.argv.indexOf('--since');
   const since = sinceIdx > 0 ? process.argv[sinceIdx + 1] : lastTag();
-  const from = currentVersion();
+  // "auto" counts from the last release, so re-running it on an already bumped beta gives the same version.
+  const from = arg === 'auto' && since && sinceIdx < 0 ? since.slice(1) : currentVersion();
   let kind = arg;
   if (arg === 'auto') {
     const commits = commitsSince(since);

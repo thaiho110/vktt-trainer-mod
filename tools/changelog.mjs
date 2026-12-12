@@ -10,7 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { commitsSince, currentVersion } from './bump_version.mjs';
+import { commitsSince, currentVersion, lastTag } from './bump_version.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -90,11 +90,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const version = (args[0] && !args[0].startsWith('--') ? args[0] : currentVersion()).replace(/^v/, '');
   const { execFileSync } = await import('child_process');
   const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch (e) { return null; } };
-  // An already tagged version is documented up to its tag, from the tag before it; otherwise HEAD.
+  // From the highest release tag below this version, up to this version's tag if it has one, else HEAD.
   const tagged = git('rev-parse', '-q', '--verify', `refs/tags/v${version}`);
   const until = opt('--until') || (tagged ? `v${version}` : 'HEAD');
   let since = opt('--since');
-  if (since === undefined) since = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', tagged ? `v${version}^` : 'HEAD');
+  if (since === undefined) since = lastTag(version);
   const date = opt('--date') || new Date().toISOString().slice(0, 10);
   const commits = commitsSince(since || null, until);
   const entries = commits.map(parse);

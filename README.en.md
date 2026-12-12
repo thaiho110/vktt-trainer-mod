@@ -90,10 +90,10 @@ generated from the commits:
 
 | Commit | Version | Changelog section |
 | --- | --- | --- |
-| `feat: …` | minor (2.1.0 → 2.2.0) | Added |
-| `fix: …` | patch (2.1.0 → 2.1.1) | Fixed |
+| `feat: …` | minor (1.0.0 → 1.1.0) | Added |
+| `fix: …` | patch (1.0.0 → 1.0.1) | Fixed |
 | any other type (`docs:`, `ci:`, `refactor:`…) | patch | Changed |
-| `feat!: …` or `BREAKING CHANGE` | major (2.1.0 → 3.0.0) | marked Breaking |
+| `feat!: …` or `BREAKING CHANGE` | major (1.0.0 → 2.0.0) | marked Breaking |
 
 Add a `Vi: …` line to the commit body to give the Vietnamese changelog its own sentence. Without it the Vietnamese
 changelog reuses the English subject (older commits can be filled in through `docs/changelog-vi.json`). Put

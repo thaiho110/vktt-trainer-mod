@@ -89,10 +89,10 @@ từ các commit:
 
 | Commit | Phiên bản | Mục trong nhật ký |
 | --- | --- | --- |
-| `feat: …` | tăng số giữa (2.1.0 → 2.2.0) | Tính năng mới |
-| `fix: …` | tăng số cuối (2.1.0 → 2.1.1) | Sửa lỗi |
+| `feat: …` | tăng số giữa (1.0.0 → 1.1.0) | Tính năng mới |
+| `fix: …` | tăng số cuối (1.0.0 → 1.0.1) | Sửa lỗi |
 | loại khác (`docs:`, `ci:`, `refactor:`…) | tăng số cuối | Thay đổi khác |
-| `feat!: …` hoặc `BREAKING CHANGE` | tăng số đầu (2.1.0 → 3.0.0) | đánh dấu Thay đổi lớn |
+| `feat!: …` hoặc `BREAKING CHANGE` | tăng số đầu (1.0.0 → 2.0.0) | đánh dấu Thay đổi lớn |
 
 Thêm một dòng `Vi: …` vào thân commit để có câu tiếng Việt cho nhật ký. Không có dòng đó thì nhật ký tiếng Việt
 dùng câu tiếng Anh (commit cũ có thể bổ sung trong `docs/changelog-vi.json`). Ghi `[skip release]` trong commit để

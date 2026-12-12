@@ -20,21 +20,26 @@ const GROUPS = [
   { key: 'other', en: 'Changed', vi: 'Thay đổi khác' },
 ];
 
-// Vietnamese text for commits made without a "Vi:" line: { "<short or full hash>": "…" }.
-const VI_FILE = path.join(ROOT, 'docs/changelog-vi.json');
-const VI_OVERRIDES = fs.existsSync(VI_FILE) ? JSON.parse(fs.readFileSync(VI_FILE, 'utf8')) : {};
-const viOverride = (hash) => VI_OVERRIDES[hash] || VI_OVERRIDES[hash.slice(0, 7)];
+// Text for commits that can't be reworded any more: { "<short or full hash>": "Vietnamese" } or
+// { "<hash>": { "vi": "…", "en": "…" } } to replace the English subject too.
+const OVERRIDE_FILE = path.join(ROOT, 'docs/changelog-vi.json');
+const OVERRIDES = fs.existsSync(OVERRIDE_FILE) ? JSON.parse(fs.readFileSync(OVERRIDE_FILE, 'utf8')) : {};
+const override = (hash, lang) => {
+  const o = OVERRIDES[hash] || OVERRIDES[hash.slice(0, 7)];
+  if (!o) return undefined;
+  return typeof o === 'string' ? (lang === 'vi' ? o : undefined) : o[lang];
+};
 
 function parse(c) {
   const m = c.subject.match(/^(\w+)(?:\(([^)]*)\))?(!)?:\s*(.+)$/);
   const type = m ? m[1] : '';
   const text = (m ? m[4] : c.subject).replace(/^./, (x) => x.toUpperCase());
-  const vi = (c.body.match(/^Vi:\s*(.+)$/im) || [])[1] || viOverride(c.hash);
+  const vi = (c.body.match(/^Vi:\s*(.+)$/im) || [])[1] || override(c.hash, 'vi');
   return {
     group: type === 'feat' ? 'feat' : type === 'fix' ? 'fix' : 'other',
     scope: m && m[2] ? m[2] : '',
     breaking: !!(m && m[3]) || /BREAKING CHANGE/.test(c.body),
-    en: text,
+    en: override(c.hash, 'en') || text,
     vi: vi ? vi.trim().replace(/^./, (x) => x.toUpperCase()) : text,
     hash: c.hash.slice(0, 7),
   };

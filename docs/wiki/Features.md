@@ -285,6 +285,14 @@ only raises, never lowers. The panel is empty until you've met someone.
   aptitude (Thánh huyết / Thông thần); its realm never passes yours.
 - **Hoàn mỹ** (perfect): one familiar gets the highest aptitude, your realm, and its wounds healed.
 - **Nới rộng tối đa**: the familiar pouch at its largest. **Chữa lành tất cả**: heals every familiar.
+- **Chỉnh chỉ số ngự linh** (edit a familiar's stats): pick one, then change
+  - its **realm** (with the game's own rank names) or **Ngang chủ** (same as you): above your realm it costs more
+    thần thức (sense) to take into battle;
+  - its **aptitude** and **element**;
+  - **Thiên phú tối đa** (max passives): drops bad passives and raises every other one to its top tier;
+  - **Chiêu tối đa** (max skills): every skill to tier 3;
+  - **Gắn bó tối đa** (max bond, spirit pets only): bond 100.
+  A familiar's power comes from its kind, aptitude and realm.
 - Bonding, feeding, evolving… stay in the game's own Familiars screen.
 
 <br clear="right">

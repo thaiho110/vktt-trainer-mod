@@ -97,3 +97,77 @@ export function widenFamiliarBag(n) {
   n.familiarBagLevel = Array.isArray(table) ? table.length : (n.familiarBagLevel || 0) + 1;
   return '';
 }
+
+// ---- Stats of one familiar --------------------------------------------------------
+// Power = base(kind) × aptitude table × realm factor (core/familiar/familiar.familiarPower), so realm and
+// aptitude matter most. Passives are [{ id, tier }] (tier 0..maxTier(id), core/familiar/passive), skill
+// tiers live in skillTiers { skillId: 1..3 } (core/familiar/awaken), spirit pets (linh_thu) have bond 0..100.
+// A familiar above its owner's realm costs more thần thức to take into battle (core/familiar/budget).
+const PASSIVE = 'core/familiar/passive';
+const AWAKEN = 'core/familiar/awaken';
+export const MAX_FAMILIAR_REALM = 5;
+export const MAX_FAMILIAR_STAGE = 3;
+export const MAX_SKILL_TIER = 3;
+export const FAMILIAR_ELEMENTS = Object.freeze(['kim', 'moc', 'thuy', 'hoa', 'tho', 'loi', 'bang', 'phong', 'am', 'vo_sac']);
+
+export const findFamiliar = (n, id) => familiarsOf(n).find((f) => f.id === id);
+export const rankLabelAt = (f, realm, stage) => call(FAM, 'familiarRankLabel', env.TT.content, { ...f, realm, stage }) || ('cảnh ' + realm + '.' + stage);
+export const skillName = (id) => { try { const d = env.TT.content.chieuDich.get(id); return (d && d.ten) || id; } catch (e) { return id; } };
+export const skillTierOf = (f, id) => (f.skillTiers && f.skillTiers[id]) || 1;
+export const passiveText = (x) => call(PASSIVE, 'passiveText', x) || x.id;
+export const passiveTierName = (x) => call(PASSIVE, 'passiveTierName', x) || String(x.tier);
+const maxPassiveTier = (id) => { const t = call(PASSIVE, 'maxTier', id); return Number.isFinite(t) ? t : 4; };
+const isBadPassive = (id) => !!call(PASSIVE, 'isBadPassive', id);
+export const isPet = (f) => f.kind === 'linh_thu';
+
+export function setFamiliarRealm(n, id, realm, stage) {
+  const f = findFamiliar(n, id);
+  if (!f) return 'Không có con này.';
+  f.realm = Math.max(0, Math.min(MAX_FAMILIAR_REALM, Math.trunc(Number(realm) || 0)));
+  f.stage = Math.max(0, Math.min(MAX_FAMILIAR_STAGE, Math.trunc(Number(stage) || 0)));
+  f.exp = 0;
+  return '';
+}
+
+export function setFamiliarAptitude(n, id, aptitude) {
+  const f = findFamiliar(n, id);
+  if (!f) return 'Không có con này.';
+  f.aptitude = Math.max(1, Math.min(maxAptitude(), Math.trunc(Number(aptitude) || 1)));
+  return '';
+}
+
+export function setFamiliarElement(n, id, he) {
+  const f = findFamiliar(n, id);
+  if (!f) return 'Không có con này.';
+  if (!FAMILIAR_ELEMENTS.includes(he)) return 'Hệ không hợp lệ.';
+  f.element = he;
+  return '';
+}
+
+// Drop bad passives and raise every other one to its top tier.
+export function maxFamiliarPassives(n, id) {
+  const f = findFamiliar(n, id);
+  if (!f) return 'Không có con này.';
+  f.passives = (f.passives || []).filter((x) => !isBadPassive(x.id)).map((x) => ({ ...x, tier: maxPassiveTier(x.id) }));
+  if (!f.passives.length) delete f.passives;
+  return '';
+}
+
+export function maxFamiliarSkills(n, id) {
+  const f = findFamiliar(n, id);
+  if (!f) return 'Không có con này.';
+  const m = gameModule(AWAKEN);
+  (f.skills || []).forEach((s) => {
+    if (m && typeof m.setSkillTier === 'function') m.setSkillTier(f, s, MAX_SKILL_TIER);
+    else (f.skillTiers || (f.skillTiers = {}))[s] = MAX_SKILL_TIER;
+  });
+  return '';
+}
+
+export function maxFamiliarBond(n, id) {
+  const f = findFamiliar(n, id);
+  if (!f) return 'Không có con này.';
+  if (!isPet(f)) return 'Chỉ linh thú mới có gắn bó.';
+  f.bond = 100;
+  return '';
+}

@@ -345,6 +345,16 @@ finds a way to **take the treasure alone**. **Gợi ý** (hint) lists the moves;
 trainer never asks for an alliance (allies may betray); if no way gets the treasure without a fight, it only shows the
 closest one and leaves the choice to you.
 
+### 🎰 Sòng bạc — Casino
+
+<img src="images/casino-hint.png" alt="The hint names the winning door at the dice table">
+
+**Off by default**: it only runs when you turn it on. Every roll in the casino (the house's cheating too) is fixed by
+the number of moves made so far, so the trainer knows which round wins. **Gợi ý** (hint): how to win the next round
+(which door, which bowl, hit or stand, which bug). **Thắng hộ** (win for me): the trainer plays at the table you sit
+at, sits down again a few times if needed to "turn the luck", then wins; it stops after the number set in **Số ván
+thắng hộ mỗi lần bật** (rounds: 1 / 3 / 5 / 10). It never peeks, so the house never grows suspicious.
+
 <a id="updates"></a>
 
 ## ⬆️ Cập nhật — Updates

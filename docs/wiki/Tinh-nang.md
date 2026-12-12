@@ -10,7 +10,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
 [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+[Thọ nguyên NPC](#tho-nguyen-npc) · [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
@@ -241,35 +241,122 @@ do độ kiếp hay đột phá thất bại.
 
 <br clear="right">
 
-<a id="co-vay"></a>
+<a id="tro-choi"></a>
 
-## ⚫ Cờ vây
+## 🎲 Trò chơi nhỏ
+
+<img src="images/p-minigames.png" align="right" width="260" alt="Bảng Trò chơi nhỏ">
+
+Trợ thủ cho các trò chơi trong game. Ván vẫn **chơi thật**, không phải tính theo chỉ số như nút **Bỏ qua** của game.
+Mỗi trò có chế độ riêng, được nhớ, nên chọn trước rồi vào trò là trợ thủ tự chạy, kể cả khi đóng bảng:
+
+- **Gợi ý**: chỉ chỗ nên đi ngay trên bàn; ngươi vẫn tự đi.
+- **Đánh thắng**: Trainer tự chơi tới hết ván, cố thắng.
+- **Đánh thua**: Trainer tự chơi tới hết ván, cố thua.
+- Với câu đố: **Tự giải** / **Tự đi** (Trainer tự làm tới xong) và **Lộ bẫy** (hiện đáp án).
+- **Tắt**.
+
+Cửa sổ trò chơi che mất bảng mod, nên trong cửa sổ có thêm ô **🎲 Trainer** để đổi chế độ ngay khi đang chơi. Khi
+đang có ván, bảng còn có **Làm hộ một nước** và **Phân tích**. Hết ván vẫn bấm nút kết thúc của game (ví dụ **Xong
+ván**) để nhận kết quả.
+
+**Hạ đối thủ xuống mức yếu nhất khi vào ván** (mỗi trò một ô, mặc định tắt): dễ thắng hơn, nhưng không tính là thắng
+cao thủ, và phần thưởng tính theo sức đối thủ (nếu có) cũng thấp hơn.
+
+<br clear="right">
+
+### ⚫ Cờ vây
 
 <img src="images/go-hint.png" alt="Gợi ý nước đi trên bàn cờ vây, với ô Trainer bên phải">
 
-Giúp chơi trò cờ vây (bàn 7×7, ngươi cầm đen) ở trà lâu, với đồng môn, trưởng lão… Ván vẫn **đánh thật**, không
-phải tính theo chỉ số như nút **Bỏ qua** của game. Có bốn chế độ:
+Bàn 7×7, ngươi cầm đen. **Gợi ý** khoanh 3 chỗ nên đi (1 là tốt nhất) kèm tỉ lệ thắng thử và ai đang hơn bao nhiêu
+mục. **Đánh thắng**: khi trắng bỏ lượt mà đen đang hơn, Trainer bỏ lượt theo để chốt ván. **Đánh thua**: bỏ lượt
+mỗi nước.
 
-- **Gợi ý**: khoanh 3 chỗ nên đi ngay trên bàn (1 là tốt nhất) và ghi tỉ lệ thắng thử, ai đang hơn bao nhiêu mục.
-  Ngươi vẫn tự đặt quân.
-- **Đánh thắng**: Trainer tự đi quân đen tới hết ván, cố thắng. Khi trắng bỏ lượt mà đen đang hơn, Trainer bỏ lượt
-  theo để chốt ván.
-- **Đánh thua**: Trainer bỏ lượt mỗi nước, trắng thắng.
-- **Tắt**.
+**Sức tính**: số ván thử mỗi nước, 3.000 / 8.000 / 20.000. Càng nhiều càng chắc nhưng càng lâu (20.000 mất vài giây
+một nước; game vẫn chạy mượt trong lúc chờ). Đối thủ mạnh nhất của game thử 1.500 ván mỗi nước. Không hạ sức đối thủ
+thì đánh thắng không chắc 100 %.
 
-Đổi chế độ ngay trong cửa sổ bàn cờ (ô **⚫ Trainer** dưới ô "Ván cờ") hoặc ở bảng **⚫ Cờ vây**. Chế độ được nhớ,
-nên chọn trước rồi ngồi vào bàn là trợ thủ tự chạy, kể cả khi đóng bảng. Hết ván vẫn bấm **Xong ván** của game để
-nhận kết quả.
+### 🪨 Ô ăn quan
 
-Trong bảng còn có:
+<img src="images/mancala-hint.png" alt="Gợi ý ô nên rải và chiều rải trên bàn ô ăn quan">
 
-- **Sức tính**: số ván thử mỗi nước, 3.000 / 8.000 / 20.000. Càng nhiều càng chắc nhưng càng lâu (20.000 mất vài giây
-  một nước; game vẫn chạy mượt trong lúc chờ). Đối thủ mạnh nhất của game thử 1.500 ván mỗi nước.
-- **Đi hộ một nước** và **Phân tích** cho nước hiện tại.
-- **Hạ đối thủ xuống mức yếu nhất khi vào ván** (mặc định tắt): thắng gần như chắc, nhưng thắng như vậy không tính là
-  thắng cao thủ, và phần thưởng tính theo sức đối thủ (nếu có) cũng thấp hơn.
+Ngươi ở hàng dưới. **Gợi ý** đóng khung ô nên rải và vẽ mũi tên chiều rải; ô Trainer ghi hai nước tốt nhất (ô đếm
+từ trái sang, giống nhật ký của game) và ai đang hơn điểm. Trò này không có gì giấu, nên Trainer tính trước nhiều
+nước hơn hẳn đối thủ và gần như luôn thắng.
 
-Đánh thắng không chắc 100 % trước đối thủ mạnh nhất nếu không hạ sức đối thủ.
+- **Sức tính**: thời gian nghĩ mỗi nước, 0,8 / 2 / 5 giây.
+- **Tiền cược**: *Cược tối đa khi đánh thắng* thì nước đầu của chế độ Đánh thắng đặt mức cược cao nhất trò cho phép.
+
+### 🔮 Giải trận
+
+<img src="images/formation-hint.png" alt="Số lần xoay còn thiếu trên từng ô của bàn trận văn">
+
+Câu đố xoay ô trận văn trong bí cảnh. Chế độ **Gợi ý** ghi trên mỗi ô còn sai số lần xoay còn thiếu (↻1–↻3); ô **đỏ**
+là ô sát văn, chỉ xoay khi linh khí không chảy qua. **Tự giải**: Trainer dùng lượt Soi cho ô tốn nhiều lượt xoay nhất,
+xoay ô sát văn trước khi chúng sáng, rồi xoay nốt, thường phá trận trọn vẹn (giữ đủ bảo vật).
+
+### 🪤 Phá cơ quan
+
+<img src="images/mechanism-reveal.png" alt="Bẫy đánh dấu đỏ và lối an toàn trên bàn cơ quan">
+
+Câu đố dò bẫy để tới cửa. **Lộ bẫy** gạch đỏ mọi ô bẫy và vẽ lối an toàn ngắn nhất tới cửa (vòng vàng). **Tự đi**:
+Trainer đi theo lối ấy tới cửa, không giẫm bẫy nào.
+
+### 🎣 Câu cá
+
+**Tự câu**: mỗi lần quăng cần, Trainer kéo cá lên gọn (không đứt dây, không sổng), tới số lần quăng chọn ở **Số lần
+quăng** (1 / 3 / 6 / 12, mặc định 6).
+
+### 🧹 Việc vặt
+
+Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt.").
+
+### 🧒 Đám trẻ
+
+<img src="images/kids-hide.png" alt="Chỗ trốn của bọn trẻ được khoanh trên bản đồ trốn tìm">
+
+Trò chơi với bọn trẻ trong làng. **Gợi ý**: trốn tìm khoanh chỗ từng đứa trốn và ghi tên chỗ; ô ăn quan đánh dấu
+nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **Chơi thắng**: Trainer tự chơi tới khi thắng (trốn tìm mở
+đúng chỗ, bắn bi tính đường bi, đá cầu và thả diều ghi điểm vượt kỷ lục). **Nhường**: Trainer chịu thua cho bọn trẻ.
+
+### 👣 Truy tung
+
+<img src="images/tracking-reveal.png" alt="Lối kẻ bị truy (vàng), kế hoạch (xanh), chỗ hắn đang ở (đỏ) và hang ổ (vòng vàng)">
+
+**Lộ dấu**: vẽ đường kẻ bị truy đi (vàng), chỗ hắn đang ở (vòng đỏ), hang ổ (vòng vàng) và kế hoạch đi (xanh).
+**Tự truy**: Trainer đi theo kế hoạch. **Đích khi tự truy**: *Tới hang ổ* (mặc định, lấy đồ không phải đánh) hoặc
+*Chặn đầu* (đánh, có ưu thế).
+
+### 🥷 Tiềm hành
+
+**Chỉ cách**: Trainer biết trước số may rủi ẩn của từng trạm, nên tính được cả đường: chọn lối vào, lúc vào, rồi ở mỗi
+trạm Lách bóng hay Chờ sơ hở, có Nín khí, có Ghé rương không, để lọt vào không ai hay mà lấy được nhiều rương nhất.
+**Tự lẻn**: Trainer làm theo, trừ khi đường nào cũng bị bắt. Bị phát hiện thì bạn tự chọn Đánh hay Rút.
+
+### 🔎 Điều tra
+
+<img src="images/inquiry-reveal.png" alt="Hộp Trainer chỉ tên hung thủ trên thẻ Việc làm">
+
+**Lộ hung thủ**: ghi tên hung thủ. **Tự phá án**: Trainer hỏi nhân chứng thứ nhất (để biết động cơ thật) rồi chỉ mặt
+hung thủ kèm động cơ ấy: phá án trọn vẹn, chỉ tốn một canh.
+
+### ⛰️ Tranh đoạt
+
+<img src="images/race-hint.png" alt="Gợi ý các nước tới lúc đoạt báu vật">
+
+Xúc xắc của trò này định sẵn theo từng lượt, nên Trainer thử trước các nước đi (đi tiếp, đi tắt, nghỉ, cản, khích…)
+và tìm đường **một mình đoạt báu vật**. **Gợi ý** ghi cả chuỗi nước; **Tự tranh** đi theo. Trainer không rủ liên thủ
+(dễ bị phản); nếu không có đường nào lấy được báu vật mà khỏi phải đánh, Trainer chỉ ghi ra để bạn tự quyết.
+
+### 🎰 Sòng bạc
+
+<img src="images/casino-hint.png" alt="Gợi ý cửa thắng ở bàn đổ xúc xắc">
+
+**Mặc định tắt**: chỉ chạy khi bạn tự bật. Mọi lượt gieo của sòng (cả lúc nhà cái gian) đều định sẵn theo số nước đã
+đi, nên Trainer biết trước ván nào thắng. **Gợi ý**: ghi cách thắng ván tới (cửa nào, bát nào, rút hay dằn, con trùng
+nào). **Thắng hộ**: Trainer chơi ở bàn bạn đang ngồi, ngồi lại bàn vài lần nếu cần để "xoay vận", rồi thắng; dừng sau
+số ván chọn ở **Số ván thắng hộ mỗi lần bật** (1 / 3 / 5 / 10). Trainer không nhìn lén, nên sòng không nghi.
 
 <a id="cap-nhat"></a>
 

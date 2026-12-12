@@ -65,6 +65,10 @@ Bản Windows cài từ thư mục mod thì vẫn cập nhật bằng cách ché
 Mỗi bản phát hành ghi rõ phiên bản game đã thử (`game_version` trong `mod.yaml`). Bản web luôn tự cập nhật nên mod
 có thể hỏng sau khi game cập nhật. Muốn chơi ổn định thì nên dùng bản Windows.
 
+## Wiki
+
+Hướng dẫn cài đặt, cách dùng từng bảng (có ảnh) và hỏi đáp: <https://github.com/thaiho110/vktt-trainer-mod/wiki>.
+
 ## Phát triển
 
 Cần Node.js 22 trở lên. Hai lệnh kiểm tra với game thật cần thêm Google Chrome.

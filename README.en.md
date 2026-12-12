@@ -66,6 +66,10 @@ The Windows build installed from the mod folder still updates by copying the new
 Every release states the game version it was tested with (`game_version` in `mod.yaml`). The web version always
 updates itself, so a game update can break the mod. For stable play use the Windows build.
 
+## Wiki
+
+Installation, how to use each panel (with screenshots) and FAQ: <https://github.com/thaiho110/vktt-trainer-mod/wiki/Home-en>.
+
 ## Development
 
 Requires Node.js 22 or newer. The two real-game checks also need Google Chrome.

@@ -10,7 +10,7 @@ const ROOT = process.argv[2];
 const items = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'content/items')).filter((f) => f.endsWith('.yaml'))) items.push(...yaml.load(fs.readFileSync(path.join(ROOT, 'content/items', f), 'utf8')));
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'vkttc-'));
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=9333', '--user-data-dir=' + prof, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : 'google-chrome'), ['--headless=new', ...(process.platform === 'win32' ? [] : ['--no-sandbox']), '--remote-debugging-port=9333', '--user-data-dir=' + prof, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 40; i++) { try { const l = await (await fetch('http://127.0.0.1:9333/json')).json(); const pg = l.find((x) => x.type === 'page'); if (pg) { ws = new WebSocket(pg.webSocketDebuggerUrl); break; } } catch {} await sleep(250); }
@@ -41,5 +41,9 @@ const res = await evalJs(`(async () => {
   } catch (e) { return { err: String(e && e.stack || e) }; }
 })()`);
 console.log(JSON.stringify(res, null, 1));
+const errors = res && !res.err ? res.ours.filter((l) => l.startsWith('error')) : ['run failed'];
+const missing = res && !res.err ? items.length - res.loaded : 0;
+if (errors.length || missing) { console.error(`FAIL: ${errors.length} validator errors, ${missing} items not loaded`); ws.close(); chrome.kill(); process.exit(1); }
+console.log('OK: all ' + res.loaded + ' items pass the game validator');
 ws.close(); chrome.kill();
 process.exit(0);

@@ -8,7 +8,7 @@ const items = [];
 for (const f of fs.readdirSync(path.join(ROOT, 'content/items')).filter((f) => f.endsWith('.yaml'))) items.push(...yaml.load(fs.readFileSync(path.join(ROOT, 'content/items', f), 'utf8')));
 const placementSrc = fs.readFileSync(path.join(ROOT, 'src/core/placement.js'), 'utf8').replace(/^import .*$/mg, '').replace(/^export /mg, '');
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'vkttc-'));
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=9334', '--user-data-dir=' + prof, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : 'google-chrome'), ['--headless=new', ...(process.platform === 'win32' ? [] : ['--no-sandbox']), '--remote-debugging-port=9334', '--user-data-dir=' + prof, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 40; i++) { try { const l = await (await fetch('http://127.0.0.1:9334/json')).json(); const pg = l.find((x) => x.type === 'page'); if (pg) { ws = new WebSocket(pg.webSocketDebuggerUrl); break; } } catch {} await sleep(250); }
@@ -54,4 +54,10 @@ const res = await evalJs(`(async () => {
   } catch (e) { return { err: String(e && e.stack || e) }; }
 })()`);
 console.log(Array.isArray(res) ? res.join('\n') : JSON.stringify(res, null, 1));
-ws.close(); chrome.kill(); process.exit(0);
+const text = Array.isArray(res) ? res.join('\n') : '';
+const worse = [...text.matchAll(/nghich (\d+)→(\d+)/g)].filter((m) => +m[2] > +m[1]).length;
+const placed = (text.match(/: placed/g) || []).length;
+ws.close(); chrome.kill();
+if (!Array.isArray(res) || worse || !placed) { console.error(`FAIL: ${worse} placements added nghịch, ${placed} placed`); process.exit(1); }
+console.log(`OK: ${placed} placements, none added nghịch`);
+process.exit(0);

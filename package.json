@@ -5,13 +5,18 @@
   "description": "Trainer mod for Vạn Kiếp Tu Tiên (dev tooling only; the mod itself has no dependencies).",
   "type": "module",
   "scripts": {
+    "check": "node tools/check.mjs",
     "gen": "node tools/gen_god_items.mjs",
     "smoke": "node tools/smoke.mjs",
     "validate": "node tools/validate_items.mjs .",
     "test:placement": "node tools/test_placement.mjs .",
-    "build": "node tools/build_zip.mjs"
+    "build": "node tools/build_zip.mjs",
+    "test": "npm run check && npm run smoke"
   },
   "devDependencies": {
     "js-yaml": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

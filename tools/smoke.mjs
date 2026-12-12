@@ -11,7 +11,7 @@ const kitFn = (name) => (p) => { created++; const e = new El('kit-'+name); e.pro
   if (name==='collapse' && p.mount) p.mount(new El('box'));
   if (name==='modal') { modals.push(p); const box=new El('modal'); const off=p.mount(box, tt); e.box=box; e.closed=Promise.resolve(0); e.close=()=>off&&off(); }
   return e; };
-const modals = []; const listeners = {};
+const modals = []; const listeners = {}; const failures = [];
 const kit = new Proxy({}, { get: (_, k) => kitFn(k) });
 const subs = new Set(); const toasts = []; const logs = [];
 const items = new Map([['item.can_khon_gioi',{id:'item.can_khon_gioi',ten:'Càn Khôn Giới',tru_vat:60}],['item.x8',{id:'item.x8',ten:'Kiếm tám',pham_cap:8,loai:'phap_khi',hinh:['X'],he:['kim']}]]);
@@ -45,7 +45,7 @@ console.log('actions:', Object.keys(actions).join(','));
 console.log('panels:', panels.map(p=>p.id+'='+p.title).join(' | '));
 const cleanups = panels.map(p => p.mount(new El('panel'), tt));
 console.log('kit created', created, 'subs', subs.size, 'buttons', clicks.length);
-for (const [text, fn] of clicks.slice()) { try { fn(); } catch (e) { console.log('CLICK FAIL', text, e.message); } }
+for (const [text, fn] of clicks.slice()) { try { fn(); } catch (e) { failures.push('click ' + text + ': ' + e.message); console.log('CLICK FAIL', text, e.message); } }
 const n = state.run.nhanVat;
 console.log('bag:', Object.keys(state.run.nhanVat.tuiDo).length, 'grid ids sample:', state.run.nhanVat.kinhMach.manh.slice(0,3).map(m=>m.item).join(','));
 console.log('after clicks: LT', n.linhThach, 'CH', n.congHien, 'tucTue', n.tucTue, 'tuVi', n.tuVi, 'thuongThe', n.thuongThe, 'root', JSON.stringify(n.linhCan), 'km', n.kinhMach.trangThai.join(), 'manh', n.kinhMach.manh.length, 'tru_vat', n.trangBi && n.trangBi.tru_vat);
@@ -54,8 +54,11 @@ console.log('toasts', toasts.length, 'errors', toasts.filter(t=>t.startsWith('L�
 console.log('life-log notices', notices.length, '| sample:', notices.slice(0,3).concat(notices.slice(-3)).join(' / '));
 console.log('mod events', modEvents.length, new Set(modEvents.map(x=>x.split(':')[0])), [...new Set(modEvents.map(x=>x.split(':')[2]))].join(','));
 console.log('mod log errors:', logs.filter(l=>/fail|Error|Duplicate/i.test(l)));
+logs.filter(l=>/fail|Error|Duplicate/i.test(l)).forEach((l) => failures.push('mod log: ' + l));
+toasts.filter(t=>t.startsWith('Lỗi')).forEach((t) => failures.push('toast: ' + t));
 cleanups.forEach(c => c && c());
 console.log('after close: subs', subs.size, 'destroyed', destroyed, 'of created', created);
+if (subs.size) failures.push(subs.size + ' subscriptions left after closing panels');
 const saved = structuredClone(state.run);
 // runStart -> birth dialog
 listeners.runStart.forEach(f => f({origin:'x', constitution:'the_chat.pham_the'}));
@@ -69,6 +72,7 @@ tt.game.modAction('tien_trainer','datCanCot',{pham:'bogus', theChat:'the_chat.hu
 console.log('invalid pham leaves char unchanged:', state.run.nhanVat.theChat, '| log:', logs[logs.length-1]);
 // no-run case
 state = { run: null }; const p0 = new El('p'); panels[0].mount(p0, tt); console.log('no run panel shows:', p0.children[0].children[0].tag);
+if (p0.children[0].children[0].tag !== 'kit-empty') failures.push('no-run panel does not show the empty state');
 
 const IT = await import(new URL('../src/core/items.js', import.meta.url).href);
 state = { run: structuredClone(saved) };
@@ -78,4 +82,6 @@ for (const [pham, he] of [['vo',[]],['thien',['kim']],['song',['kim','moc']],['s
   const best = IT.bestGodItem(IT.loadGodItems('cong'), cols);
   console.log(pham.padEnd(8), JSON.stringify(he).padEnd(36), 'root->', JSON.stringify(n.linhCan.he).padEnd(32), 'grid', cols.join(',').padEnd(22), '=>', best && best.ten);
 }
+if (failures.length) { console.error('FAIL (' + failures.length + '):\n  ' + failures.join('\n  ')); process.exit(1); }
+console.log('OK: smoke test passed');
 process.exit(0);

@@ -1,6 +1,6 @@
 {
   "name": "tien-trainer",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "private": true,
   "description": "Trainer mod for Vạn Kiếp Tu Tiên (dev tooling only; the mod itself has no dependencies).",
   "type": "module",
@@ -13,7 +13,8 @@
     "build": "node tools/build_zip.mjs",
     "test": "npm run check && npm run smoke",
     "release:bump": "node tools/bump_version.mjs auto",
-    "release:docs": "node tools/changelog.mjs"
+    "release:docs": "node tools/changelog.mjs",
+    "dev": "node tools/dev_reload.mjs"
   },
   "devDependencies": {
     "js-yaml": "^4.1.0"

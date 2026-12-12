@@ -7,10 +7,11 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Số lượng và cách hiện số](#gioi-han)).
 
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
-[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
-[Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
+[Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
+[Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
+[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
+[Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
@@ -103,6 +104,22 @@ lại; thể chất đang dùng được đánh dấu. Một số thể chất (
 
 <br clear="right">
 
+<a id="y-canh"></a>
+
+## 🌀 Ý cảnh
+
+<img src="images/p-intent.png" align="right" width="260" alt="Bảng Ý cảnh">
+
+- **Các đạo ý**: mỗi ý (Kiếm, Thể, Sát, Từ bi, Đao, Chùy, Châm, Ngự, các hệ) có bậc theo điểm: 100 sơ hiện, 300 tiểu
+  thành, 700 đại thành, 1500 viên mãn. **Viên mãn** đưa ý đó lên 1500 điểm, **Làm chính** chọn ý phát huy (★),
+  **Xóa** bỏ điểm.
+- **Thông thần**: ý chính và hai ý mạnh nhất kế đó lên viên mãn; ba ý viên mãn làm ý chính thông thần.
+- **Nhánh của ý chính**: khi ý chính đạt đại thành (và đủ cảnh giới), chọn hoặc đổi nhánh (ví dụ Kiếm ý phá thế /
+  Kiếm linh hóa hình) ngay trong bảng.
+- Ý cảnh chỉ phát huy từ một cảnh giới trở lên (bảng ghi rõ); điểm đặt trước vẫn được giữ.
+
+<br clear="right">
+
 <a id="kinh-mach"></a>
 
 ## 🕳️ Kinh mạch
@@ -114,6 +131,21 @@ lại; thể chất đang dùng được đánh dấu. Một số thể chất (
   tốn lượt tẩy tủy.
 - **Hồi lượt tẩy tủy**: game giới hạn số đan tẩy tủy mỗi kiếp; nút này xóa số đã dùng và tặng thêm lượt chuyển hệ để
   tự đổi từng ô bằng giao diện của game.
+
+<br clear="right">
+
+<a id="di-hoa"></a>
+
+## 🔥 Dị hỏa
+
+<img src="images/p-fire.png" align="right" width="260" alt="Bảng Dị hỏa">
+
+- **Nhập thân**: đưa bất kỳ ngọn dị hỏa nào vào đan điền ngay, không phải đánh hỏa linh, không bị phản phệ, không cần
+  đủ cảnh giới. Ngọn cũ (nếu có) bị thay; ngọn lửa được thêm vào túi nếu chưa có.
+- **Bậc tối đa**: đưa lửa lên trần bậc của phẩm hiện tại. **Xóa hỏa độc**: về 0. **Tán lửa**: bỏ lửa khỏi thân.
+- **Phẩm**: nâng phẩm lửa (tới 9) để trần bậc cao hơn, như khi thôn phệ ngọn phẩm cao.
+- **Hệ thứ hai**: dung hợp thêm một hệ vào lửa một hệ, như khi thôn phệ ngọn khác hệ: có thêm chiêu dung diễm và trần
+  bậc +1.
 
 <br clear="right">
 
@@ -166,7 +198,7 @@ trợ cả phe) ở đầu bảng.
 
 <img src="images/p-tonics.png" align="right" width="260" alt="Bảng Linh bổ">
 
-12 loại tâm pháp 1 ô, mỗi món bổ **một** thứ, đủ mọi hệ:
+14 loại tâm pháp 1 ô, mỗi món bổ **một** thứ, đủ mọi hệ:
 
 | Tâm pháp | Hiệu quả |
 | --- | --- |
@@ -176,6 +208,8 @@ trợ cả phe) ở đầu bảng.
 | Phá Cảnh Tâm Pháp | +50 % tỉ lệ đột phá (game kẹp tổng) |
 | Thanh Tâm Chú | +90 % kháng tâm ma |
 | Linh Hải Quyết | +50 linh lực |
+| Pháp Hải Kinh | +200 % pháp lực |
+| Binh Hồn Quyết | +30 % uy chiêu của kiếm, đao, trọng binh, ám khí (mức trần game cho phép) |
 | Ngộ Đạo Kinh · Minh Thần Quyết · Lưu Ảnh Bộ · Luyện Cốt Kinh · Phúc Vận Chú · Kiên Đạo Tâm Kinh | +30 Ngộ tính · Thần thức · Thân pháp · Căn cốt · Khí vận · Đạo tâm |
 
 Chọn hệ (mặc định là màu lưới của bạn), rồi **Đặt cả bộ** hoặc **Đặt** từng món. **Gỡ hết linh bổ** để bỏ ra.
@@ -215,6 +249,21 @@ hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
 
 <br clear="right">
 
+<a id="ngu-linh"></a>
+
+## 🐾 Ngự linh
+
+<img src="images/p-familiar.png" align="right" width="260" alt="Bảng Ngự linh">
+
+- **Thu nhận ngự linh**: chọn loại (Linh thú, Yêu thú, Linh trùng, Khôi lỗi, Luyện thi, Âm hồn) và một mẫu trong danh
+  sách của game, rồi **Thu nhận**. Con mới được tạo bằng chính hàm của game (đủ chiêu, thiên phú), tư chất cao nhất
+  (Thánh huyết / Thông thần); cảnh giới không vượt chủ.
+- **Hoàn mỹ**: một con lên tư chất cao nhất, ngang cảnh giới của ngươi, lành thương.
+- **Nới rộng tối đa**: ngự linh đại chứa được nhiều nhất. **Chữa lành tất cả**: mọi con hết thương.
+- Kết khế, cho ăn, tiến hóa… vẫn làm ở màn hình Ngự linh của game.
+
+<br clear="right">
+
 <a id="tho-nguyen-npc"></a>
 
 ## ⏳ Thọ nguyên NPC
@@ -225,6 +274,143 @@ Cộng thọ nguyên cho **Gia đình & đạo lữ** hoặc **Tất cả NPC đ
 do độ kiếp hay đột phá thất bại.
 
 <br clear="right">
+
+<a id="anh-chup"></a>
+
+## 📸 Ảnh chụp nhân vật
+
+<img src="images/p-snapshot.png" align="right" width="260" alt="Bảng Ảnh chụp nhân vật">
+
+Chụp lại toàn bộ nhân vật (chỉ số, cảnh giới, túi đồ, kinh mạch, linh thú…) để nạp lại khi cần, ví dụ trước một lần
+đột phá hay một trận khó. Thế giới, NPC và năm tháng không bị đụng tới.
+
+- **Lưu mốc**: giữ ảnh chụp trong trình duyệt (tối đa 10 mốc, mới nhất ở trên). Bấm **Nạp** cạnh một mốc để quay về,
+  **✕** để xóa.
+- **Sao chép** / **Tải tệp**: lấy ảnh chụp dạng JSON để cất đi hoặc chuyển sang máy khác.
+- **Nạp từ JSON**: dán JSON vào ô hoặc bấm **Chọn tệp**, rồi **Nạp**. Ảnh chụp từ kiếp khác (hay JSON không ghi kiếp nào)
+  chỉ nạp khi tích **Cho nạp từ kiếp khác**, vì nó có thể nhắc tới NPC hay vật phẩm không có ở kiếp này.
+
+Khi nạp, mọi con số bị giới hạn ở 1 triệu tỷ như các bảng khác. Trường nào ảnh chụp không có thì giữ nguyên.
+
+<br clear="right">
+
+<a id="co-vay"></a>
+<a id="tro-choi"></a>
+
+## 🎲 Trò chơi nhỏ
+
+<img src="images/p-minigames.png" align="right" width="260" alt="Bảng Trò chơi nhỏ">
+
+Trợ thủ cho các trò chơi trong game. Ván vẫn **chơi thật**, không phải tính theo chỉ số như nút **Bỏ qua** của game.
+Mỗi trò có chế độ riêng, được nhớ, nên chọn trước rồi vào trò là trợ thủ tự chạy, kể cả khi đóng bảng:
+
+- **Gợi ý**: chỉ chỗ nên đi ngay trên bàn; ngươi vẫn tự đi.
+- **Đánh thắng**: Trainer tự chơi tới hết ván, cố thắng.
+- **Đánh thua**: Trainer tự chơi tới hết ván, cố thua.
+- Với câu đố: **Tự giải** / **Tự đi** (Trainer tự làm tới xong) và **Lộ bẫy** (hiện đáp án).
+- **Tắt**.
+
+Cửa sổ trò chơi che mất bảng mod, nên trong cửa sổ có thêm ô **🎲 Trainer** để đổi chế độ ngay khi đang chơi. Khi
+đang có ván, bảng còn có **Làm hộ một nước** và **Phân tích**. Hết ván vẫn bấm nút kết thúc của game (ví dụ **Xong
+ván**) để nhận kết quả.
+
+**Hạ đối thủ xuống mức yếu nhất khi vào ván** (mỗi trò một ô, mặc định tắt): dễ thắng hơn, nhưng không tính là thắng
+cao thủ, và phần thưởng tính theo sức đối thủ (nếu có) cũng thấp hơn.
+
+<br clear="right">
+
+### ⚫ Cờ vây
+
+<img src="images/go-hint.png" alt="Gợi ý nước đi trên bàn cờ vây, với ô Trainer bên phải">
+
+Bàn 7×7, ngươi cầm đen. **Gợi ý** khoanh 3 chỗ nên đi (1 là tốt nhất) kèm tỉ lệ thắng thử và ai đang hơn bao nhiêu
+mục. **Đánh thắng**: khi trắng bỏ lượt mà đen đang hơn, Trainer bỏ lượt theo để chốt ván. **Đánh thua**: bỏ lượt
+mỗi nước.
+
+**Sức tính**: số ván thử mỗi nước, 3.000 / 8.000 / 20.000. Càng nhiều càng chắc nhưng càng lâu (20.000 mất vài giây
+một nước; game vẫn chạy mượt trong lúc chờ). Đối thủ mạnh nhất của game thử 1.500 ván mỗi nước. Không hạ sức đối thủ
+thì đánh thắng không chắc 100 %.
+
+### 🪨 Ô ăn quan
+
+<img src="images/mancala-hint.png" alt="Gợi ý ô nên rải và chiều rải trên bàn ô ăn quan">
+
+Ngươi ở hàng dưới. **Gợi ý** đóng khung ô nên rải và vẽ mũi tên chiều rải; ô Trainer ghi hai nước tốt nhất (ô đếm
+từ trái sang, giống nhật ký của game) và ai đang hơn điểm. Trò này không có gì giấu, nên Trainer tính trước nhiều
+nước hơn hẳn đối thủ và gần như luôn thắng.
+
+- **Sức tính**: thời gian nghĩ mỗi nước, 0,8 / 2 / 5 giây.
+- **Tiền cược**: *Cược tối đa khi đánh thắng* thì nước đầu của chế độ Đánh thắng đặt mức cược cao nhất trò cho phép.
+
+### 🔮 Giải trận
+
+<img src="images/formation-hint.png" alt="Số lần xoay còn thiếu trên từng ô của bàn trận văn">
+
+Câu đố xoay ô trận văn trong bí cảnh. Chế độ **Gợi ý** ghi trên mỗi ô còn sai số lần xoay còn thiếu (↻1–↻3); ô **đỏ**
+là ô sát văn, chỉ xoay khi linh khí không chảy qua. **Tự giải**: Trainer dùng lượt Soi cho ô tốn nhiều lượt xoay nhất,
+xoay ô sát văn trước khi chúng sáng, rồi xoay nốt, thường phá trận trọn vẹn (giữ đủ bảo vật).
+
+### 🪤 Phá cơ quan
+
+<img src="images/mechanism-reveal.png" alt="Bẫy đánh dấu đỏ và lối an toàn trên bàn cơ quan">
+
+Câu đố dò bẫy để tới cửa. **Lộ bẫy** gạch đỏ mọi ô bẫy và vẽ lối an toàn ngắn nhất tới cửa (vòng vàng). **Tự đi**:
+Trainer đi theo lối ấy tới cửa, không giẫm bẫy nào.
+
+### 🎣 Câu cá
+
+**Tự câu**: mỗi lần quăng cần, Trainer kéo cá lên gọn (không đứt dây, không sổng), tới số lần quăng chọn ở **Số lần
+quăng** (1 / 3 / 6 / 12, mặc định 6).
+
+### 🧹 Việc vặt
+
+Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt.").
+
+### 🧒 Đám trẻ
+
+<img src="images/kids-hide.png" alt="Chỗ trốn của bọn trẻ được khoanh trên bản đồ trốn tìm">
+
+Trò chơi với bọn trẻ trong làng. **Gợi ý**: trốn tìm khoanh chỗ từng đứa trốn và ghi tên chỗ; ô ăn quan đánh dấu
+nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **Chơi thắng**: Trainer tự chơi tới khi thắng (trốn tìm mở
+đúng chỗ, bắn bi tính đường bi, đá cầu và thả diều ghi điểm vượt kỷ lục). **Nhường**: Trainer chịu thua cho bọn trẻ.
+
+### 👣 Truy tung
+
+<img src="images/tracking-reveal.png" alt="Lối kẻ bị truy (vàng), kế hoạch (xanh), chỗ hắn đang ở (đỏ) và hang ổ (vòng vàng)">
+
+**Lộ dấu**: vẽ đường kẻ bị truy đi (vàng), chỗ hắn đang ở (vòng đỏ), hang ổ (vòng vàng) và kế hoạch đi (xanh).
+**Tự truy**: Trainer đi theo kế hoạch. **Đích khi tự truy**: *Tới hang ổ* (mặc định, lấy đồ không phải đánh) hoặc
+*Chặn đầu* (đánh, có ưu thế).
+
+### 🥷 Tiềm hành
+
+**Chỉ cách**: Trainer biết trước số may rủi ẩn của từng trạm, nên tính được cả đường: chọn lối vào, lúc vào, rồi ở mỗi
+trạm Lách bóng hay Chờ sơ hở, có Nín khí, có Ghé rương không, để lọt vào không ai hay mà lấy được nhiều rương nhất.
+**Tự lẻn**: Trainer làm theo, trừ khi đường nào cũng bị bắt. Bị phát hiện thì bạn tự chọn Đánh hay Rút.
+
+### 🔎 Điều tra
+
+<img src="images/inquiry-reveal.png" alt="Hộp Trainer chỉ tên hung thủ trên thẻ Việc làm">
+
+**Lộ hung thủ**: ghi tên hung thủ. **Tự phá án**: Trainer hỏi nhân chứng thứ nhất (để biết động cơ thật) rồi chỉ mặt
+hung thủ kèm động cơ ấy: phá án trọn vẹn, chỉ tốn một canh.
+
+### ⛰️ Tranh đoạt
+
+<img src="images/race-hint.png" alt="Gợi ý các nước tới lúc đoạt báu vật">
+
+Xúc xắc của trò này định sẵn theo từng lượt, nên Trainer thử trước các nước đi (đi tiếp, đi tắt, nghỉ, cản, khích…)
+và tìm đường **một mình đoạt báu vật**. **Gợi ý** ghi cả chuỗi nước; **Tự tranh** đi theo. Trainer không rủ liên thủ
+(dễ bị phản); nếu không có đường nào lấy được báu vật mà khỏi phải đánh, Trainer chỉ ghi ra để bạn tự quyết.
+
+### 🎰 Sòng bạc
+
+<img src="images/casino-hint.png" alt="Gợi ý cửa thắng ở bàn đổ xúc xắc">
+
+**Mặc định tắt**: chỉ chạy khi bạn tự bật. Mọi lượt gieo của sòng (cả lúc nhà cái gian) đều định sẵn theo số nước đã
+đi, nên Trainer biết trước ván nào thắng. **Gợi ý**: ghi cách thắng ván tới (cửa nào, bát nào, rút hay dằn, con trùng
+nào). **Thắng hộ**: Trainer chơi ở bàn bạn đang ngồi, ngồi lại bàn vài lần nếu cần để "xoay vận", rồi thắng; dừng sau
+số ván chọn ở **Số ván thắng hộ mỗi lần bật** (1 / 3 / 5 / 10). Trainer không nhìn lén, nên sòng không nghi.
 
 <a id="cap-nhat"></a>
 

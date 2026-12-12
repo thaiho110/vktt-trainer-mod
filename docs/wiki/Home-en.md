@@ -17,7 +17,7 @@ The game and the mod are in Vietnamese, so the screenshots are too. Panel names 
 | Page | What's in it |
 | --- | --- |
 | [Installation](Installation) | Install from a link (recommended), from the zip, or in the Windows build |
-| [Features](Features) | The 16 panels and how to use each one, with screenshots |
+| [Features](Features) | Every panel and how to use it, with screenshots |
 | [Updates](Updates) | The mod checks for new versions, updates and rolls back by itself |
 | [FAQ](FAQ) | Common problems, safe mode, why Tỉ thí (duels) is locked… |
 

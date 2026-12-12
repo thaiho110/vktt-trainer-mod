@@ -32,13 +32,18 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | ✨ New life (Khởi đầu kiếp) | Choose spirit root and constitution; asked again at every new life |
 | 🌱 Spirit root (Linh căn) | Change spirit root, optionally recolour the whole meridian grid |
 | 🦴 Constitution (Căn cốt) | Change constitution (thể chất) |
+| 🌀 Intent (Ý cảnh) | Set each intent's tier, pick the main one, transcend, choose its branch |
 | 🕳️ Meridians (Kinh mạch) | Open meridians, recolour the grid, restore marrow-cleansing turns |
+| 🔥 Strange fire (Dị hỏa) | Refine any strange fire at once, max tier, raise grade, add an element, clear toxin |
 | 🎁 Add items (Thêm vật phẩm) | Search and add any item |
 | 🎒 Storage (Túi chứa đồ) | Equip a storage pouch |
 | 🔱 Divine artifacts (Thần khí) | Grade-8 attack / support pieces for every element and every root combination |
-| 🧪 Spirit tonics (Linh bổ) | One-cell heart techniques, 12 kinds × every element, each buffs one stat |
+| 🧪 Spirit tonics (Linh bổ) | One-cell heart techniques, 14 kinds × every element, each buffs one stat |
 | 🌊 Water/Ice treasures (Pháp bảo Thủy/Băng) | Water and ice treasures balanced for their realm |
 | 💞 NPC affinity · 💒 Offspring · ⏳ NPC lifespan | NPC helpers |
+| 🐾 Familiars (Ngự linh) | Take any familiar (top aptitude), perfect one, heal all, widen the pouch |
+| 📸 Character snapshot | Save / export the character as JSON and load it back |
+| 🎲 Mini-games (Trò chơi nhỏ) | Go, mandarin square capturing: hints, or play to win / to lose; formation and mechanism puzzles: show the answer or auto-solve; fishing, chores, kids' games: done for you; tracking, stealth, inquiry, race: show the answer or play it; casino (opt-in): hints / win for you |
 
 Pieces the trainer places on the meridian grid **never add backlash (nghịch)**, are fully mastered at once and ignore
 the realm requirement (`src/core/placement.js`).
@@ -83,7 +88,12 @@ npm run gen              # regenerate content/items/than_khi.yaml and linh_bo.ya
 npm run validate         # the game's REAL content validator on content/items (needs Chrome)
 npm run test:placement   # placement rules against the game's real meridian code (needs Chrome)
 npm run build            # pack tien_trainer.zip
+npm run dev              # install the working tree into the open game and reload it (add -- --watch: again on every save)
 ```
+
+`npm run dev` talks to Chrome over its debugging port (default 9222, change it with `DEV_PORT`). Start Chrome with
+`--remote-debugging-port=9222 --user-data-dir=<a separate profile>` and open the game, or add `-- --launch` to have the
+tool start a Chrome with its own profile. Install the mod once by hand; after that every save reloads the game with the new code.
 
 Layout:
 

@@ -3,6 +3,48 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.1.0 — 2026-12-12
+
+### Tính năng mới
+
+- Thêm bảng Cờ vây: gợi ý nước đi ngay trên bàn, hoặc để Trainer tự đánh hộ cho thắng / cho thua. (9febc29)
+- Go (cờ vây) helper — hints, play to win, play to lose (#12) (9652559)
+- Bảng Cờ vây thành bảng Trò chơi nhỏ, thêm Ô ăn quan: gợi ý ô nên rải, hoặc tự chơi hộ cho thắng / cho thua. (9186375)
+- Trò chơi nhỏ thêm Giải trận và Phá cơ quan: hiện đáp án ngay trên bàn hoặc để Trainer tự giải. (4e34e1b)
+- Trợ giúp trò chơi nhỏ: Câu cá tự câu, Việc vặt làm hộ, Đám trẻ (trốn tìm, bắn bi, ô ăn quan, đá cầu, thả diều) gợi ý / chơi thắng / nhường. (1c94791)
+- Bảng Dị hỏa: nhập thân bất kỳ ngọn lửa nào (không phải đánh hỏa linh), lên bậc tối đa, nâng phẩm, dung hợp hệ thứ hai, xóa hỏa độc. (e1821b6)
+- Bảng Ý cảnh: đặt bậc từng đạo ý, chọn ý chính, thông thần, chọn / đổi nhánh ý cảnh. (214473a)
+- Linh bổ thêm Pháp Hải Kinh (+200% pháp lực) và Binh Hồn Quyết (+30% uy chiêu vũ khí: kiếm, đao, trọng binh, ám khí). (51a71f1)
+- Bảng Ngự linh: thu nhận ngự linh mọi loại với tư chất cao nhất, làm hoàn mỹ, chữa lành tất cả, nới rộng ngự linh đại. (ca389c2)
+- Thêm bảng Ảnh chụp nhân vật: lưu mốc, xuất/nhập JSON nhân vật và nạp lại. (86fe18b)
+- Trợ giúp Truy tung (lộ dấu / tự truy), Tiềm hành (chỉ cách / tự lẻn), Điều tra (lộ hung thủ / tự phá án), Tranh đoạt (gợi ý / tự tranh). (db04cfd)
+- Sòng bạc (mặc định tắt): gợi ý cách thắng ván tới, hoặc thắng hộ 1/3/5/10 ván ở bàn đang ngồi. (e3384a0)
+- Mini-game helper framework, add Ô ăn quan (#14) (792e396)
+- Mini-games — solve formation and mechanism puzzles (#15) (c2418c1)
+- Mini-game helpers for fishing, chores and kids' games (#16) (6b31cb4)
+- Mini-game helpers for tracking, stealth, inquiry and race (#17) (fbb789e)
+- Opt-in casino helper (hints, win for you) (#18) (0e8accf)
+- Dị hỏa panel (strange fire) (#19) (a56f878)
+- Ý cảnh panel (intent) (#20) (3a7fd4f)
+- Linh bổ for pháp lực and weapon power (#21) (fc1d99a)
+- Ngự linh panel (familiars) (#22) (fde5bcb)
+- Character snapshot panel (save points, JSON export/import) (#24) (690981d)
+
+### Sửa lỗi
+
+- Dị hỏa: bỏ hệ thứ hai thì bậc lửa không vượt trần mới. (974be3f)
+- Ý cảnh: đổi nhánh bị từ chối thì giữ nguyên nhánh cũ. (c038190)
+- Ngự linh: nhãn hoàn mỹ xét cả tiểu cảnh giới; từ chối mẫu không hợp lệ. (90ffe7a)
+- Ảnh chụp không ghi kiếp nào cũng phải tích "Cho nạp từ kiếp khác". (5990b23)
+- Câu cá: phân biệt đúng "hết cá" và "yêu ngư cắn câu". (7dd0510)
+- Tiềm hành không làm treo trò chơi; tự lẻn / tự tranh chỉ đi đường thắng. (347370d)
+- Sửa lỗi kiểm tra sau khi gộp beta (bỏ bảng Cờ vây cũ, sửa mục lục wiki). (e4baae1)
+
+### Thay đổi khác
+
+- Thêm `npm run dev` để cài bản đang sửa vào game đang mở và tự tải lại khi lưu. (d2d12f8)
+- Npm run dev hot-reloads the mod into a running game (#23) (9474a9d)
+
 ## 1.0.3 — 2026-12-12
 
 ### Sửa lỗi

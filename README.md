@@ -49,6 +49,19 @@ Mảnh do Trainer đặt vào kinh mạch **không bao giờ sinh nghịch**, đ
    Bản Windows: chép zip vào thư mục mod (**Cấu hình → Mods → Mở thư mục mod**), mod mới tìm thấy sẽ ở trạng thái tắt.
 3. Mở nút **Mod** ở góc phải để dùng các bảng.
 
+### Cập nhật
+
+Từ bản 1.0.2, mod tự cập nhật ngay trong game:
+
+- Khi đang chơi, mod kiểm bản mới (6 giờ một lần). Có bản mới thì hỏi bạn: **Cập nhật ngay**, **Để sau** hoặc
+  **Bỏ qua bản này**.
+- Bảng **⬆️ Cập nhật** có nút kiểm tra bằng tay, nút cập nhật và nút **Về bản trước**.
+- Bản tải về được kiểm kích thước và mã SHA-256 trước khi cài. Nếu bản mới không chạy được sau 3 lần mở game, mod tự
+  quay về bản cũ.
+- Lần chạy đầu, mod gắn đường dẫn cập nhật vào bản ghi của nó, nên nút **Kiểm bản mới** của game cũng dùng được.
+
+Bản Windows cài từ thư mục mod thì vẫn cập nhật bằng cách chép zip mới vào thư mục.
+
 Mỗi bản phát hành ghi rõ phiên bản game đã thử (`game_version` trong `mod.yaml`). Bản web luôn tự cập nhật nên mod
 có thể hỏng sau khi game cập nhật. Muốn chơi ổn định thì nên dùng bản Windows.
 
@@ -92,6 +105,7 @@ từ các commit:
 | `feat: …` | tăng số giữa (1.0.0 → 1.1.0) | Tính năng mới |
 | `fix: …` | tăng số cuối (1.0.0 → 1.0.1) | Sửa lỗi |
 | loại khác (`docs:`, `ci:`, `refactor:`…) | tăng số cuối | Thay đổi khác |
+| dòng `Release-As: X.Y.Z` trong thân commit | đúng số đó | (không đổi) |
 | `feat!: …` hoặc `BREAKING CHANGE` | tăng số đầu (1.0.0 → 2.0.0) | đánh dấu Thay đổi lớn |
 
 Thêm một dòng `Vi: …` vào thân commit để có câu tiếng Việt cho nhật ký. Không có dòng đó thì nhật ký tiếng Việt

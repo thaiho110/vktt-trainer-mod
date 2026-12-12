@@ -50,6 +50,19 @@ the realm requirement (`src/core/placement.js`).
    Windows build: copy the zip into the mod folder (**Settings → Mods → Open mod folder**); newly found mods start disabled.
 3. Open the **Mod** button on the right to use the panels.
 
+### Updates
+
+From 1.0.2 the mod updates itself in the game:
+
+- While you play, it checks for a new version every 6 hours. When there is one, it asks: **Update now**, **Later** or
+  **Skip this version**.
+- The **⬆️ Cập nhật** panel has a manual check, an update button and **Back to the previous version**.
+- The download's size and SHA-256 are checked before installing. If the new version fails to start 3 times, the mod
+  rolls back by itself.
+- On its first run the mod adds its update link to its record, so the game's own **Kiểm bản mới** button works too.
+
+The Windows build installed from the mod folder still updates by copying the new zip into that folder.
+
 Every release states the game version it was tested with (`game_version` in `mod.yaml`). The web version always
 updates itself, so a game update can break the mod. For stable play use the Windows build.
 
@@ -93,6 +106,7 @@ generated from the commits:
 | `feat: …` | minor (1.0.0 → 1.1.0) | Added |
 | `fix: …` | patch (1.0.0 → 1.0.1) | Fixed |
 | any other type (`docs:`, `ci:`, `refactor:`…) | patch | Changed |
+| a `Release-As: X.Y.Z` line in the commit body | exactly that version | (unchanged) |
 | `feat!: …` or `BREAKING CHANGE` | major (1.0.0 → 2.0.0) | marked Breaking |
 
 Add a `Vi: …` line to the commit body to give the Vietnamese changelog its own sentence. Without it the Vietnamese

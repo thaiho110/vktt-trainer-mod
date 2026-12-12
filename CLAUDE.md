@@ -37,7 +37,12 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
 - `beta` is the default branch and takes every PR. `main` is the release branch: it only takes the
   `beta → main` PR, merged with a merge commit. Neither accepts direct pushes.
 - PR titles and commit subjects follow Conventional Commits: `feat:` → minor, `fix:`/other → patch,
-  `type!:` or `BREAKING CHANGE` → major. Add a `Vi: …` line in the body for the Vietnamese changelog text.
+  `type!:` or `BREAKING CHANGE` → major. A `Release-As: X.Y.Z` body line pins the version. Add a `Vi: …` line in the body for the Vietnamese changelog text.
 - Release flow (`.github/workflows/release-pr.yml`, `publish.yml`): pushes to beta keep a
   `chore(release): vX` PR (release/next → beta) open; once merged, a `Release vX` PR (beta → main)
   opens; merging it tags vX and publishes the GitHub release with the zip. Never bump versions by hand.
+- In-game updater (`src/core/updater.js`, `src/features/update.js`): reads `latest.json` and
+  `tien_trainer.zip` from the `dist` branch over raw.githubusercontent.com (release asset URLs have no
+  CORS). `publish.yml` rewrites `dist` (orphan, force-push) for the highest tag via
+  `tools/dist_manifest.mjs`. The version lives in `src/core/version.js`. `tools/test_update.mjs` runs
+  install + rollback against the real game in headless Chrome.

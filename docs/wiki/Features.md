@@ -296,6 +296,25 @@ usually breaks the formation cleanly (the full treasure).
 The find-the-traps puzzle. **Lộ bẫy** (reveal) crosses out every trap and draws the shortest safe path to the door
 (gold ring). **Tự đi** (auto-walk): the trainer walks that path to the door without stepping on a trap.
 
+### 🎣 Câu cá — Fishing
+
+**Tự câu** (auto-fish): every cast, the trainer lands the fish cleanly (no snapped line, no escape), up to the number
+set in **Số lần quăng** (casts: 1 / 3 / 6 / 12, default 6).
+
+### 🧹 Việc vặt — Chores
+
+Copying scripture, killing pests, tracing ore veins… **Làm hộ** (do it for me): the trainer finishes the chore with
+the best result ("Làm tốt.").
+
+### 🧒 Đám trẻ — Kids' games
+
+<img src="images/kids-hide.png" alt="The kids' hiding spots circled on the hide-and-seek map">
+
+Games with the village kids. **Gợi ý** (hint): hide-and-seek circles each kid's spot and names it; mandarin square
+capturing marks the best move as above; marbles gives the angle and power to shoot. **Chơi thắng** (play to win): the
+trainer plays until it wins (opens the right spots, works out marble shots, beats the record in shuttlecock and kite
+flying). **Nhường** (let them win): the trainer gives the game to the kids.
+
 <a id="updates"></a>
 
 ## ⬆️ Cập nhật — Updates

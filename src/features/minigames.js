@@ -9,9 +9,10 @@ import { MODE_HELP, analyse, games, helperOf, onChange, openGame, playOnce, regi
 import go from '../core/games/go.js';
 import mancala from '../core/games/mancala.js';
 import { formation, mechanism } from '../core/games/puzzles.js';
+import { chore, fishing, kids } from '../core/games/skill.js';
 import { panelMount } from '../ui/kit.js';
 
-export const GAMES = [go, mancala, formation, mechanism];
+export const GAMES = [go, mancala, formation, mechanism, fishing, chore, kids];
 GAMES.forEach(registerGame);
 
 // The goal "do one move for me" uses in each mode.

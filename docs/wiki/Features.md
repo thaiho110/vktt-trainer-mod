@@ -7,7 +7,7 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
-[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Meridians](#meridians) ·
+[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Meridians](#meridians) · [Strange fire](#strange-fire) ·
 [Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
 [Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
 [NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
@@ -116,6 +116,22 @@ and bonuses; the current one is marked. Some constitutions (Cửu Âm, Cửu U�
   no marrow-cleansing turns are used.
 - **Hồi lượt tẩy tủy**: the game limits marrow-cleansing pills per run; this clears the count and gives extra
   element-change turns so you can recolour single cells in the game's own screen.
+
+<br clear="right">
+
+<a id="strange-fire"></a>
+
+## 🔥 Dị hỏa — Strange fire
+
+<img src="images/p-fire.png" align="right" width="260" alt="Strange fire panel">
+
+- **Nhập thân** (refine): puts any strange fire in your dantian at once: no fight with the fire spirit, no backlash,
+  no realm requirement. The old fire (if any) is replaced; the fire item is added to the bag if missing.
+- **Bậc tối đa** (max tier): raises the fire to its grade's tier cap. **Xóa hỏa độc**: clears fire toxin. **Tán
+  lửa**: removes the fire from your body.
+- **Phẩm** (grade): raises the fire's grade (up to 9) for a higher tier cap, as devouring a higher-grade fire does.
+- **Hệ thứ hai** (second element): fuses one more element into a one-element fire, as devouring a fire of another
+  element does: it gains the fusion skill and +1 tier cap.
 
 <br clear="right">
 

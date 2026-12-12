@@ -37,7 +37,7 @@ jobs:
       - name: Generated items are up to date
         run: |
           npm run gen
-          git diff --exit-code -- content/items || (echo "::error::content/items is stale: run npm run gen and commit" && exit 1)
+          git diff --exit-code -- content/items src/core/item_count.js || (echo "::error::content/items or src/core/item_count.js is stale: run npm run gen and commit" && exit 1)
       - name: Build mod zip
         run: npm run build
       - uses: actions/upload-artifact@v7

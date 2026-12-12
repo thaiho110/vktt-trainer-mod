@@ -1,6 +1,6 @@
 {
   "name": "tien-trainer",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "Trainer mod for Vạn Kiếp Tu Tiên (dev tooling only; the mod itself has no dependencies).",
   "type": "module",

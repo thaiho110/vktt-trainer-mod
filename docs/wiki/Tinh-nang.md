@@ -1,0 +1,251 @@
+# Tính năng
+
+**Tiếng Việt** · [English](Features)
+
+Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết các bảng cần đang ở trong một kiếp (riêng bảng
+**⬆️ Cập nhật** dùng được mọi lúc). Số lượng không giới hạn, số lớn được viết gọn (xem
+[Số lượng và cách hiện số](#gioi-han)).
+
+**Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
+[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
+[Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
+[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
+[Thọ nguyên NPC](#tho-nguyen-npc) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+
+## Quy tắc chung khi đặt mảnh lên kinh mạch
+
+Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự đặt mảnh vào lưới kinh mạch:
+
+- chỉ đặt vào chỗ **không sinh điểm nghịch**; nếu không còn chỗ hợp màu thì đặt bản **Vô sắc** (không bao giờ nghịch);
+- mảnh được **luyện hóa trọn** ngay và **bỏ qua yêu cầu cảnh giới**;
+- cần ô đã thông: thiếu chỗ thì dùng **Thông hết kinh mạch** ở bảng [Kinh mạch](#kinh-mach).
+
+---
+
+<a id="tai-nguyen"></a>
+
+## 💎 Tài nguyên
+
+<img src="images/p-resources.png" align="right" width="260" alt="Bảng Tài nguyên">
+
+- **Linh thạch**: +1.000 / +10.000 / +100.000, hoặc nhập số rồi **+ Cộng**.
+- **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn.
+- **Thọ nguyên**: cộng thêm năm sống (+100 / +500 hoặc tùy chọn).
+- **Sửa số lỗi**: sửa các số đã hỏng (rỗng, vô cực, quá lớn), ví dụ từ save cũ.
+- Số lớn hiện dạng gọn, ví dụ **1.000 nghìn tỷ**.
+
+<br clear="right">
+
+<a id="chi-so"></a>
+
+## 📊 Chỉ số & thân thể
+
+<img src="images/p-stats.png" align="right" width="260" alt="Bảng Chỉ số & thân thể">
+
+- **Chỉ số**: cộng cùng lúc cho mọi chỉ số (căn cốt, ngộ tính, thần thức…), hoặc **+ Cộng riêng** cho một chỉ số.
+- **Hồi phục thương thế**: chữa hết thương.
+- **Reset nhờn thuốc**: xóa bộ đếm nhờn đan để đan dược có tác dụng lại như mới.
+
+<br clear="right">
+
+<a id="tu-luyen"></a>
+
+## ⚡ Tu luyện
+
+<img src="images/p-cultivation.png" align="right" width="260" alt="Bảng Tu luyện">
+
+- **Hệ số tu luyện**: nhân thẳng tốc độ tu luyện khi ngồi thiền / bế quan (×2, ×5, ×10, ×50 hoặc tự nhập, tới
+  ×1 tỷ). Lưu vào save; **↺ Về ×1** để trả về bình thường.
+- **Nhảy thẳng tu vi**: cộng ngay lượng tu vi bằng X năm ngồi thiền tự nhiên (không giới hạn số năm). Game tự
+  lên tiểu cảnh giới; **đột phá đại cảnh giới vẫn phải tự làm**, tu vi dư dồn vào bình cảnh.
+
+<br clear="right">
+
+<a id="khoi-dau-kiep"></a>
+
+## ✨ Khởi đầu kiếp
+
+<img src="images/p-birth.png" align="right" width="260" alt="Bảng Khởi đầu kiếp">
+
+Khi bật **Hỏi khi vào kiếp mới**, mỗi lần bắt đầu kiếp mới mod hiện hộp chọn **linh căn** và **căn cốt (thể chất)**
+trước khi chơi. **Giữ như trời ban** để giữ kết quả game đã gieo. Nút **Mở hộp chọn** mở lại hộp này bất cứ lúc nào.
+
+<br clear="right">
+
+![Hộp chọn linh căn & căn cốt khi vào kiếp mới](images/birth-dialog.png)
+
+<a id="linh-can"></a>
+
+## 🌱 Linh căn
+
+<img src="images/p-spirit-root.png" align="right" width="260" alt="Bảng Linh căn">
+
+Đổi linh căn của nhân vật:
+
+- **Thiên linh căn đơn hệ** (tu luyện ×1,3) cho từng hệ;
+- **Ngũ hành**, **Biến dị linh căn** (×1,2: Lôi, Phong, Băng, Ám…);
+- **Tự chọn**: tích các hệ muốn có.
+
+**Tô kín màu linh căn**: game luôn để một phần ô xám (10–25 %) và ô bị thể chất ép màu; bật lựa chọn này thì đổi hết
+sang hệ linh căn mới.
+
+<br clear="right">
+
+<a id="can-cot"></a>
+
+## 🦴 Căn cốt
+
+<img src="images/p-constitution.png" align="right" width="260" alt="Bảng Căn cốt">
+
+Chọn thể chất bất kỳ trong danh sách của game, kể cả nhóm **Huyết mạch**. Mỗi dòng có mô tả và chỉ số thể chất mang
+lại; thể chất đang dùng được đánh dấu. Một số thể chất (Cửu Âm, Cửu U…) ép ô Băng / Ám: bật **Tô kín màu linh căn**
+để đổi các ô đó về hệ linh căn.
+
+<br clear="right">
+
+<a id="kinh-mach"></a>
+
+## 🕳️ Kinh mạch
+
+<img src="images/p-meridian.png" align="right" width="260" alt="Bảng Kinh mạch">
+
+- **Thông hết kinh mạch**: mở toàn bộ ô, bỏ qua giới hạn vùng / lượt mở, để có tối đa chỗ đặt mảnh và thần khí.
+- **Tô kín lưới theo linh căn**: đổi các ô xám / lệch màu sang hệ linh căn gần nhất. Mảnh đang đặt giữ nguyên, không
+  tốn lượt tẩy tủy.
+- **Hồi lượt tẩy tủy**: game giới hạn số đan tẩy tủy mỗi kiếp; nút này xóa số đã dùng và tặng thêm lượt chuyển hệ để
+  tự đổi từng ô bằng giao diện của game.
+
+<br clear="right">
+
+<a id="them-vat-pham"></a>
+
+## 🎁 Thêm vật phẩm
+
+<img src="images/p-items.png" align="right" width="260" alt="Bảng Thêm vật phẩm">
+
+Gõ ít nhất 2 ký tự để tìm theo tên trong **toàn bộ vật phẩm của game** (đan dược, pháp bảo, công pháp, nguyên liệu…).
+Chỉnh **SL** (số lượng) rồi bấm **Thêm**.
+
+<br clear="right">
+
+<a id="tui-chua-do"></a>
+
+## 🎒 Túi chứa đồ
+
+<img src="images/p-storage.png" align="right" width="260" alt="Bảng Túi chứa đồ">
+
+Đeo ngay túi trữ vật:
+
+- **Càn Khôn Giới** (+60 ô), túi tốt nhất;
+- **Tụ Bảo Bồn** (+50 ô, mua rẻ / bán đắt) cho người hay buôn bán.
+
+<br clear="right">
+
+<a id="than-khi"></a>
+
+## 🔱 Thần khí
+
+<img src="images/p-god-items.png" align="right" width="260" alt="Bảng Thần khí">
+
+Thần khí phẩm 8 của mod, cho mọi hệ và mọi tổ hợp linh căn. Chọn loại **Công (Diệt Thế)** hoặc **Truyền Linh** (hỗ
+trợ cả phe) ở đầu bảng.
+
+- **Theo lưới kinh mạch**: một nút đặt mảnh hợp màu lưới của bạn; **Vô sắc** không bao giờ nghịch; **Bộ đơn hệ theo
+  màu lưới** đặt mỗi màu một mảnh 1 ô.
+- **Đơn hệ**: chọn hệ (Kim, Mộc, Thủy, Hỏa, Thổ, Lôi, Phong, Băng, Ám, Vô sắc).
+- **Đa hệ**: mọi tổ hợp linh căn, có nhãn **tương sinh ×1,1** và **khớp lưới**. Tổ hợp có cặp tương khắc đã kèm hệ
+  trung gian nên không sinh nghịch.
+- **Vật phẩm phẩm 8 có sẵn trong game**: **Đặt** lên kinh mạch hoặc **Vào túi**.
+- **Gỡ hết thần khí**: gỡ mọi thần khí của mod khỏi lưới và túi.
+
+<br clear="right">
+
+<a id="linh-bo"></a>
+
+## 🧪 Linh bổ
+
+<img src="images/p-tonics.png" align="right" width="260" alt="Bảng Linh bổ">
+
+12 loại tâm pháp 1 ô, mỗi món bổ **một** thứ, đủ mọi hệ:
+
+| Tâm pháp | Hiệu quả |
+| --- | --- |
+| Tụ Linh Quyết | +200 % tốc độ tu luyện |
+| Huyết Nguyên Kinh | +200 % khí huyết khi giao chiến |
+| Kim Cương Hộ Thể | +50 % hộ thể |
+| Phá Cảnh Tâm Pháp | +50 % tỉ lệ đột phá (game kẹp tổng) |
+| Thanh Tâm Chú | +90 % kháng tâm ma |
+| Linh Hải Quyết | +50 linh lực |
+| Ngộ Đạo Kinh · Minh Thần Quyết · Lưu Ảnh Bộ · Luyện Cốt Kinh · Phúc Vận Chú · Kiên Đạo Tâm Kinh | +30 Ngộ tính · Thần thức · Thân pháp · Căn cốt · Khí vận · Đạo tâm |
+
+Chọn hệ (mặc định là màu lưới của bạn), rồi **Đặt cả bộ** hoặc **Đặt** từng món. **Gỡ hết linh bổ** để bỏ ra.
+
+<br clear="right">
+
+<a id="phap-bao"></a>
+
+## 🌊 Pháp bảo Thủy/Băng
+
+<img src="images/p-water.png" align="right" width="260" alt="Bảng Pháp bảo Thủy/Băng">
+
+Pháp bảo hệ Thủy và Băng (chính đạo), cân bằng theo từng cảnh giới, xếp từ cảnh giới cao xuống thấp. **Đặt** lên
+kinh mạch hoặc **Vào túi**.
+
+<br clear="right">
+
+<a id="hao-cam"></a>
+
+## 💞 Hào cảm NPC
+
+<img src="images/p-affinity.png" align="right" width="260" alt="Bảng Hào cảm NPC">
+
+Nâng hào cảm của từng người đã quen, hoặc **Tất cả người đã quen** một lần (tối đa 100). Mod chỉ nâng, không bao giờ
+hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
+
+<br clear="right">
+
+<a id="cau-tu"></a>
+
+## 💒 Cầu tự
+
+<img src="images/p-offspring.png" align="right" width="260" alt="Bảng Cầu tự">
+
+- **Bỏ giới hạn**: không phải chờ năm giữa các lần cầu tự, tỉ lệ đậu 100 %.
+- **Sinh con NGAY**: có con luôn với đạo lữ.
+
+<br clear="right">
+
+<a id="tho-nguyen-npc"></a>
+
+## ⏳ Thọ nguyên NPC
+
+<img src="images/p-npc-lifespan.png" align="right" width="260" alt="Bảng Thọ nguyên NPC">
+
+Cộng thọ nguyên cho **Gia đình & đạo lữ** hoặc **Tất cả NPC đã quen**, để họ không chết già. Không ngăn được cái chết
+do độ kiếp hay đột phá thất bại.
+
+<br clear="right">
+
+<a id="cap-nhat"></a>
+
+## ⬆️ Cập nhật
+
+<img src="images/p-update.png" align="right" width="260" alt="Bảng Cập nhật">
+
+Xem bản đang chạy và bản mới nhất, **Kiểm tra bản mới**, cập nhật, **Về bản trước**, và bật / tắt việc tự kiểm khi
+đang chơi. Chi tiết ở trang [Cập nhật](Cap-nhat).
+
+<br clear="right">
+
+<a id="gioi-han"></a>
+
+## Số lượng và cách hiện số
+
+- **Không giới hạn**: linh thạch, cống hiến, thọ nguyên, chỉ số, số năm nhảy tu vi và số vật phẩm cộng bao nhiêu cũng
+  được; hệ số tu luyện tới ×1 tỷ (game nhân hệ số này mỗi lượt, lớn hơn sẽ tràn số). Mức trần duy nhất là **1.000.000.000.000.000** (1 triệu tỷ): gần mức đó máy tính không còn lưu số
+  chính xác, game sẽ tính sai. Hào cảm vẫn theo thang 0–100 của game.
+- **Số lớn được viết gọn** trong bảng và thông báo để không tràn khung: `1,23 triệu`, `45,6 tỷ`, `1.000 nghìn tỷ`.
+  Số dưới 1 triệu vẫn viết đủ.
+- **Ô nhập số** nhận cả cách viết có dấu chấm hay dấu cách: `1.000.000`, `1 000 000` đều là một triệu. Trên điện thoại
+  ô này mở bàn phím số.
+- **Sửa số lỗi** (bảng Tài nguyên): sửa các số đã hỏng (rỗng, vô cực, vượt mức trần), ví dụ từ save cũ hay mod khác.

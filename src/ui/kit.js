@@ -49,11 +49,44 @@ export function createScope() {
   return scope;
 }
 
+// "1.000.000", "1 000 000", "1,000,000" → 1000000 (groups of 3 digits); "1,5", "1.5", "0,500" → decimals.
+export function parseAmount(v, fallback = 0) {
+  const t = String(v ?? '').trim();
+  if (/^-?[1-9]\d{0,2}([.,\s_]\d{3})+$/.test(t)) return setNum(t.replace(/[.,\s_]/g, ''), fallback);
+  return setNum(t.replace(',', '.'), fallback);
+}
+
+// Layout for amount boxes, as a stylesheet: the game rebuilds kit buttons, which drops inline styles.
+// .tt-presets: preset buttons share each line evenly and wrap whole (the game's 104px min-width and wide
+// padding removed so three fit a 300px panel). .tt-input-row: [label] [input grows] [button], one line.
+const LAYOUT_CSS = `
+.mod-panel:has(.tt-panel){overflow-x:hidden}
+.tt-presets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tt-presets>.mod-kit{flex:1 1 0;min-width:fit-content;margin:0}
+.tt-presets>.mod-kit>button{width:100%;min-width:0;padding-left:8px;padding-right:8px}
+.tt-input-row{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:4px 0}
+.tt-input-row>.mod-kit-input{flex:1 1 0;min-width:0}
+.tt-input-row>.mod-kit-input>input{width:100%;min-width:0;box-sizing:border-box}
+.tt-input-row>.mod-kit-button,.tt-input-row>span:not(.mod-kit){flex:0 0 auto;white-space:nowrap}
+`;
+function ensureLayoutCss() {
+  if (typeof document === 'undefined' || !document.head || document.getElementById('tt-trainer-layout')) return;
+  const st = document.createElement('style');
+  st.id = 'tt-trainer-layout';
+  st.textContent = LAYOUT_CSS;
+  document.head.append(st);
+}
+function numericKeyboard(el) {
+  const input = el && (el.tagName === 'INPUT' ? el : el.querySelector && el.querySelector('input'));
+  if (input) { input.inputMode = 'numeric'; input.autocomplete = 'off'; }
+}
+
 function safeRead(fn) {
   try { return fn(); } catch (e) { return undefined; }
 }
 
 export function createUi(tt, scope) {
+  ensureLayoutCss();
   const kit = tt.ui.kit;
   const ui = { tt, kit, scope };
 
@@ -135,21 +168,34 @@ export function createUi(tt, scope) {
 
   // ---- Composite widgets ------------------------------------------------------
   // Number input that remembers its latest value: { el, get value() }.
+  // A text box with a numeric keyboard (not type=number): no spinner that changes its width, and
+  // "1.000.000" / "1 000 000" are read as one million. The box fills the space it is given.
   ui.numberInput = (props = {}) => {
     let value = props.value ?? '';
-    const p = { ...props, type: 'number', value, onChange: (v) => { value = v; if (props.onChange) props.onChange(v); } };
-    if (props.onEnter) p.onEnter = (v) => { value = v; props.onEnter(setNum(v)); };
+    const p = { ...props, type: 'text', value, onChange: (v) => { value = v; if (props.onChange) props.onChange(v); } };
+    if (props.onEnter) p.onEnter = (v) => { value = v; props.onEnter(parseAmount(v)); };
     const el = ui.input(p);
-    return { el, get value() { return setNum(value, setNum(props.value)); } };
+    numericKeyboard(el);
+    return { el, get value() { return parseAmount(value, setNum(props.value)); } };
   };
 
-  // Preset buttons + "custom amount" input: onApply(amount).
+  // [leading…] [input grows] [button]: one line at every panel width, so nothing jumps between lines.
+  ui.inputRow = (...kids) => {
+    const d = ui.div('', ...kids.filter((k) => k != null));
+    d.className = 'tt-input-row';
+    return d;
+  };
+
+  // Buttons that share each line evenly (see .tt-presets).
+  ui.presets = (...buttons) => Object.assign(ui.div('', ...buttons), { className: 'tt-presets' });
+
+  // Preset buttons in an even grid + "custom amount" row: onApply(amount).
   ui.amountPicker = ({ presets, onApply, placeholder = 'tuỳ chọn', applyText = '+ Cộng', min = -Infinity }) => {
     const valid = (v) => v && v > min;
     const custom = ui.numberInput({ placeholder, onEnter: (v) => valid(v) && onApply(v) });
     return ui.div('',
-      ui.line(...presets.map((p) => ui.button({ text: p.text, onClick: () => onApply(p.value) }))),
-      ui.line(custom.el, ui.button({ text: applyText, kind: 'nho', onClick: () => valid(custom.value) && onApply(custom.value) })),
+      ui.presets(...presets.map((p) => ui.button({ text: p.text, onClick: () => onApply(p.value) }))),
+      ui.inputRow(custom.el, ui.button({ text: applyText, kind: 'nho', onClick: () => valid(custom.value) && onApply(custom.value) })),
     );
   };
 
@@ -171,6 +217,37 @@ export function panelMount(build, { needsRun = true } = {}) {
     });
     ui.watch(inRun, () => body.refresh());
     el.append(body.el);
+    body.el.className = 'tt-panel';
+    steadyPanel(el, scope);
     return () => scope.dispose();
   };
+}
+
+// Keep the panel steady on small screens:
+// - no sideways scrollbar (the game's frame corners stick out a few px): .tt-panel in LAYOUT_CSS;
+// - when a phone keyboard opens or closes (the visible height changes), the game resizes the panel;
+//   put the focused box back in view once, instead of letting the browser bounce it up and down.
+function steadyPanel(el, scope) {
+  if (typeof window === 'undefined') return;
+  const keepFocusInView = () => {
+    const a = document.activeElement;
+    if (a && a !== document.body && el.contains(a) && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
+  };
+  // The panel's height follows the window: watch the panel itself, so this runs after the game resized it.
+  if (typeof ResizeObserver === 'function' && el.addEventListener) {
+    const ro = new ResizeObserver(keepFocusInView);
+    let watched = null;
+    const onFocus = () => {
+      const frame = (el.closest && el.closest('.mod-panel')) || el.parentElement;
+      if (frame && frame !== watched) { ro.observe(frame); watched = frame; }
+    };
+    el.addEventListener('focusin', onFocus);
+    scope.add(() => { el.removeEventListener('focusin', onFocus); ro.disconnect(); });
+  }
+  const vv = window.visualViewport;
+  if (!vv) return;
+  let timer = 0;
+  const onResize = () => { clearTimeout(timer); timer = setTimeout(keepFocusInView, 150); };
+  vv.addEventListener('resize', onResize);
+  scope.add(() => { clearTimeout(timer); vv.removeEventListener('resize', onResize); });
 }

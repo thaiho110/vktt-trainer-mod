@@ -1,0 +1,45 @@
+name: Wiki
+
+# Copies docs/wiki/ to the GitHub wiki (https://github.com/<repo>/wiki) on every push to beta that changes it.
+# The wiki is its own git repository; GitHub creates it only after the first page is saved in the web UI,
+# so on a new repository save any page once (Wiki → Create the first page), then run this workflow.
+on:
+  push:
+    branches: [beta]
+    paths: ['docs/wiki/**', '.github/workflows/wiki.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Sync wiki
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy docs/wiki to the wiki repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          WIKI="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git"
+          if ! git clone -q --depth 1 "$WIKI" "$RUNNER_TEMP/wiki" 2>/dev/null; then
+            echo "::error::The wiki repository does not exist yet. Open the repository's Wiki tab, save any first page, then re-run this workflow."
+            exit 1
+          fi
+          cd "$RUNNER_TEMP/wiki"
+          # Mirror: pages removed from docs/wiki are removed from the wiki too. docs/wiki/README.md is for the repo only.
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$GITHUB_WORKSPACE/docs/wiki/." .
+          rm -f README.md
+          git add -A
+          if git diff --cached --quiet; then echo "Wiki already up to date."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Sync from ${GITHUB_SHA::7}"
+          git push -q origin HEAD
+          echo "### Wiki updated from ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"

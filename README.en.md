@@ -26,7 +26,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 
 | Panel | What it does |
 | --- | --- |
-| 💎 Resources (Tài nguyên) | Spirit stones, contribution, lifespan (with upper limits) |
+| 💎 Resources (Tài nguyên) | Spirit stones, contribution, lifespan (no limits; big numbers shortened) |
 | 📊 Stats & body (Chỉ số & thân thể) | Raise traits, heal injuries, reset pill counters |
 | ⚡ Cultivation (Tu luyện) | Cultivation multiplier, jump years of cultivation |
 | ✨ New life (Khởi đầu kiếp) | Choose spirit root and constitution; asked again at every new life |
@@ -65,6 +65,10 @@ The Windows build installed from the mod folder still updates by copying the new
 
 Every release states the game version it was tested with (`game_version` in `mod.yaml`). The web version always
 updates itself, so a game update can break the mod. For stable play use the Windows build.
+
+## Wiki
+
+Installation, how to use each panel (with screenshots) and FAQ: <https://github.com/thaiho110/vktt-trainer-mod/wiki/Home-en>.
 
 ## Development
 

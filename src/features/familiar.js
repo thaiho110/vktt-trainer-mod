@@ -4,7 +4,7 @@ import { getCharacter, getLiveCharacter } from '../core/helper.js';
 import { runAction } from '../core/actions.js';
 import {
   KINDS, KIND_LABEL, aptitudeLabel, bagText, familiarName, familiarsOf, healAllFamiliars, injuryText, makeFamiliar,
-  maxAptitude, perfectFamiliar, rankLabel, templatesFor, widenFamiliarBag,
+  belowOwner, maxAptitude, perfectFamiliar, rankLabel, templatesFor, widenFamiliarBag,
 } from '../core/familiar.js';
 import { getElementLabel } from '../core/spirit_root.js';
 import { panelMount } from '../ui/kit.js';
@@ -61,7 +61,7 @@ export default {
       const top = maxAptitude();
       box.append(...list.map((f) => r.listRow(
         r.div('', r.text(familiarName(f) + ' · ' + (KIND_LABEL[f.kind] || f.kind)), r.note([rankLabel(f), aptitudeLabel(f), injuryText(f)].filter(Boolean).join(' · '))),
-        f.aptitude >= top && f.realm >= n.canhGioi && !f.injury
+        f.aptitude >= top && !belowOwner(f, n) && !f.injury
           ? r.badge({ text: 'hoàn mỹ', tone: 'gold' })
           : r.button({ text: 'Hoàn mỹ', kind: 'nho', onClick: () => runAction('nlHoanMy', { id: f.id }, done(familiarName(f) + ': tư chất tối đa, ngang cảnh giới chủ, lành thương.')) }),
       )));

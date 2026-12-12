@@ -55,21 +55,26 @@ export function makeFamiliar(actEnv, kind, template) {
   const m = gameModule(FAM);
   if (!m || typeof m.createFamiliar !== 'function') return 'Không gọi được hàm tạo ngự linh của game.';
   if (!KINDS.includes(kind)) return 'Không có loại ngự linh này.';
+  if (!templatesFor(kind).some((e) => e.id === template)) return 'Không có mẫu này cho loại ngự linh đã chọn.';
   const n = actEnv.run.nhanVat;
   const room = call(CAP, 'familiarBagRoom', n);
   if (room !== undefined && room <= 0) return 'Ngự linh đại đã đầy: bấm Nới rộng tối đa.';
-  m.createFamiliar(actEnv, { template, kind, aptitude: maxAptitude(), uncapped: true });
+  // createFamiliar caps the realm at the owner's; the aptitude is given, so no aptitude cap applies.
+  m.createFamiliar(actEnv, { template, kind, aptitude: maxAptitude() });
   return '';
 }
 
 const find = (n, id) => familiarsOf(n).find((f) => f.id === id);
+
+// Below the owner's realm and stage.
+export const belowOwner = (f, n) => (f.realm ?? 0) < n.canhGioi || (f.realm === n.canhGioi && (f.stage ?? 0) < (n.tieuCanhGioi || 0));
 
 // Best aptitude, the owner's realm, healed.
 export function perfectFamiliar(n, id) {
   const f = find(n, id);
   if (!f) return 'Không có con này.';
   f.aptitude = maxAptitude();
-  if ((f.realm ?? 0) < n.canhGioi || (f.realm === n.canhGioi && (f.stage ?? 0) < n.tieuCanhGioi)) {
+  if (belowOwner(f, n)) {
     f.realm = n.canhGioi;
     f.stage = n.tieuCanhGioi || 0;
     f.exp = 0;
@@ -85,6 +90,8 @@ export function healAllFamiliars(n) {
   return '';
 }
 
+// familiarBagLevel counts the upgrades taken: the game adds table.slice(0, level), and its own upgrade
+// stops at level === table.length.
 export function widenFamiliarBag(n) {
   const table = call(CAP, 'table', 'bag');
   n.familiarBagLevel = Array.isArray(table) ? table.length : (n.familiarBagLevel || 0) + 1;

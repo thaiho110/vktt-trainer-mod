@@ -6,7 +6,7 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 **⬆️ Cập nhật** works at any time). Amounts have no limits and big numbers are shortened (see
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
-**Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
+**Contents:** [Separate window](#separate-window) · [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
 [New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) ·
 [Meridians](#meridians) · [Strange fire](#strange-fire) · [Add items](#add-items) · [Storage](#storage) ·
 [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) ·
@@ -23,6 +23,25 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 - they need open cells: if space runs out, use **Thông hết kinh mạch** in the [Meridians](#meridians) panel.
 
 ---
+
+<a id="separate-window"></a>
+
+## 🪟 Cửa sổ riêng — Separate window
+
+<img src="images/p-popout.png" align="right" width="260" alt="Trainer panels in a separate window">
+
+Press **Mở cửa sổ riêng** (open separate window) to move every trainer panel into a browser window of its own. Put
+it beside the game (or on a second screen) and the panels no longer cover the game.
+
+- Pick the panel in the box at the top of the window; it opens on the same panel next time.
+- Every button works as in the game and values update live. Notices also show on the window's bottom line.
+- The game's own dialogs (for example the update prompt) still appear in the game window.
+- The window closes when the game reloads; open it again from the **Cửa sổ riêng** panel. **Đóng** (close) also
+  closes it.
+- If the browser blocks the popup, allow popups for the game's site. On phones it opens as a new tab, which is less
+  handy than on a computer.
+
+<br clear="right">
 
 <a id="resources"></a>
 

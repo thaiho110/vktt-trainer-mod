@@ -2,7 +2,7 @@
 //  TRAINER - ENV (tuTien + mod handle, set once in boot)
 // =========================================================================
 
-export const env = { TT: null, MOD: null };
+export const env = { TT: null, MOD: null, toastEcho: null };
 
 export function setEnv(tuTien, mod) {
   env.TT = tuTien;
@@ -22,6 +22,7 @@ export function logRecord(message) {
 export function toast(text) {
   try {
     env.MOD.ui.toast(text);
+    if (typeof env.toastEcho === 'function') env.toastEcho(text); // the separate window shows it too
   } catch (e) {
     logRecord('toast failed: ' + e);
   }

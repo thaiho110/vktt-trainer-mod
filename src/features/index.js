@@ -25,8 +25,10 @@ import npcLifespan from './npc_lifespan.js';
 import snapshot from './snapshot.js';
 import minigames from './minigames.js';
 import update from './update.js';
+import popout from './popout.js';
 
 export const FEATURES = Object.freeze([
+  popout,
   resources,
   stats,
   cultivation,

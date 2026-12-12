@@ -31,15 +31,19 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 | ✨ Khởi đầu kiếp | Chọn linh căn và căn cốt; tự hỏi mỗi khi vào kiếp mới |
 | 🌱 Linh căn | Đổi linh căn, có thể tô kín màu lưới kinh mạch |
 | 🦴 Căn cốt | Đổi thể chất |
+| 🌀 Ý cảnh | Đặt bậc từng đạo ý, chọn ý chính, thông thần, chọn nhánh |
 | 🕳️ Kinh mạch | Thông kinh mạch, tô lại màu lưới, hồi lượt tẩy tủy |
+| 🔥 Dị hỏa | Nhập thân bất kỳ ngọn dị hỏa nào, bậc tối đa, nâng phẩm, thêm hệ, xóa hỏa độc |
 | 🎁 Thêm vật phẩm | Tìm và thêm bất kỳ vật phẩm nào |
 | 🎒 Túi chứa đồ | Đeo túi trữ vật |
 | 🔱 Thần khí | Mảnh phẩm 8 tấn công / hỗ trợ cho mọi hệ và mọi tổ hợp linh căn |
-| 🧪 Linh bổ | Tâm pháp 1 ô, 12 loại × mọi hệ, mỗi món bổ một chỉ số |
+| 🧪 Linh bổ | Tâm pháp 1 ô, 14 loại × mọi hệ, mỗi món bổ một chỉ số |
 | 🌊 Pháp bảo Thủy/Băng | Pháp bảo hệ Thủy / Băng cân bằng theo cảnh giới |
 | 💞 Hào cảm NPC · 💒 Cầu tự · ⏳ Thọ nguyên NPC | Công cụ cho NPC |
 | 📸 Ảnh chụp nhân vật | Lưu mốc / xuất JSON nhân vật và nạp lại |
+| 🐾 Ngự linh | Thu nhận ngự linh mọi loại (tư chất cao nhất), hoàn mỹ, chữa lành, nới ngự linh đại |
 | ⚫ Cờ vây | Gợi ý nước đi, hoặc tự đánh hộ để thắng / thua |
+| 🎲 Trò chơi nhỏ | Cờ vây, Ô ăn quan: gợi ý hoặc tự chơi hộ để thắng / thua; Giải trận, Phá cơ quan: lộ đáp án hoặc tự giải; Câu cá, Việc vặt, Đám trẻ: tự làm hộ; Truy tung, Tiềm hành, Điều tra, Tranh đoạt: lộ đáp án hoặc tự làm; Sòng bạc (tự bật): gợi ý / thắng hộ |
 
 Mảnh do Trainer đặt vào kinh mạch **không bao giờ sinh nghịch**, được luyện hóa trọn ngay và không cần cảnh giới
 (`src/core/placement.js`).
@@ -84,7 +88,12 @@ npm run gen              # sinh lại content/items/than_khi.yaml và linh_bo.ya
 npm run validate         # chạy bộ kiểm tra nội dung THẬT của game trên content/items (cần Chrome)
 npm run test:placement   # kiểm tra luật đặt mảnh bằng code kinh mạch thật của game (cần Chrome)
 npm run build            # đóng gói tien_trainer.zip
+npm run dev              # cài bản đang sửa vào game đang mở rồi tải lại (thêm -- --watch: tự cài lại mỗi lần lưu)
 ```
+
+`npm run dev` nói chuyện với Chrome qua cổng gỡ lỗi (mặc định 9222, đổi bằng `DEV_PORT`). Mở Chrome bằng
+`--remote-debugging-port=9222 --user-data-dir=<hồ sơ riêng>` rồi vào game, hoặc thêm `-- --launch` để công cụ tự mở
+một Chrome với hồ sơ riêng. Cài mod một lần bằng tay trước, sau đó mỗi lần lưu tệp là game tải lại với mã mới.
 
 Cấu trúc:
 

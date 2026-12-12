@@ -36,7 +36,7 @@ function ready(tuTien, mod) {
 (window.tuTienMods ??= []).push({
   id: MOD_ID,
   name: 'Trainer',
-  version: '1.0.0',
+  version: '1.0.1',
   apiVersion: 1,
   boot,
   ready,

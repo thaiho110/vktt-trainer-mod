@@ -19,6 +19,7 @@ import waterItems from './water_items.js';
 import affinity from './affinity.js';
 import offspring from './offspring.js';
 import npcLifespan from './npc_lifespan.js';
+import snapshot from './snapshot.js';
 import go from './go.js';
 import update from './update.js';
 
@@ -38,6 +39,7 @@ export const FEATURES = Object.freeze([
   affinity,
   offspring,
   npcLifespan,
+  snapshot,
   go,
   update,
 ]);

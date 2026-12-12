@@ -7,14 +7,11 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
-[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) · [Meridians](#meridians) · [Strange fire](#strange-fire) ·
-[Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
-[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
-[NPC lifespan](#npc-lifespan) · [Character snapshot](#snapshot) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
-[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) ·
-[NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
-[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
-[NPC lifespan](#npc-lifespan) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
+[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) ·
+[Meridians](#meridians) · [Strange fire](#strange-fire) · [Add items](#add-items) · [Storage](#storage) ·
+[Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) ·
+[NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) · [NPC lifespan](#npc-lifespan) ·
+[Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 

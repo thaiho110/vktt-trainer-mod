@@ -7,14 +7,11 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Số lượng và cách hiện số](#gioi-han)).
 
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
-[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) · [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) ·
-[Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Ảnh chụp nhân vật](#anh-chup) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
+[Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
+[Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
+[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
+[Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 

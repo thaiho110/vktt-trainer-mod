@@ -31,15 +31,15 @@ export default {
       const n = getCharacter(actEnv);
       if (!n) return undefined;
       const fixed = [];
-      const fix = (obj, key, label) => {
+      const fix = (obj, key, label, max = MAX) => {
         const v = obj[key];
-        if (typeof v !== 'number' || (Number.isFinite(v) && Math.abs(v) <= MAX)) return;
-        obj[key] = Number.isNaN(v) ? 0 : Math.sign(v) * MAX;
+        if (typeof v !== 'number' || (Number.isFinite(v) && Math.abs(v) <= max)) return;
+        obj[key] = Number.isNaN(v) ? 0 : Math.sign(v) * max;
         fixed.push(label);
       };
       FIELDS.forEach(([f, label]) => fix(n, f, label));
       if (n.chiSo && typeof n.chiSo === 'object') Object.keys(n.chiSo).forEach((k) => fix(n.chiSo, k, k));
-      fix(n, 'tucTue', 'hệ số tu luyện');
+      fix(n, 'tucTue', 'hệ số tu luyện', LIMITS.tucTue);
       return 'Trainer · Sửa số lỗi: ' + (fixed.length ? fixed.join(', ') : 'không có số nào lỗi');
     },
   },

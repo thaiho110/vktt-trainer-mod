@@ -238,6 +238,7 @@ Mỗi trò có chế độ riêng, được nhớ, nên chọn trước rồi v�
 - **Gợi ý**: chỉ chỗ nên đi ngay trên bàn; ngươi vẫn tự đi.
 - **Đánh thắng**: Trainer tự chơi tới hết ván, cố thắng.
 - **Đánh thua**: Trainer tự chơi tới hết ván, cố thua.
+- Với câu đố: **Tự giải** / **Tự đi** (Trainer tự làm tới xong) và **Lộ bẫy** (hiện đáp án).
 - **Tắt**.
 
 Cửa sổ trò chơi che mất bảng mod, nên trong cửa sổ có thêm ô **🎲 Trainer** để đổi chế độ ngay khi đang chơi. Khi
@@ -271,6 +272,21 @@ nước hơn hẳn đối thủ và gần như luôn thắng.
 
 - **Sức tính**: thời gian nghĩ mỗi nước, 0,8 / 2 / 5 giây.
 - **Tiền cược**: *Cược tối đa khi đánh thắng* thì nước đầu của chế độ Đánh thắng đặt mức cược cao nhất trò cho phép.
+
+### 🔮 Giải trận
+
+<img src="images/formation-hint.png" alt="Số lần xoay còn thiếu trên từng ô của bàn trận văn">
+
+Câu đố xoay ô trận văn trong bí cảnh. Chế độ **Gợi ý** ghi trên mỗi ô còn sai số lần xoay còn thiếu (↻1–↻3); ô **đỏ**
+là ô sát văn, chỉ xoay khi linh khí không chảy qua. **Tự giải**: Trainer dùng lượt Soi cho ô tốn nhiều lượt xoay nhất,
+xoay ô sát văn trước khi chúng sáng, rồi xoay nốt, thường phá trận trọn vẹn (giữ đủ bảo vật).
+
+### 🪤 Phá cơ quan
+
+<img src="images/mechanism-reveal.png" alt="Bẫy đánh dấu đỏ và lối an toàn trên bàn cơ quan">
+
+Câu đố dò bẫy để tới cửa. **Lộ bẫy** gạch đỏ mọi ô bẫy và vẽ lối an toàn ngắn nhất tới cửa (vòng vàng). **Tự đi**:
+Trainer đi theo lối ấy tới cửa, không giẫm bẫy nào.
 
 <a id="cap-nhat"></a>
 

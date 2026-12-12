@@ -8,9 +8,10 @@ import { toast } from '../core/env.js';
 import { MODE_HELP, analyse, games, helperOf, onChange, openGame, playOnce, registerGame, setMode, setOption, setWeaken, startHelper, weakenHandler } from '../core/minigame.js';
 import go from '../core/games/go.js';
 import mancala from '../core/games/mancala.js';
+import { formation, mechanism } from '../core/games/puzzles.js';
 import { panelMount } from '../ui/kit.js';
 
-export const GAMES = [go, mancala];
+export const GAMES = [go, mancala, formation, mechanism];
 GAMES.forEach(registerGame);
 
 // The goal "do one move for me" uses in each mode.

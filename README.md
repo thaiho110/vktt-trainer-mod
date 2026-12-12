@@ -1,58 +1,109 @@
-# Trainer — mod for Vạn Kiếp Tu Tiên
+# Trainer — mod cho Vạn Kiếp Tu Tiên
 
-Trainer mod (id `tien_trainer`) for game v0.3.2, built on the game's mod API v1 and its UI kit. Each
-feature is its own panel, opened from the floating **Mod** button.
+**Tiếng Việt** · [English](README.en.md)
 
-| Panel | What it does |
-|---|---|
-| 💎 Tài nguyên | Linh thạch, cống hiến, thọ nguyên (with upper limits) |
-| 📊 Chỉ số & thân thể | Raise traits, heal, reset pill counters |
-| ⚡ Tu luyện | Cultivation multiplier, jump years of cultivation |
-| ✨ Khởi đầu kiếp | Choose linh căn + căn cốt; also asked at every new life |
-| 🌱 Linh căn | Change spirit root, optionally recolour the whole grid |
-| 🦴 Căn cốt | Change thể chất (constitution) |
-| 🕳️ Kinh mạch | Open meridians, recolour the grid, restore tẩy tủy turns |
-| 🎁 Thêm vật phẩm | Search and add any item |
-| 🎒 Túi chứa đồ | Storage ring |
-| 🔱 Thần khí | Grade-8 attack / support pieces for every element and combination |
-| 🧪 Linh bổ | One-cell tâm pháp, 12 kinds × every element, each buffs one stat |
-| 🌊 Pháp bảo Thủy/Băng | Balanced water / ice items |
-| 💞 Hào cảm NPC, 💒 Cầu tự, ⏳ Thọ nguyên NPC | NPC helpers |
+Trainer (mã mod `tien_trainer`) là bộ công cụ chỉnh sửa cho game **Vạn Kiếp Tu Tiên**, viết trên API mod v1
+và bộ giao diện (ui.kit) của game. Mỗi tính năng là một bảng riêng, mở từ nút nổi **Mod** ở góc phải màn hình.
 
-Pieces the trainer places never add nghịch, are fully mastered at once and ignore the realm requirement
+> Đây là mod do người chơi tự làm, **không phải sản phẩm chính thức** và không liên quan tới tác giả game.
+> Mod chỉnh trực tiếp dữ liệu nhân vật trong lượt chơi: hãy sao lưu save trước khi dùng.
+
+## Lời cảm ơn
+
+Xin chân thành cảm ơn **Hải Quân** ([vuhaiquan2001](https://vuhaiquan2001.itch.io/myriad-fates-path-to-immortality)),
+tác giả của Vạn Kiếp Tu Tiên (*Myriad Fates: Path to Immortality*). Anh đã tự làm ra một thế giới tu tiên rất công phu,
+và còn mở hẳn API mod, có tài liệu và mod mẫu đầy đủ. Mod này chỉ có được nhờ những công cụ đó.
+
+- Chơi trên web: <https://van-kiep-tu-tien.vuhaiquan2k1.workers.dev/>
+- Wiki của game: <https://wiki-myriad-fate.vuhaiquan2k1.workers.dev>
+- Bản Windows (itch.io): <https://vuhaiquan2001.itch.io/myriad-fates-path-to-immortality>
+- Cộng đồng Discord: <https://discord.gg/4F8G4uQbUX>
+
+Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục Ủng hộ trong game.
+
+## Tính năng
+
+| Bảng | Công dụng |
+| --- | --- |
+| 💎 Tài nguyên | Linh thạch, cống hiến, thọ nguyên (có giới hạn trên) |
+| 📊 Chỉ số & thân thể | Cộng chỉ số, hồi phục thương thế, đặt lại số lần dùng đan |
+| ⚡ Tu luyện | Hệ số tu luyện, nhảy thẳng số năm tu vi |
+| ✨ Khởi đầu kiếp | Chọn linh căn và căn cốt; tự hỏi mỗi khi vào kiếp mới |
+| 🌱 Linh căn | Đổi linh căn, có thể tô kín màu lưới kinh mạch |
+| 🦴 Căn cốt | Đổi thể chất |
+| 🕳️ Kinh mạch | Thông kinh mạch, tô lại màu lưới, hồi lượt tẩy tủy |
+| 🎁 Thêm vật phẩm | Tìm và thêm bất kỳ vật phẩm nào |
+| 🎒 Túi chứa đồ | Đeo túi trữ vật |
+| 🔱 Thần khí | Mảnh phẩm 8 tấn công / hỗ trợ cho mọi hệ và mọi tổ hợp linh căn |
+| 🧪 Linh bổ | Tâm pháp 1 ô, 12 loại × mọi hệ, mỗi món bổ một chỉ số |
+| 🌊 Pháp bảo Thủy/Băng | Pháp bảo hệ Thủy / Băng cân bằng theo cảnh giới |
+| 💞 Hào cảm NPC · 💒 Cầu tự · ⏳ Thọ nguyên NPC | Công cụ cho NPC |
+
+Mảnh do Trainer đặt vào kinh mạch **không bao giờ sinh nghịch**, được luyện hóa trọn ngay và không cần cảnh giới
 (`src/core/placement.js`).
 
-## Layout
+## Cài đặt
 
+1. Tải `tien_trainer.zip` ở mục **Releases** của kho này.
+2. Trong game mở **Cấu hình → Mods**, cài tệp zip rồi bật mod.
+   Bản Windows: chép zip vào thư mục mod (**Cấu hình → Mods → Mở thư mục mod**), mod mới tìm thấy sẽ ở trạng thái tắt.
+3. Mở nút **Mod** ở góc phải để dùng các bảng.
+
+Mỗi bản phát hành ghi rõ phiên bản game đã thử (`game_version` trong `mod.yaml`). Bản web luôn tự cập nhật nên mod
+có thể hỏng sau khi game cập nhật. Muốn chơi ổn định thì nên dùng bản Windows.
+
+## Phát triển
+
+Cần Node.js 22 trở lên. Hai lệnh kiểm tra với game thật cần thêm Google Chrome.
+
+```text
+npm install              # cài js-yaml cho các công cụ
+npm test                 # check + smoke
+npm run check            # cú pháp, đường import, luật vật phẩm, phiên bản khớp nhau
+npm run smoke            # chạy mod trong game giả lập: mở mọi bảng, bấm mọi nút
+npm run gen              # sinh lại content/items/than_khi.yaml và linh_bo.yaml
+npm run validate         # chạy bộ kiểm tra nội dung THẬT của game trên content/items (cần Chrome)
+npm run test:placement   # kiểm tra luật đặt mảnh bằng code kinh mạch thật của game (cần Chrome)
+npm run build            # đóng gói tien_trainer.zip
 ```
-mod.yaml, main.js        mod manifest and ES-module entry
-src/core/                game access, actions, items, grid helpers
-src/features/            one file per panel (listed in src/features/index.js)
-src/ui/                  wrappers over the game's ui.kit
-content/items/*.yaml     items, loaded and validated by the game
-tools/                   dev tools (not shipped)
+
+Cấu trúc:
+
+```text
+mod.yaml, main.js        khai báo mod và tệp chạy chính (ES module)
+src/core/                truy cập game, action, vật phẩm, lưới kinh mạch
+src/features/            mỗi tệp một bảng (liệt kê trong src/features/index.js)
+src/ui/                  lớp bọc ui.kit của game
+content/items/*.yaml     vật phẩm, game tự nạp và kiểm tra
+tools/                   công cụ phát triển, kiểm thử, phát hành (không đóng vào zip)
+docs/releases/           ghi chú từng phiên bản
 ```
 
-## Develop
+Mã vật phẩm mới phải có dạng `item.tien_trainer_<tên>`. Chỉ một lỗi kiểm tra là game bỏ cả phần nội dung của mod,
+nên hãy chạy `npm run validate` trước khi phát hành.
 
-```
-npm install              # js-yaml for the tools
-npm run check            # syntax, imports, offline item rules, manifest versions
-npm run gen              # regenerate content/items/than_khi.yaml + linh_bo.yaml
-npm run smoke            # fake-game test: every panel and button
-npm run validate         # the REAL game validator on content/items (needs Chrome)
-npm run test:placement   # placement rules against the real game code (needs Chrome)
-npm run build            # tien_trainer.zip to import in the game
-```
+### Quy ước commit
 
-New content ids must look like `item.tien_trainer_<name>`; one validator error drops the whole content
-section, so run `npm run validate` before shipping.
+Kho dùng [Conventional Commits](https://www.conventionalcommits.org/). Phiên bản và nhật ký thay đổi được tạo tự động
+từ các commit:
 
-## CI
+| Commit | Phiên bản | Mục trong nhật ký |
+| --- | --- | --- |
+| `feat: …` | tăng số giữa (2.1.0 → 2.2.0) | Tính năng mới |
+| `fix: …` | tăng số cuối (2.1.0 → 2.1.1) | Sửa lỗi |
+| loại khác (`docs:`, `ci:`, `refactor:`…) | tăng số cuối | Thay đổi khác |
+| `feat!: …` hoặc `BREAKING CHANGE` | tăng số đầu (2.1.0 → 3.0.0) | đánh dấu Thay đổi lớn |
 
-`.github/workflows/ci.yml` runs on every push / pull request (and weekly):
+Thêm một dòng `Vi: …` vào thân commit để có câu tiếng Việt cho nhật ký. Không có dòng đó thì nhật ký tiếng Việt
+dùng câu tiếng Anh (commit cũ có thể bổ sung trong `docs/changelog-vi.json`). Ghi `[skip release]` trong commit để
+không phát hành lần đó.
 
-- **Check** on Node 22 and 24: `npm run check`, `npm run smoke`, generated items up to date, `npm run build`
-  (the zip is attached to the run as an artifact).
-- **Real game validator**: loads the live game in headless Chrome and runs its own validator and the
-  placement test. It depends on the public site, so it reports but never blocks.
+### Quy trình tự động (GitHub Actions)
+
+| Workflow | Khi nào | Làm gì |
+| --- | --- | --- |
+| **CI** (`ci.yml`) | mỗi lần push / pull request, và hằng tuần | `check` và `smoke` trên Node 22 và 24, kiểm tra tệp sinh tự động đã cập nhật, đóng gói zip; thêm một job chạy bộ kiểm tra của game thật (chỉ báo, không chặn) |
+| **Version bump** (`version-bump.yml`) | sau khi CI đạt trên `main`, hoặc chạy tay | tăng phiên bản trong `mod.yaml`, `main.js`, `package.json` theo commit, commit và gắn tag `vX.Y.Z` |
+| **Release docs** (`release-docs.yml`) | sau Version bump, hoặc khi push tag `v*` | viết `CHANGELOG.md`, `CHANGELOG.vi.md`, `docs/releases/vX.Y.Z.md`, đăng GitHub Release kèm `tien_trainer.zip` |
+
+Nhật ký thay đổi: [CHANGELOG.vi.md](CHANGELOG.vi.md) · [CHANGELOG.md](CHANGELOG.md) (tiếng Anh).

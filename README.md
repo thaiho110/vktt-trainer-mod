@@ -31,6 +31,7 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 | ✨ Khởi đầu kiếp | Chọn linh căn và căn cốt; tự hỏi mỗi khi vào kiếp mới |
 | 🌱 Linh căn | Đổi linh căn, có thể tô kín màu lưới kinh mạch |
 | 🦴 Căn cốt | Đổi thể chất |
+| 🌀 Ý cảnh | Đặt bậc từng đạo ý, chọn ý chính, thông thần, chọn nhánh |
 | 🕳️ Kinh mạch | Thông kinh mạch, tô lại màu lưới, hồi lượt tẩy tủy |
 | 🔥 Dị hỏa | Nhập thân bất kỳ ngọn dị hỏa nào, bậc tối đa, nâng phẩm, thêm hệ, xóa hỏa độc |
 | 🎁 Thêm vật phẩm | Tìm và thêm bất kỳ vật phẩm nào |

@@ -32,6 +32,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | ✨ New life (Khởi đầu kiếp) | Choose spirit root and constitution; asked again at every new life |
 | 🌱 Spirit root (Linh căn) | Change spirit root, optionally recolour the whole meridian grid |
 | 🦴 Constitution (Căn cốt) | Change constitution (thể chất) |
+| 🌀 Intent (Ý cảnh) | Set each intent's tier, pick the main one, transcend, choose its branch |
 | 🕳️ Meridians (Kinh mạch) | Open meridians, recolour the grid, restore marrow-cleansing turns |
 | 🎁 Add items (Thêm vật phẩm) | Search and add any item |
 | 🎒 Storage (Túi chứa đồ) | Equip a storage pouch |

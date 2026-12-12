@@ -7,7 +7,7 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
-[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Meridians](#meridians) ·
+[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) · [Meridians](#meridians) ·
 [Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
 [Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
 [NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
@@ -102,6 +102,23 @@ with this on, all of them change to the new root's elements.
 Pick any constitution (thể chất) the game has, bloodlines (**Huyết mạch**) included. Each row shows its description
 and bonuses; the current one is marked. Some constitutions (Cửu Âm, Cửu U…) force Ice / Dark cells: turn on
 **Tô kín màu linh căn** to recolour those cells to your root.
+
+<br clear="right">
+
+<a id="intent"></a>
+
+## 🌀 Ý cảnh — Intent
+
+<img src="images/p-intent.png" align="right" width="260" alt="Intent panel">
+
+- **Các đạo ý** (intents): each intent (sword, body, slaughter, mercy, blade, hammer, needle, beast taming, the
+  elements) has a tier by points: 100 sơ hiện, 300 tiểu thành, 700 đại thành, 1500 viên mãn. **Viên mãn** sets it to
+  1500, **Làm chính** makes it the active one (★), **Xóa** clears it.
+- **Thông thần** (transcend): the main intent and the two strongest others go to viên mãn; three at viên mãn make the
+  main intent thông thần.
+- **Nhánh của ý chính** (branch): once the main intent is đại thành (and the realm allows it), pick or switch its
+  branch (e.g. Kiếm ý phá thế / Kiếm linh hóa hình) right in the panel.
+- Intents only act from a certain realm on (the panel says which); points set earlier are kept.
 
 <br clear="right">
 

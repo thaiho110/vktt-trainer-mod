@@ -10,6 +10,7 @@ import cultivation from './cultivation.js';
 import birth from './birth.js';
 import spiritRoot from './spirit_root.js';
 import constitution from './constitution.js';
+import intent from './intent.js';
 import meridian from './meridian.js';
 import items from './items.js';
 import storage from './storage.js';
@@ -29,6 +30,7 @@ export const FEATURES = Object.freeze([
   birth,
   spiritRoot,
   constitution,
+  intent,
   meridian,
   items,
   storage,

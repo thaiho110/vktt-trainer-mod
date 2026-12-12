@@ -7,7 +7,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Số lượng và cách hiện số](#gioi-han)).
 
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
-[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
+[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) · [Kinh mạch](#kinh-mach) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
 [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
 [Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
@@ -100,6 +100,22 @@ sang hệ linh căn mới.
 Chọn thể chất bất kỳ trong danh sách của game, kể cả nhóm **Huyết mạch**. Mỗi dòng có mô tả và chỉ số thể chất mang
 lại; thể chất đang dùng được đánh dấu. Một số thể chất (Cửu Âm, Cửu U…) ép ô Băng / Ám: bật **Tô kín màu linh căn**
 để đổi các ô đó về hệ linh căn.
+
+<br clear="right">
+
+<a id="y-canh"></a>
+
+## 🌀 Ý cảnh
+
+<img src="images/p-intent.png" align="right" width="260" alt="Bảng Ý cảnh">
+
+- **Các đạo ý**: mỗi ý (Kiếm, Thể, Sát, Từ bi, Đao, Chùy, Châm, Ngự, các hệ) có bậc theo điểm: 100 sơ hiện, 300 tiểu
+  thành, 700 đại thành, 1500 viên mãn. **Viên mãn** đưa ý đó lên 1500 điểm, **Làm chính** chọn ý phát huy (★),
+  **Xóa** bỏ điểm.
+- **Thông thần**: ý chính và hai ý mạnh nhất kế đó lên viên mãn; ba ý viên mãn làm ý chính thông thần.
+- **Nhánh của ý chính**: khi ý chính đạt đại thành (và đủ cảnh giới), chọn hoặc đổi nhánh (ví dụ Kiếm ý phá thế /
+  Kiếm linh hóa hình) ngay trong bảng.
+- Ý cảnh chỉ phát huy từ một cảnh giới trở lên (bảng ghi rõ); điểm đặt trước vẫn được giữ.
 
 <br clear="right">
 

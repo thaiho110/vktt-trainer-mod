@@ -166,7 +166,7 @@ trợ cả phe) ở đầu bảng.
 
 <img src="images/p-tonics.png" align="right" width="260" alt="Bảng Linh bổ">
 
-12 loại tâm pháp 1 ô, mỗi món bổ **một** thứ, đủ mọi hệ:
+14 loại tâm pháp 1 ô, mỗi món bổ **một** thứ, đủ mọi hệ:
 
 | Tâm pháp | Hiệu quả |
 | --- | --- |
@@ -176,6 +176,8 @@ trợ cả phe) ở đầu bảng.
 | Phá Cảnh Tâm Pháp | +50 % tỉ lệ đột phá (game kẹp tổng) |
 | Thanh Tâm Chú | +90 % kháng tâm ma |
 | Linh Hải Quyết | +50 linh lực |
+| Pháp Hải Kinh | +200 % pháp lực |
+| Binh Hồn Quyết | +30 % uy chiêu của kiếm, đao, trọng binh, ám khí (mức trần game cho phép) |
 | Ngộ Đạo Kinh · Minh Thần Quyết · Lưu Ảnh Bộ · Luyện Cốt Kinh · Phúc Vận Chú · Kiên Đạo Tâm Kinh | +30 Ngộ tính · Thần thức · Thân pháp · Căn cốt · Khí vận · Đạo tâm |
 
 Chọn hệ (mặc định là màu lưới của bạn), rồi **Đặt cả bộ** hoặc **Đặt** từng món. **Gỡ hết linh bổ** để bỏ ra.

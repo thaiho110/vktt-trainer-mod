@@ -35,7 +35,7 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 | 🎁 Thêm vật phẩm | Tìm và thêm bất kỳ vật phẩm nào |
 | 🎒 Túi chứa đồ | Đeo túi trữ vật |
 | 🔱 Thần khí | Mảnh phẩm 8 tấn công / hỗ trợ cho mọi hệ và mọi tổ hợp linh căn |
-| 🧪 Linh bổ | Tâm pháp 1 ô, 12 loại × mọi hệ, mỗi món bổ một chỉ số |
+| 🧪 Linh bổ | Tâm pháp 1 ô, 14 loại × mọi hệ, mỗi món bổ một chỉ số |
 | 🌊 Pháp bảo Thủy/Băng | Pháp bảo hệ Thủy / Băng cân bằng theo cảnh giới |
 | 💞 Hào cảm NPC · 💒 Cầu tự · ⏳ Thọ nguyên NPC | Công cụ cho NPC |
 | ⚫ Cờ vây | Gợi ý nước đi, hoặc tự đánh hộ để thắng / thua |

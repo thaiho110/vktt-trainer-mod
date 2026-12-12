@@ -169,7 +169,7 @@ The mod's grade-8 artifacts for every element and every spirit-root combination.
 
 <img src="images/p-tonics.png" align="right" width="260" alt="Spirit tonics panel">
 
-12 single-cell heart techniques, each boosting **one** thing, in every element:
+14 single-cell heart techniques, each boosting **one** thing, in every element:
 
 | Technique | Effect |
 | --- | --- |
@@ -179,6 +179,8 @@ The mod's grade-8 artifacts for every element and every spirit-root combination.
 | Phá Cảnh Tâm Pháp | +50 % breakthrough chance (the game caps the total) |
 | Thanh Tâm Chú | +90 % heart-demon resistance |
 | Linh Hải Quyết | +50 spiritual power |
+| Pháp Hải Kinh | +200 % mana (pháp lực) |
+| Binh Hồn Quyết | +30 % power of sword, blade, heavy-weapon and hidden-weapon skills (the game's cap) |
 | Ngộ Đạo Kinh · Minh Thần Quyết · Lưu Ảnh Bộ · Luyện Cốt Kinh · Phúc Vận Chú · Kiên Đạo Tâm Kinh | +30 Comprehension · Divine sense · Agility · Root bone · Luck · Dao heart |
 
 Pick an element (your grid colour by default), then **Đặt cả bộ** (place the whole set) or **Đặt** one by one.

@@ -2,7 +2,7 @@
 //  1. every .js / .mjs parses (node --check) and main.js loads as an ES module graph
 //  2. content/items/*.yaml parse, ids follow item.tien_trainer_<name> and are unique, and the offline
 //     subset of the game's item rules holds (the full validator is tools/validate_items.mjs)
-//  3. mod.yaml / main.js / package.json agree on id and version
+//  3. mod.yaml / src/core/version.js / package.json agree on id and version
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
@@ -96,10 +96,10 @@ for (const file of fs.readdirSync(path.join(ROOT, 'content/items')).filter((f) =
 
 // ---- 3. manifest ----------------------------------------------------------------
 const manifest = yaml.load(fs.readFileSync(path.join(ROOT, 'mod.yaml'), 'utf8'));
-const main = fs.readFileSync(path.join(ROOT, 'main.js'), 'utf8');
+const versionJs = fs.readFileSync(path.join(ROOT, 'src/core/version.js'), 'utf8');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-if (!main.includes(`MOD_ID = '${manifest.id}'`)) fail(`main.js MOD_ID differs from mod.yaml id ${manifest.id}`);
-if (!main.includes(`version: '${manifest.version}'`)) fail(`main.js version differs from mod.yaml ${manifest.version}`);
+if (!versionJs.includes(`MOD_ID = '${manifest.id}'`)) fail(`src/core/version.js MOD_ID differs from mod.yaml id ${manifest.id}`);
+if (!versionJs.includes(`VERSION = '${manifest.version}'`)) fail(`src/core/version.js VERSION differs from mod.yaml ${manifest.version}`);
 if (pkg.version !== String(manifest.version)) fail(`package.json version ${pkg.version} differs from mod.yaml ${manifest.version}`);
 
 if (problems.length) {

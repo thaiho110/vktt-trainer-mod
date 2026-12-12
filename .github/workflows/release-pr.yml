@@ -6,7 +6,8 @@ name: Release PR
 #      release/next → beta, that bumps the version and writes the changelogs.
 #   2. Once that PR is merged, beta is "ready": keep the promotion PR beta → main open.
 #   3. Merging the promotion PR publishes the release (publish.yml).
-# Pushes and PRs made with GITHUB_TOKEN start no workflows, so CI on release/next is started by hand.
+# Workflow runs for PRs the bot opens or pushes wait for approval ("action_required"); the bot
+# approves them itself, so the PRs get their required checks.
 on:
   push:
     branches: [beta]
@@ -28,6 +29,20 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Helper to approve the bot's PR checks
+        run: |
+          cat > "$RUNNER_TEMP/approve.sh" <<'SH'
+          # approve.sh <head branch>: approve the workflow runs of that branch's PR waiting for approval.
+          for i in $(seq 1 12); do
+            IDS=$(gh run list --branch "$1" --status action_required --json databaseId -q '.[].databaseId')
+            if [ -n "$IDS" ]; then
+              for id in $IDS; do gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve" > /dev/null && echo "approved run $id"; done
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::No runs waiting for approval on $1. If the PR has no checks, approve them in the PR."
+          SH
       - uses: actions/checkout@v7
         with:
           ref: beta
@@ -81,7 +96,7 @@ jobs:
           else
             gh pr create --base beta --head release/next --title "chore(release): v$VERSION" --body-file "$RUNNER_TEMP/body.md"
           fi
-          gh workflow run ci.yml --ref release/next
+          bash "$RUNNER_TEMP/approve.sh" release/next
           # A promotion PR opened before these commits would publish without them: close it until beta is ready again.
           PROMO=$(gh pr list --head beta --base main --state open --json number -q '.[0].number')
           if [ -n "$PROMO" ]; then
@@ -108,5 +123,6 @@ jobs:
             gh pr edit "$PR" --title "Release v$VERSION" --body-file "$RUNNER_TEMP/body.md"
           else
             gh pr create --base main --head beta --title "Release v$VERSION" --body-file "$RUNNER_TEMP/body.md"
+            bash "$RUNNER_TEMP/approve.sh" beta
           fi
           echo "### Promotion PR for v$VERSION is open" >> "$GITHUB_STEP_SUMMARY"

@@ -7,7 +7,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Số lượng và cách hiện số](#gioi-han)).
 
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
-[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
+[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
 [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
 [Thọ nguyên NPC](#tho-nguyen-npc) · [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
@@ -114,6 +114,21 @@ lại; thể chất đang dùng được đánh dấu. Một số thể chất (
   tốn lượt tẩy tủy.
 - **Hồi lượt tẩy tủy**: game giới hạn số đan tẩy tủy mỗi kiếp; nút này xóa số đã dùng và tặng thêm lượt chuyển hệ để
   tự đổi từng ô bằng giao diện của game.
+
+<br clear="right">
+
+<a id="di-hoa"></a>
+
+## 🔥 Dị hỏa
+
+<img src="images/p-fire.png" align="right" width="260" alt="Bảng Dị hỏa">
+
+- **Nhập thân**: đưa bất kỳ ngọn dị hỏa nào vào đan điền ngay, không phải đánh hỏa linh, không bị phản phệ, không cần
+  đủ cảnh giới. Ngọn cũ (nếu có) bị thay; ngọn lửa được thêm vào túi nếu chưa có.
+- **Bậc tối đa**: đưa lửa lên trần bậc của phẩm hiện tại. **Xóa hỏa độc**: về 0. **Tán lửa**: bỏ lửa khỏi thân.
+- **Phẩm**: nâng phẩm lửa (tới 9) để trần bậc cao hơn, như khi thôn phệ ngọn phẩm cao.
+- **Hệ thứ hai**: dung hợp thêm một hệ vào lửa một hệ, như khi thôn phệ ngọn khác hệ: có thêm chiêu dung diễm và trần
+  bậc +1.
 
 <br clear="right">
 

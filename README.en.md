@@ -33,6 +33,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | 🌱 Spirit root (Linh căn) | Change spirit root, optionally recolour the whole meridian grid |
 | 🦴 Constitution (Căn cốt) | Change constitution (thể chất) |
 | 🕳️ Meridians (Kinh mạch) | Open meridians, recolour the grid, restore marrow-cleansing turns |
+| 🔥 Strange fire (Dị hỏa) | Refine any strange fire at once, max tier, raise grade, add an element, clear toxin |
 | 🎁 Add items (Thêm vật phẩm) | Search and add any item |
 | 🎒 Storage (Túi chứa đồ) | Equip a storage pouch |
 | 🔱 Divine artifacts (Thần khí) | Grade-8 attack / support pieces for every element and every root combination |

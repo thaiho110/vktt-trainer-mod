@@ -11,6 +11,7 @@ import birth from './birth.js';
 import spiritRoot from './spirit_root.js';
 import constitution from './constitution.js';
 import meridian from './meridian.js';
+import fire from './fire.js';
 import items from './items.js';
 import storage from './storage.js';
 import godItems from './god_items.js';
@@ -30,6 +31,7 @@ export const FEATURES = Object.freeze([
   spiritRoot,
   constitution,
   meridian,
+  fire,
   items,
   storage,
   godItems,

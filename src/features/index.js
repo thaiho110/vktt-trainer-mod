@@ -22,6 +22,7 @@ import affinity from './affinity.js';
 import offspring from './offspring.js';
 import familiar from './familiar.js';
 import npcLifespan from './npc_lifespan.js';
+import snapshot from './snapshot.js';
 import minigames from './minigames.js';
 import update from './update.js';
 
@@ -44,6 +45,7 @@ export const FEATURES = Object.freeze([
   offspring,
   familiar,
   npcLifespan,
+  snapshot,
   minigames,
   update,
 ]);

@@ -7,12 +7,11 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Số lượng và cách hiện số](#gioi-han)).
 
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
-[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) · [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) ·
-[Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+[Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
+[Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
+[Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
+[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
+[Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
@@ -276,6 +275,26 @@ do độ kiếp hay đột phá thất bại.
 
 <br clear="right">
 
+<a id="anh-chup"></a>
+
+## 📸 Ảnh chụp nhân vật
+
+<img src="images/p-snapshot.png" align="right" width="260" alt="Bảng Ảnh chụp nhân vật">
+
+Chụp lại toàn bộ nhân vật (chỉ số, cảnh giới, túi đồ, kinh mạch, linh thú…) để nạp lại khi cần, ví dụ trước một lần
+đột phá hay một trận khó. Thế giới, NPC và năm tháng không bị đụng tới.
+
+- **Lưu mốc**: giữ ảnh chụp trong trình duyệt (tối đa 10 mốc, mới nhất ở trên). Bấm **Nạp** cạnh một mốc để quay về,
+  **✕** để xóa.
+- **Sao chép** / **Tải tệp**: lấy ảnh chụp dạng JSON để cất đi hoặc chuyển sang máy khác.
+- **Nạp từ JSON**: dán JSON vào ô hoặc bấm **Chọn tệp**, rồi **Nạp**. Ảnh chụp từ kiếp khác (hay JSON không ghi kiếp nào)
+  chỉ nạp khi tích **Cho nạp từ kiếp khác**, vì nó có thể nhắc tới NPC hay vật phẩm không có ở kiếp này.
+
+Khi nạp, mọi con số bị giới hạn ở 1 triệu tỷ như các bảng khác. Trường nào ảnh chụp không có thì giữ nguyên.
+
+<br clear="right">
+
+<a id="co-vay"></a>
 <a id="tro-choi"></a>
 
 ## 🎲 Trò chơi nhỏ

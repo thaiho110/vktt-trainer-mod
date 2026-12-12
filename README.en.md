@@ -42,7 +42,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | 🌊 Water/Ice treasures (Pháp bảo Thủy/Băng) | Water and ice treasures balanced for their realm |
 | 💞 NPC affinity · 💒 Offspring · ⏳ NPC lifespan | NPC helpers |
 | 🐾 Familiars (Ngự linh) | Take any familiar (top aptitude), perfect one, heal all, widen the pouch |
-| ⚫ Go (Cờ vây) | Move hints, or let the trainer play to win / to lose |
+| 📸 Character snapshot | Save / export the character as JSON and load it back |
 | 🎲 Mini-games (Trò chơi nhỏ) | Go, mandarin square capturing: hints, or play to win / to lose; formation and mechanism puzzles: show the answer or auto-solve; fishing, chores, kids' games: done for you; tracking, stealth, inquiry, race: show the answer or play it; casino (opt-in): hints / win for you |
 
 Pieces the trainer places on the meridian grid **never add backlash (nghịch)**, are fully mastered at once and ignore

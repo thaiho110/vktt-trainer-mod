@@ -7,12 +7,11 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
 **Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
-[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) · [Meridians](#meridians) · [Strange fire](#strange-fire) ·
-[Add items](#add-items) · [Storage](#storage) · [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) ·
-[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) ·
-[NPC lifespan](#npc-lifespan) · [Go](#go) · [Updates](#updates) · [Amounts](#limits)
-[Water/Ice treasures](#water-ice) · [NPC affinity](#affinity) · [Offspring](#offspring) ·
-[NPC lifespan](#npc-lifespan) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
+[New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) ·
+[Meridians](#meridians) · [Strange fire](#strange-fire) · [Add items](#add-items) · [Storage](#storage) ·
+[Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) ·
+[NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) · [NPC lifespan](#npc-lifespan) ·
+[Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
@@ -282,6 +281,27 @@ don't die of old age. It does not prevent deaths from tribulations or failed bre
 
 <br clear="right">
 
+<a id="snapshot"></a>
+
+## 📸 Ảnh chụp nhân vật — Character snapshot
+
+<img src="images/p-snapshot.png" align="right" width="260" alt="Character snapshot panel">
+
+Takes a snapshot of the whole character (stats, realm, bag, meridians, familiars…) so you can load it back later,
+for example before a breakthrough or a hard fight. The world, NPCs and the date are not touched.
+
+- **Lưu mốc** (save point): keeps the snapshot in the browser (up to 10, newest first). **Nạp** (load) next to a
+  save point goes back to it, **✕** deletes it.
+- **Sao chép** (copy) / **Tải tệp** (download): get the snapshot as JSON, to keep it or move it to another device.
+- **Nạp từ JSON** (load from JSON): paste the JSON in the box or press **Chọn tệp** (choose file), then **Nạp**. A
+  snapshot from another life (or JSON that doesn't say which life) only loads when **Cho nạp từ kiếp khác** (allow
+  other lives) is ticked, since it may name NPCs or items that this life doesn't have.
+
+On load, every number is capped at 1e15 like in the other panels. Fields the snapshot lacks keep their current value.
+
+<br clear="right">
+
+<a id="go"></a>
 <a id="mini-games"></a>
 
 ## 🎲 Trò chơi nhỏ — Mini-games

@@ -1,0 +1,6 @@
+{
+  "062384d": "Mod Trainer v2.1.0 cho Vạn Kiếp Tu Tiên: mod nhiều tệp trên API mod v1 và bộ giao diện của game, mỗi tính năng một bảng (tài nguyên, chỉ số, tu luyện, khởi đầu kiếp, linh căn, căn cốt, kinh mạch, vật phẩm, túi đồ, thần khí, linh bổ, pháp bảo Thủy/Băng, NPC)",
+  "bd1f349": "Thêm CI: kiểm tra cú pháp và vật phẩm, thử nghiệm giả lập, chạy bộ kiểm tra thật của game",
+  "9b3720b": "CI: nâng các action lên v7 (Node 20 đã ngừng hỗ trợ)",
+  "f01811c": "Công cụ game: chờ Chrome không giao diện tới 40 giây, báo lỗi rõ nếu không khởi động được"
+}

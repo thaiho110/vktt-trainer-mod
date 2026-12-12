@@ -1,0 +1,82 @@
+name: Version bump
+
+# After CI passes on a push to main: bump the version from the commit messages since the last tag
+# (feat → minor, "type!:" / BREAKING CHANGE → major, else patch), commit it, tag vX.Y.Z, then run
+# the release-docs workflow (changelogs + GitHub release with the zip).
+# Pushes made with GITHUB_TOKEN do not start new workflow runs, so this cannot loop.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Bump kind
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    name: Bump version
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Bump
+        id: bump
+        env:
+          KIND: ${{ inputs.bump || 'auto' }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # Only release the commit CI tested; a newer push gets its own run.
+          if [ -n "$RUN_SHA" ] && [ "$(git rev-parse HEAD)" != "$RUN_SHA" ]; then
+            echo "main moved past $RUN_SHA, skipping"; exit 0
+          fi
+          if git log -1 --format=%B | grep -qi '\[skip release\]'; then
+            echo "[skip release] in the last commit"; exit 0
+          fi
+          set +e
+          VERSION=$(node tools/bump_version.mjs "$KIND" | tail -n 1)
+          CODE=$?
+          set -e
+          if [ "$CODE" = 2 ]; then echo "nothing to release"; exit 0; fi
+          [ "$CODE" = 0 ] || exit "$CODE"
+          npm run check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(release): v$VERSION"
+          git tag -a "v$VERSION" -m "Trainer v$VERSION"
+          git push --atomic origin main "v$VERSION"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "### Released v$VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+  docs:
+    name: Release docs
+    needs: bump
+    if: needs.bump.outputs.tag != ''
+    uses: ./.github/workflows/release-docs.yml
+    with:
+      tag: ${{ needs.bump.outputs.tag }}
+    permissions:
+      contents: write

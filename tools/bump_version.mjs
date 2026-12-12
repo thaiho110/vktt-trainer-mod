@@ -1,0 +1,88 @@
+// Release tool: bump the mod version everywhere it is written.
+//   node tools/bump_version.mjs <patch|minor|major|auto|X.Y.Z> [--since <git ref>]
+// "auto" picks the bump from the commit messages since the last v* tag (Conventional Commits):
+//   "type!:" or "BREAKING CHANGE" → major, "feat" → minor, anything else → patch.
+// Files: mod.yaml (version), main.js (version: '…'), package.json + package-lock.json.
+// Prints the new version on stdout (last line) so CI can read it.
+import { execFileSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const write = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
+
+export function lastTag() {
+  try { return git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*'); } catch (e) { return null; }
+}
+
+// Commits in ref..until (all history up to `until` when ref is null): [{ hash, subject, body }], oldest first, release commits skipped.
+export function commitsSince(ref, until = 'HEAD') {
+  const SEP = '\u001e';
+  const END = '\u001f';
+  const range = ref ? [`${ref}..${until}`] : [until];
+  const raw = git('log', '--reverse', `--format=%H${SEP}%s${SEP}%b${END}`, ...range);
+  return raw.split(END).map((c) => c.trim()).filter(Boolean).map((c) => {
+    const [hash, subject, body = ''] = c.split(SEP);
+    return { hash, subject: subject.trim(), body: body.trim() };
+  }).filter((c) => !/^(chore\(release\)|docs\(changelog\))/.test(c.subject));
+}
+
+export function bumpKind(commits) {
+  if (commits.some((c) => /^\w+(\([^)]*\))?!:/.test(c.subject) || /BREAKING CHANGE/.test(c.body))) return 'major';
+  if (commits.some((c) => /^feat(\([^)]*\))?:/.test(c.subject))) return 'minor';
+  return 'patch';
+}
+
+export function nextVersion(current, kind) {
+  if (/^\d+\.\d+\.\d+$/.test(kind)) return kind;
+  const [ma, mi, pa] = current.split('.').map(Number);
+  if (kind === 'major') return `${ma + 1}.0.0`;
+  if (kind === 'minor') return `${ma}.${mi + 1}.0`;
+  return `${ma}.${mi}.${pa + 1}`;
+}
+
+export function currentVersion() {
+  const m = read('mod.yaml').match(/^version:\s*['"]?([\d.]+)['"]?\s*$/m);
+  if (!m) throw new Error('mod.yaml has no version');
+  return m[1];
+}
+
+export function setVersion(v) {
+  write('mod.yaml', read('mod.yaml').replace(/^version:.*$/m, `version: ${v}`));
+  const main = read('main.js');
+  if (!/version: '[^']*'/.test(main)) throw new Error("main.js has no version: '…'");
+  write('main.js', main.replace(/version: '[^']*'/, `version: '${v}'`));
+  const pkg = JSON.parse(read('package.json'));
+  pkg.version = v;
+  write('package.json', JSON.stringify(pkg, null, 2) + '\n');
+  if (fs.existsSync(path.join(ROOT, 'package-lock.json'))) {
+    const lock = JSON.parse(read('package-lock.json'));
+    lock.version = v;
+    if (lock.packages && lock.packages['']) lock.packages[''].version = v;
+    write('package-lock.json', JSON.stringify(lock, null, 2) + '\n');
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const arg = process.argv[2] || 'auto';
+  const sinceIdx = process.argv.indexOf('--since');
+  const since = sinceIdx > 0 ? process.argv[sinceIdx + 1] : lastTag();
+  const from = currentVersion();
+  let kind = arg;
+  if (arg === 'auto') {
+    const commits = commitsSince(since);
+    if (!commits.length) { console.error('No commits since ' + (since || 'the start') + ': nothing to release.'); process.exit(2); }
+    kind = bumpKind(commits);
+    console.error(`${commits.length} commits since ${since || 'the start'} → ${kind}`);
+  } else if (!['patch', 'minor', 'major'].includes(arg) && !/^\d+\.\d+\.\d+$/.test(arg)) {
+    console.error('usage: bump_version.mjs <patch|minor|major|auto|X.Y.Z> [--since <ref>]');
+    process.exit(1);
+  }
+  const to = nextVersion(from, kind);
+  setVersion(to);
+  console.error(`version ${from} → ${to}`);
+  console.log(to);
+}

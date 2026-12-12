@@ -1,0 +1,68 @@
+name: Release docs
+
+# Writes the docs of one version (CHANGELOG.md, CHANGELOG.vi.md, docs/releases/vX.Y.Z.md) from the
+# commits since the previous tag, commits them to main, and publishes the GitHub release with the
+# mod zip built from the tag. Called by version-bump; also runs for a hand-pushed v* tag or by hand.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to document, e.g. v2.2.0
+        required: true
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    name: Changelog + GitHub release
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate changelogs
+        run: |
+          git fetch --tags --force
+          git rev-parse -q --verify "refs/tags/$TAG" > /dev/null || { echo "::error::tag $TAG not found"; exit 1; }
+          node tools/changelog.mjs "${TAG#v}"
+      - name: Commit docs to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md CHANGELOG.vi.md docs/releases
+          if git diff --cached --quiet; then echo "docs unchanged"; exit 0; fi
+          git commit -m "docs(changelog): $TAG"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Build zip from the tag
+        run: |
+          git worktree add -q "$RUNNER_TEMP/rel" "$TAG"
+          node "$RUNNER_TEMP/rel/tools/build_zip.mjs"
+          cp "$RUNNER_TEMP/rel/tien_trainer.zip" .
+      - name: Publish GitHub release
+        run: |
+          NOTES="docs/releases/$TAG.md"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file "$NOTES" --title "Trainer $TAG"
+            gh release upload "$TAG" tien_trainer.zip --clobber
+          else
+            gh release create "$TAG" tien_trainer.zip --title "Trainer $TAG" --notes-file "$NOTES" --verify-tag
+          fi
+          echo "### Published $TAG" >> "$GITHUB_STEP_SUMMARY"

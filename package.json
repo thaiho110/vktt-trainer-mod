@@ -11,7 +11,9 @@
     "validate": "node tools/validate_items.mjs .",
     "test:placement": "node tools/test_placement.mjs .",
     "build": "node tools/build_zip.mjs",
-    "test": "npm run check && npm run smoke"
+    "test": "npm run check && npm run smoke",
+    "release:bump": "node tools/bump_version.mjs auto",
+    "release:docs": "node tools/changelog.mjs"
   },
   "devDependencies": {
     "js-yaml": "^4.1.0"

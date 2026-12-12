@@ -306,11 +306,11 @@ don't die of old age. It does not prevent deaths from tribulations or failed bre
 
 <img src="images/p-npc-edit.png" align="right" width="260" alt="NPC editor panel">
 
-Edit an NPC like your own character, within what the game stores for NPCs. NPCs have **no traits** (căn cốt, ngộ
-tính…) and no meridians of their own: their combat strength follows their realm.
+Edit the people close to you like your own character, within what the game stores for NPCs. Only **family, partner
+and friends** (bằng hữu, tri kỷ, kết nghĩa) can be edited, never strangers or enemies. NPCs have **no traits** (căn
+cốt, ngộ tính…) and no meridians of their own: their combat strength follows their realm.
 
-- Pick a group (**Gia đình & đạo lữ**, family and partner, or **Tất cả người đã quen**, everyone you know), then the
-  person.
+- Pick a group (**Gia đình & đạo lữ**, family and partner, or **Bằng hữu**, friends), then the person.
 - **Cảnh giới** (realm): pick the great and minor realm and press **Đặt cảnh giới**, or **Ngang ta** (same as
   you). Their tu vi starts from 0 at the new realm; the game's Nhân mạch (relations) screen shows the new realm at once.
 - **Tư chất** (talent): thường, khá, thiên tài, thiên kiêu. Higher talent cultivates faster each year and breaks

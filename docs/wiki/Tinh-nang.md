@@ -299,10 +299,11 @@ do độ kiếp hay đột phá thất bại.
 
 <img src="images/p-npc-edit.png" align="right" width="260" alt="Bảng Chỉnh NPC">
 
-Chỉnh từng NPC như nhân vật chính, trong giới hạn những gì game lưu cho NPC. NPC **không có chỉ số** (căn cốt, ngộ
-tính…) hay kinh mạch riêng: sức chiến đấu của họ đi theo cảnh giới.
+Chỉnh người thân và bạn bè như nhân vật chính, trong giới hạn những gì game lưu cho NPC. Chỉ chỉnh được **gia đình,
+đạo lữ và bằng hữu** (bằng hữu, tri kỷ, kết nghĩa), không chỉnh người lạ hay kẻ thù. NPC **không có chỉ số** (căn cốt,
+ngộ tính…) hay kinh mạch riêng: sức chiến đấu của họ đi theo cảnh giới.
 
-- Chọn nhóm (**Gia đình & đạo lữ** hoặc **Tất cả người đã quen**) rồi chọn người.
+- Chọn nhóm (**Gia đình & đạo lữ** hoặc **Bằng hữu**) rồi chọn người.
 - **Cảnh giới**: chọn đại cảnh giới và tiểu cảnh giới rồi **Đặt cảnh giới**, hoặc **Ngang ta**. Tu vi về 0 ở cảnh
   giới mới; bảng Nhân mạch của game hiện ngay cảnh giới mới.
 - **Tư chất**: thường, khá, thiên tài, thiên kiêu. Tư chất cao thì tu luyện mỗi năm nhanh hơn và dễ đột phá hơn.

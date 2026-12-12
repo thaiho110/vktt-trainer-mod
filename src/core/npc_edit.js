@@ -9,7 +9,7 @@
 //  p.seen { year, slot, canhGioi, tieuCanhGioi, via }, the last time they met.
 // =========================================================================
 import { GREAT_REALM, MINOR_REALM } from './enum.js';
-import { setNum } from './helper.js';
+import { gameModule, setNum } from './helper.js';
 import { resolveElements, getSpiritRootLabel, getElementLabel } from './spirit_root.js';
 import { getConstitutionLabel, getConstitutionDef } from './constitution.js';
 import { RELATION_LABEL, knownNpcIds, lifespanTargetIds } from './npc.js';
@@ -24,10 +24,24 @@ export const TALENT_LABEL = Object.freeze({
   vo: 'không linh căn', pham: 'tư chất thường', kha: 'tư chất khá', thien_tai: 'thiên tài', thien_kieu: 'thiên kiêu',
 });
 
-// scope 'giaDinh' (đạo lữ, con cháu, gia đình) | 'all' (every NPC met and alive).
-export function npcIds(run, scope) {
-  return scope === 'all' ? knownNpcIds(run) : lifespanTargetIds(run, 'giaDinh');
+// Friends: the game's own test (core/character/npc.laBan: bằng hữu, tri kỷ, kết nghĩa, đạo lữ).
+const FRIEND_RELATIONS = ['bang_huu', 'tri_ky', 'ket_nghia', 'dao_lu'];
+function isFriend(p) {
+  const m = gameModule('core/character/npc');
+  try { if (m && typeof m.laBan === 'function') return !!m.laBan(p); } catch (e) { /* fall back */ }
+  return FRIEND_RELATIONS.includes(p.danhPhan);
 }
+
+// Only people close to the player can be edited.
+// scope 'giaDinh' (đạo lữ, con cháu, gia đình) | 'banBe' (bằng hữu, tri kỷ, kết nghĩa, not already family).
+export function npcIds(run, scope) {
+  const family = lifespanTargetIds(run, 'giaDinh');
+  if (scope !== 'banBe') return family;
+  const fam = new Set(family);
+  return knownNpcIds(run).filter((id) => !fam.has(id) && isFriend(run.npc[id]));
+}
+
+export const editableNpc = (run, id) => npcIds(run, 'giaDinh').includes(id) || npcIds(run, 'banBe').includes(id);
 
 export const realmText = (p) => (GREAT_LABELS[p.canhGioi] || 'CG ' + p.canhGioi) + ' ' + (MINOR_LABELS[p.tieuCanhGioi] || '');
 const MORE_RELATIONS = Object.freeze({ quen_biet: 'Quen biết', con: 'Con', chau: 'Cháu', doi_thu: 'Đối thủ', ke_thu: 'Kẻ thù' });
@@ -43,7 +57,7 @@ export const constitutionText = (p) => (p.constitution ? getConstitutionLabel(p.
 // ---- Mutations (inside actions) -------------------------------------------------
 const alive = (run, id) => {
   const p = run && run.npc && run.npc[id];
-  return p && p.song ? p : null;
+  return p && p.song && editableNpc(run, id) ? p : null;
 };
 
 export function setNpcRealm(run, id, great, minor) {

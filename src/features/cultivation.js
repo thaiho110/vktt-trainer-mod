@@ -4,7 +4,7 @@ import {
 } from '../core/helper.js';
 import { logRecord } from '../core/env.js';
 import { runAction } from '../core/actions.js';
-import { clamp, LIMITS } from '../core/limits.js';
+import { clamp, LIMITS, MAX } from '../core/limits.js';
 import { panelMount } from '../ui/kit.js';
 
 export default {
@@ -28,7 +28,8 @@ export default {
       if (!ch || typeof ch.addTuVi !== 'function') { logRecord('themNam: missing character.addTuVi'); return undefined; }
       const rate = getCultivationSpeed(n, actEnv.content);
       if (!(rate > 0)) return undefined;
-      ch.addTuVi(actEnv, years * rate);
+      // years × rate can pass MAX at high realms: add at most what keeps tu vi a safe number.
+      ch.addTuVi(actEnv, Math.max(0, Math.min(years * rate, MAX - setNum(n.tuVi))));
       return `Trainer · Nhảy +${formatCompact(years)} năm tu vi → ${getRealmLabel(n)}`;
     },
   },
@@ -44,7 +45,7 @@ export default {
         const x = getCultivationMultiplier(n);
         return '×' + (x >= 1e6 ? formatCompact(x) : round(x)) + (x > 1 ? '' : ' (bình thường)');
       }),
-      ui.note(`Nhân thẳng vào tốc độ tu luyện cuối — ngồi thiền/bế quan lên tu vi nhanh hơn. Lưu vào save, chỉ ảnh hưởng bạn. Không giới hạn.`),
+      ui.note(`Nhân thẳng vào tốc độ tu luyện cuối — ngồi thiền/bế quan lên tu vi nhanh hơn. Lưu vào save, chỉ ảnh hưởng bạn. Tối đa ×${formatCompact(LIMITS.tucTue + 1)}.`),
       ui.amountPicker({
         presets: [2, 5, 10, 50].map((x) => ({ text: '×' + x, value: x })),
         placeholder: 'vd 100', applyText: '⚡ Đặt ×', min: 0, onApply: setMultiplier,

@@ -15,7 +15,9 @@ export const LIMITS = Object.freeze({
   congHien: MAX,
   thoNguyenThem: MAX, // years added to lifespan
   chiSo: MAX, // each trait (căn cốt, ngộ tính, ...)
-  tucTue: MAX, // cultivation multiplier - 1
+  // Cultivation multiplier - 1. The game multiplies its speed by (1 + tucTue) every tick, so MAX would
+  // overflow at once; ×1 tỷ already fills any realm in one tick.
+  tucTue: 1e9 - 1,
   themNam: MAX, // years of cultivation per click
   itemStack: MAX, // per item in the bag
   npcLifespan: MAX,

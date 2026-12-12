@@ -56,7 +56,7 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 <img src="images/p-cultivation.png" align="right" width="260" alt="Cultivation panel">
 
 - **Hệ số tu luyện** (multiplier): multiplies your cultivation speed while meditating or in closed-door training
-  (×2, ×5, ×10, ×50 or any custom amount). Saved with the run; **↺ Về ×1** resets it.
+  (×2, ×5, ×10, ×50 or custom, up to ×1 billion). Saved with the run; **↺ Về ×1** resets it.
 - **Nhảy thẳng tu vi** (jump): adds the cultivation of X years of natural meditation at once (any number of
   years). The game raises minor realms by itself; **major breakthroughs are still up to you**, and the surplus waits
   at the bottleneck.
@@ -245,8 +245,8 @@ previous version) and the auto-check toggle. Details on the [Updates](Updates) p
 
 ## Amounts and how numbers are shown
 
-- **No limits**: spirit stones, contribution, lifespan, traits, the cultivation multiplier, years per jump and item
-  counts take any amount. The only ceiling is **9,007,199,254,740,991** (about 9 quadrillion): past it a computer can't
+- **No limits**: spirit stones, contribution, lifespan, traits, years per jump and item counts take any amount; the
+  cultivation multiplier goes up to ×1 billion (the game applies it every tick, so more would overflow). The only ceiling is **9,007,199,254,740,991** (about 9 quadrillion): past it a computer can't
   store whole numbers exactly and the game would miscalculate. Affinity keeps the game's 0–100 scale.
 - **Big numbers are shortened** in panels and toasts so they fit: `1,23 triệu` (1.23 million), `45,6 tỷ` (45.6
   billion), `9.007,19 nghìn tỷ` (9,007.19 trillion). Numbers under a million are shown in full.

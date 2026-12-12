@@ -54,8 +54,8 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 
 <img src="images/p-cultivation.png" align="right" width="260" alt="Bảng Tu luyện">
 
-- **Hệ số tu luyện**: nhân thẳng tốc độ tu luyện khi ngồi thiền / bế quan (×2, ×5, ×10, ×50 hoặc tự nhập bao
-  nhiêu cũng được). Lưu vào save; **↺ Về ×1** để trả về bình thường.
+- **Hệ số tu luyện**: nhân thẳng tốc độ tu luyện khi ngồi thiền / bế quan (×2, ×5, ×10, ×50 hoặc tự nhập, tới
+  ×1 tỷ). Lưu vào save; **↺ Về ×1** để trả về bình thường.
 - **Nhảy thẳng tu vi**: cộng ngay lượng tu vi bằng X năm ngồi thiền tự nhiên (không giới hạn số năm). Game tự
   lên tiểu cảnh giới; **đột phá đại cảnh giới vẫn phải tự làm**, tu vi dư dồn vào bình cảnh.
 
@@ -241,8 +241,8 @@ Xem bản đang chạy và bản mới nhất, **Kiểm tra bản mới**, cập
 
 ## Số lượng và cách hiện số
 
-- **Không giới hạn**: linh thạch, cống hiến, thọ nguyên, chỉ số, hệ số tu luyện, số năm nhảy tu vi và số vật phẩm cộng
-  bao nhiêu cũng được. Mức trần duy nhất là **9.007.199.254.740.991** (khoảng 9.007 nghìn tỷ): số lớn hơn thì máy tính
+- **Không giới hạn**: linh thạch, cống hiến, thọ nguyên, chỉ số, số năm nhảy tu vi và số vật phẩm cộng bao nhiêu cũng
+  được; hệ số tu luyện tới ×1 tỷ (game nhân hệ số này mỗi lượt, lớn hơn sẽ tràn số). Mức trần duy nhất là **9.007.199.254.740.991** (khoảng 9.007 nghìn tỷ): số lớn hơn thì máy tính
   không lưu chính xác được và game sẽ tính sai. Hào cảm vẫn theo thang 0–100 của game.
 - **Số lớn được viết gọn** trong bảng và thông báo để không tràn khung: `1,23 triệu`, `45,6 tỷ`, `9.007,19 nghìn tỷ`.
   Số dưới 1 triệu vẫn viết đủ.

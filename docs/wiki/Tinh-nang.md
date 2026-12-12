@@ -10,7 +10,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
 [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
-[Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
+[Thọ nguyên NPC](#tho-nguyen-npc) · [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
@@ -226,35 +226,51 @@ do độ kiếp hay đột phá thất bại.
 
 <br clear="right">
 
-<a id="co-vay"></a>
+<a id="tro-choi"></a>
 
-## ⚫ Cờ vây
+## 🎲 Trò chơi nhỏ
+
+<img src="images/p-minigames.png" align="right" width="260" alt="Bảng Trò chơi nhỏ">
+
+Trợ thủ cho các trò chơi trong game. Ván vẫn **chơi thật**, không phải tính theo chỉ số như nút **Bỏ qua** của game.
+Mỗi trò có chế độ riêng, được nhớ, nên chọn trước rồi vào trò là trợ thủ tự chạy, kể cả khi đóng bảng:
+
+- **Gợi ý**: chỉ chỗ nên đi ngay trên bàn; ngươi vẫn tự đi.
+- **Đánh thắng**: Trainer tự chơi tới hết ván, cố thắng.
+- **Đánh thua**: Trainer tự chơi tới hết ván, cố thua.
+- **Tắt**.
+
+Cửa sổ trò chơi che mất bảng mod, nên trong cửa sổ có thêm ô **🎲 Trainer** để đổi chế độ ngay khi đang chơi. Khi
+đang có ván, bảng còn có **Làm hộ một nước** và **Phân tích**. Hết ván vẫn bấm nút kết thúc của game (ví dụ **Xong
+ván**) để nhận kết quả.
+
+**Hạ đối thủ xuống mức yếu nhất khi vào ván** (mỗi trò một ô, mặc định tắt): dễ thắng hơn, nhưng không tính là thắng
+cao thủ, và phần thưởng tính theo sức đối thủ (nếu có) cũng thấp hơn.
+
+<br clear="right">
+
+### ⚫ Cờ vây
 
 <img src="images/go-hint.png" alt="Gợi ý nước đi trên bàn cờ vây, với ô Trainer bên phải">
 
-Giúp chơi trò cờ vây (bàn 7×7, ngươi cầm đen) ở trà lâu, với đồng môn, trưởng lão… Ván vẫn **đánh thật**, không
-phải tính theo chỉ số như nút **Bỏ qua** của game. Có bốn chế độ:
+Bàn 7×7, ngươi cầm đen. **Gợi ý** khoanh 3 chỗ nên đi (1 là tốt nhất) kèm tỉ lệ thắng thử và ai đang hơn bao nhiêu
+mục. **Đánh thắng**: khi trắng bỏ lượt mà đen đang hơn, Trainer bỏ lượt theo để chốt ván. **Đánh thua**: bỏ lượt
+mỗi nước.
 
-- **Gợi ý**: khoanh 3 chỗ nên đi ngay trên bàn (1 là tốt nhất) và ghi tỉ lệ thắng thử, ai đang hơn bao nhiêu mục.
-  Ngươi vẫn tự đặt quân.
-- **Đánh thắng**: Trainer tự đi quân đen tới hết ván, cố thắng. Khi trắng bỏ lượt mà đen đang hơn, Trainer bỏ lượt
-  theo để chốt ván.
-- **Đánh thua**: Trainer bỏ lượt mỗi nước, trắng thắng.
-- **Tắt**.
+**Sức tính**: số ván thử mỗi nước, 3.000 / 8.000 / 20.000. Càng nhiều càng chắc nhưng càng lâu (20.000 mất vài giây
+một nước; game vẫn chạy mượt trong lúc chờ). Đối thủ mạnh nhất của game thử 1.500 ván mỗi nước. Không hạ sức đối thủ
+thì đánh thắng không chắc 100 %.
 
-Đổi chế độ ngay trong cửa sổ bàn cờ (ô **⚫ Trainer** dưới ô "Ván cờ") hoặc ở bảng **⚫ Cờ vây**. Chế độ được nhớ,
-nên chọn trước rồi ngồi vào bàn là trợ thủ tự chạy, kể cả khi đóng bảng. Hết ván vẫn bấm **Xong ván** của game để
-nhận kết quả.
+### 🪨 Ô ăn quan
 
-Trong bảng còn có:
+<img src="images/mancala-hint.png" alt="Gợi ý ô nên rải và chiều rải trên bàn ô ăn quan">
 
-- **Sức tính**: số ván thử mỗi nước, 3.000 / 8.000 / 20.000. Càng nhiều càng chắc nhưng càng lâu (20.000 mất vài giây
-  một nước; game vẫn chạy mượt trong lúc chờ). Đối thủ mạnh nhất của game thử 1.500 ván mỗi nước.
-- **Đi hộ một nước** và **Phân tích** cho nước hiện tại.
-- **Hạ đối thủ xuống mức yếu nhất khi vào ván** (mặc định tắt): thắng gần như chắc, nhưng thắng như vậy không tính là
-  thắng cao thủ, và phần thưởng tính theo sức đối thủ (nếu có) cũng thấp hơn.
+Ngươi ở hàng dưới. **Gợi ý** đóng khung ô nên rải và vẽ mũi tên chiều rải; ô Trainer ghi hai nước tốt nhất (ô đếm
+từ trái sang, giống nhật ký của game) và ai đang hơn điểm. Trò này không có gì giấu, nên Trainer tính trước nhiều
+nước hơn hẳn đối thủ và gần như luôn thắng.
 
-Đánh thắng không chắc 100 % trước đối thủ mạnh nhất nếu không hạ sức đối thủ.
+- **Sức tính**: thời gian nghĩ mỗi nước, 0,8 / 2 / 5 giây.
+- **Tiền cược**: *Cược tối đa khi đánh thắng* thì nước đầu của chế độ Đánh thắng đặt mức cược cao nhất trò cho phép.
 
 <a id="cap-nhat"></a>
 

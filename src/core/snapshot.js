@@ -57,7 +57,9 @@ export function applySnapshot(run, snap) {
   return keys.length;
 }
 
-export const sameRun = (run, snap) => !snap.seed || !run || snap.seed === run.seed;
+// Only a snapshot that names this life's seed counts as this life: a bare nhanVat or JSON without a seed
+// could come from anywhere, so it needs the "other life" tick too.
+export const sameRun = (run, snap) => !!(run && run.seed && snap.seed) && snap.seed === run.seed;
 
 // ---- Saved slots -----------------------------------------------------------------
 export function listSlots() {

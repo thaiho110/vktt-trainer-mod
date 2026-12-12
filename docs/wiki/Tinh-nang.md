@@ -238,8 +238,8 @@ Chụp lại toàn bộ nhân vật (chỉ số, cảnh giới, túi đồ, kinh
 - **Lưu mốc**: giữ ảnh chụp trong trình duyệt (tối đa 10 mốc, mới nhất ở trên). Bấm **Nạp** cạnh một mốc để quay về,
   **✕** để xóa.
 - **Sao chép** / **Tải tệp**: lấy ảnh chụp dạng JSON để cất đi hoặc chuyển sang máy khác.
-- **Nạp từ JSON**: dán JSON vào ô hoặc bấm **Chọn tệp**, rồi **Nạp**. Ảnh chụp từ kiếp khác chỉ nạp khi tích
-  **Cho nạp từ kiếp khác**, vì nó có thể nhắc tới NPC hay vật phẩm không có ở kiếp này.
+- **Nạp từ JSON**: dán JSON vào ô hoặc bấm **Chọn tệp**, rồi **Nạp**. Ảnh chụp từ kiếp khác (hay JSON không ghi kiếp nào)
+  chỉ nạp khi tích **Cho nạp từ kiếp khác**, vì nó có thể nhắc tới NPC hay vật phẩm không có ở kiếp này.
 
 Khi nạp, mọi con số bị giới hạn ở 1 triệu tỷ như các bảng khác. Trường nào ảnh chụp không có thì giữ nguyên.
 

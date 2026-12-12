@@ -243,8 +243,8 @@ for example before a breakthrough or a hard fight. The world, NPCs and the date 
   save point goes back to it, **✕** deletes it.
 - **Sao chép** (copy) / **Tải tệp** (download): get the snapshot as JSON, to keep it or move it to another device.
 - **Nạp từ JSON** (load from JSON): paste the JSON in the box or press **Chọn tệp** (choose file), then **Nạp**. A
-  snapshot from another life only loads when **Cho nạp từ kiếp khác** (allow other lives) is ticked, since it may
-  name NPCs or items that this life doesn't have.
+  snapshot from another life (or JSON that doesn't say which life) only loads when **Cho nạp từ kiếp khác** (allow
+  other lives) is ticked, since it may name NPCs or items that this life doesn't have.
 
 On load, every number is capped at 1e15 like in the other panels. Fields the snapshot lacks keep their current value.
 

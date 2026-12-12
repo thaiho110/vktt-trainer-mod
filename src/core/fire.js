@@ -74,13 +74,21 @@ export function setFireGrade(n, grade, content) {
 }
 
 // Fuse a second element into a one-element fire (the game does it by devouring another fire).
+// No element (or the fire's own) removes the second one. Either way the tier is kept within the new cap.
 export function setFireExtraElement(n, he, content) {
   const d = describeFire(n, content);
   if (!d) return 'Chưa có ngọn lửa nào nhập thân.';
+  if (he && !FIRE_ELEMENTS.includes(he)) return 'Hệ không hợp lệ.';
   const base = d.item.he && d.item.he.length ? d.item.he : ['hoa'];
-  if (!he || base.includes(he)) { delete n.fire.extraHe; return ''; }
-  if (base.length >= 2) return 'Ngọn này đã có hai hệ.';
-  n.fire.extraHe = he;
+  if (!he || base.includes(he)) {
+    delete n.fire.extraHe;
+    delete n.fire.extraStyle; // belongs to the fused element
+  } else {
+    if (base.length >= 2) return 'Ngọn này đã có hai hệ.';
+    n.fire.extraHe = he;
+  }
+  const after = describeFire(n, content);
+  if (after && n.fire.tier > after.cap) n.fire.tier = after.cap;
   return '';
 }
 

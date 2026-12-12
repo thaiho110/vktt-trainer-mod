@@ -18,6 +18,7 @@ import buffItems from './buff_items.js';
 import waterItems from './water_items.js';
 import affinity from './affinity.js';
 import offspring from './offspring.js';
+import familiar from './familiar.js';
 import npcLifespan from './npc_lifespan.js';
 import go from './go.js';
 import update from './update.js';
@@ -37,6 +38,7 @@ export const FEATURES = Object.freeze([
   waterItems,
   affinity,
   offspring,
+  familiar,
   npcLifespan,
   go,
   update,

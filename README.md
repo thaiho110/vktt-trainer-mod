@@ -38,6 +38,7 @@ Nếu thấy game hay, hãy ủng hộ tác giả qua trang itch.io hoặc mục
 | 🧪 Linh bổ | Tâm pháp 1 ô, 12 loại × mọi hệ, mỗi món bổ một chỉ số |
 | 🌊 Pháp bảo Thủy/Băng | Pháp bảo hệ Thủy / Băng cân bằng theo cảnh giới |
 | 💞 Hào cảm NPC · 💒 Cầu tự · ⏳ Thọ nguyên NPC | Công cụ cho NPC |
+| 🐾 Ngự linh | Thu nhận ngự linh mọi loại (tư chất cao nhất), hoàn mỹ, chữa lành, nới ngự linh đại |
 | ⚫ Cờ vây | Gợi ý nước đi, hoặc tự đánh hộ để thắng / thua |
 
 Mảnh do Trainer đặt vào kinh mạch **không bao giờ sinh nghịch**, được luyện hóa trọn ngay và không cần cảnh giới

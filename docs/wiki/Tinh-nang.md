@@ -9,7 +9,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 **Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Kinh mạch](#kinh-mach) ·
 [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) · [Thần khí](#than-khi) · [Linh bổ](#linh-bo) ·
-[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) ·
+[Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) · [Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) ·
 [Thọ nguyên NPC](#tho-nguyen-npc) · [Cờ vây](#co-vay) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
@@ -212,6 +212,21 @@ hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
 
 - **Bỏ giới hạn**: không phải chờ năm giữa các lần cầu tự, tỉ lệ đậu 100 %.
 - **Sinh con NGAY**: có con luôn với đạo lữ.
+
+<br clear="right">
+
+<a id="ngu-linh"></a>
+
+## 🐾 Ngự linh
+
+<img src="images/p-familiar.png" align="right" width="260" alt="Bảng Ngự linh">
+
+- **Thu nhận ngự linh**: chọn loại (Linh thú, Yêu thú, Linh trùng, Khôi lỗi, Luyện thi, Âm hồn) và một mẫu trong danh
+  sách của game, rồi **Thu nhận**. Con mới được tạo bằng chính hàm của game (đủ chiêu, thiên phú), tư chất cao nhất
+  (Thánh huyết / Thông thần); cảnh giới không vượt chủ.
+- **Hoàn mỹ**: một con lên tư chất cao nhất, ngang cảnh giới của ngươi, lành thương.
+- **Nới rộng tối đa**: ngự linh đại chứa được nhiều nhất. **Chữa lành tất cả**: mọi con hết thương.
+- Kết khế, cho ăn, tiến hóa… vẫn làm ở màn hình Ngự linh của game.
 
 <br clear="right">
 

@@ -83,7 +83,12 @@ npm run gen              # sinh lại content/items/than_khi.yaml và linh_bo.ya
 npm run validate         # chạy bộ kiểm tra nội dung THẬT của game trên content/items (cần Chrome)
 npm run test:placement   # kiểm tra luật đặt mảnh bằng code kinh mạch thật của game (cần Chrome)
 npm run build            # đóng gói tien_trainer.zip
+npm run dev              # cài bản đang sửa vào game đang mở rồi tải lại (thêm -- --watch: tự cài lại mỗi lần lưu)
 ```
+
+`npm run dev` nói chuyện với Chrome qua cổng gỡ lỗi (mặc định 9222, đổi bằng `DEV_PORT`). Mở Chrome bằng
+`--remote-debugging-port=9222 --user-data-dir=<hồ sơ riêng>` rồi vào game, hoặc thêm `-- --launch` để công cụ tự mở
+một Chrome với hồ sơ riêng. Cài mod một lần bằng tay trước, sau đó mỗi lần lưu tệp là game tải lại với mã mới.
 
 Cấu trúc:
 

@@ -84,7 +84,12 @@ npm run gen              # regenerate content/items/than_khi.yaml and linh_bo.ya
 npm run validate         # the game's REAL content validator on content/items (needs Chrome)
 npm run test:placement   # placement rules against the game's real meridian code (needs Chrome)
 npm run build            # pack tien_trainer.zip
+npm run dev              # install the working tree into the open game and reload it (add -- --watch: again on every save)
 ```
+
+`npm run dev` talks to Chrome over its debugging port (default 9222, change it with `DEV_PORT`). Start Chrome with
+`--remote-debugging-port=9222 --user-data-dir=<a separate profile>` and open the game, or add `-- --launch` to have the
+tool start a Chrome with its own profile. Install the mod once by hand; after that every save reloads the game with the new code.
 
 Layout:
 

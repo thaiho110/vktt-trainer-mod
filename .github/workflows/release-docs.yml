@@ -59,10 +59,13 @@ jobs:
       - name: Publish GitHub release
         run: |
           NOTES="docs/releases/$TAG.md"
+          # Only the highest version is "Latest" (back-filling an old tag must not steal it).
+          HIGHEST=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
+          LATEST=$([ "$TAG" = "$HIGHEST" ] && echo true || echo false)
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release edit "$TAG" --notes-file "$NOTES" --title "Trainer $TAG"
+            gh release edit "$TAG" --notes-file "$NOTES" --title "Trainer $TAG" --latest=$LATEST
             gh release upload "$TAG" tien_trainer.zip --clobber
           else
-            gh release create "$TAG" tien_trainer.zip --title "Trainer $TAG" --notes-file "$NOTES" --verify-tag
+            gh release create "$TAG" tien_trainer.zip --title "Trainer $TAG" --notes-file "$NOTES" --verify-tag --latest=$LATEST
           fi
           echo "### Published $TAG" >> "$GITHUB_STEP_SUMMARY"

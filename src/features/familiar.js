@@ -77,6 +77,7 @@ export default {
     });
     // Editor for one familiar's stats.
     let selected = '';
+    let pick = null; // { id, realm, stage } picked in the realm/stage selects
     const stats = ui.region((box, r) => {
       const n = getLiveCharacter();
       const list = familiarsOf(n);
@@ -87,12 +88,13 @@ export default {
       box.append(r.select({
         options: list.map((x) => ({ value: x.id, label: familiarName(x) + ' · ' + (KIND_LABEL[x.kind] || x.kind) })),
         value: selected,
-        onChange: (v) => { selected = v; stats.refresh(); },
+        onChange: (v) => { selected = v; pick = null; stats.refresh(); },
       }));
 
       // Realm (the familiar's own rank names) and stage.
-      let realm = f.realm ?? 0;
-      let stage = f.stage ?? 0;
+      // The pick survives a refresh (a realm change rebuilds the stage list) but resets for another familiar.
+      if (!pick || pick.id !== f.id) pick = { id: f.id, realm: f.realm ?? 0, stage: f.stage ?? 0 };
+      const { realm, stage } = pick;
       // The game's rank label is "<realm words> <stage words>" and both parts differ by kind
       // ("Nhất giai sơ kỳ", "Thần phẩm thượng"): the realm part is what all stages of a realm share.
       const words = (g, st) => rankLabelAt(f, g, st).split(/\s+/);
@@ -108,11 +110,11 @@ export default {
       box.append(
         r.row({ label: 'Cảnh giới', value: rankLabel(f) }),
         r.line(
-          r.select({ options: realmOptions, value: realm, onChange: (v) => { realm = Number(v); } }),
-          r.select({ options: stageOptions, value: stage, onChange: (v) => { stage = Number(v); } }),
+          r.select({ options: realmOptions, value: realm, onChange: (v) => { pick.realm = Number(v); stats.refresh(); } }),
+          r.select({ options: stageOptions, value: stage, onChange: (v) => { pick.stage = Number(v); } }),
         ),
         r.presets(
-          r.button({ text: 'Đặt cảnh giới', kind: 'chinh', onClick: () => runAction('nlCanhGioi', { id: f.id, realm, stage }, done(name + ': ' + rankLabelAt(f, realm, stage) + '.')) }),
+          r.button({ text: 'Đặt cảnh giới', kind: 'chinh', onClick: () => runAction('nlCanhGioi', { id: f.id, realm: pick.realm, stage: pick.stage }, done(name + ': ' + rankLabelAt(f, pick.realm, pick.stage) + '.')) }),
           r.button({ text: 'Ngang chủ', onClick: () => runAction('nlCanhGioi', { id: f.id, realm: n.canhGioi, stage: n.tieuCanhGioi || 0 }, done(name + ': ngang cảnh giới chủ.')) }),
         ),
         r.note('Cao hơn cảnh giới chủ thì tốn nhiều thần thức hơn khi mang ra trận.'),

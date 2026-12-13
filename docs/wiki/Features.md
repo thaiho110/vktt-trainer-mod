@@ -6,12 +6,12 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 **⬆️ Cập nhật** works at any time). Amounts have no limits and big numbers are shortened (see
 [Amounts](#limits)). The game is in Vietnamese; each panel's Vietnamese name is given first.
 
-**Contents:** [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
+**Contents:** [Separate window](#separate-window) · [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
 [New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) ·
 [Meridians](#meridians) · [Strange fire](#strange-fire) · [Add items](#add-items) · [Storage](#storage) ·
 [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) ·
 [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) · [NPC lifespan](#npc-lifespan) ·
-[Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
+[NPC editor](#npc-editor) · [Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
@@ -24,6 +24,25 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 
 ---
 
+<a id="separate-window"></a>
+
+## 🪟 Cửa sổ riêng — Separate window
+
+<img src="images/p-popout.png" align="right" width="260" alt="Trainer panels in a separate window">
+
+Press **Mở cửa sổ riêng** (open separate window) to move every trainer panel into a browser window of its own. Put
+it beside the game (or on a second screen) and the panels no longer cover the game.
+
+- Pick the panel in the box at the top of the window; it opens on the same panel next time.
+- Every button works as in the game and values update live. Notices also show on the window's bottom line.
+- The game's own dialogs (for example the update prompt) still appear in the game window.
+- The window closes when the game reloads; open it again from the **Cửa sổ riêng** panel. **Đóng** (close) also
+  closes it.
+- If the browser blocks the popup, allow popups for the game's site. On phones it opens as a new tab, which is less
+  handy than on a computer.
+
+<br clear="right">
+
 <a id="resources"></a>
 
 ## 💎 Tài nguyên — Resources
@@ -31,7 +50,9 @@ The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place
 <img src="images/p-resources.png" align="right" width="260" alt="Resources panel">
 
 - **Linh thạch** (spirit stones): +1,000 / +10,000 / +100,000, or type an amount and click **+ Cộng**.
-- **Cống hiến** (sect contribution): +100 / +1,000 or a custom amount.
+- **Cống hiến** (sect contribution): +100 / +1,000 or a custom amount. Adding it also adds **công tích** (sect merit),
+  which the sect checks for promotion, the way the game's own rewards do. **Công tích = cống hiến** raises công tích
+  to the cống hiến you hold (for merit added with older versions). Not in a sect yet? Joining one resets cống hiến to 0.
 - **Thọ nguyên** (lifespan): extra years of life (+100 / +500 or custom).
 - **Sửa số lỗi** (fix broken numbers): repairs empty, infinite or too-large values, for example from an old save.
 - Big numbers are shown short, for example **1.000 nghìn tỷ** (1,000 trillion).
@@ -266,6 +287,14 @@ only raises, never lowers. The panel is empty until you've met someone.
   aptitude (Thánh huyết / Thông thần); its realm never passes yours.
 - **Hoàn mỹ** (perfect): one familiar gets the highest aptitude, your realm, and its wounds healed.
 - **Nới rộng tối đa**: the familiar pouch at its largest. **Chữa lành tất cả**: heals every familiar.
+- **Chỉnh chỉ số ngự linh** (edit a familiar's stats): pick one, then change
+  - its **realm** (with the game's own rank names) or **Ngang chủ** (same as you): above your realm it costs more
+    thần thức (sense) to take into battle;
+  - its **aptitude** and **element**;
+  - **Thiên phú tối đa** (max passives): drops bad passives and raises every other one to its top tier;
+  - **Chiêu tối đa** (max skills): every skill to tier 3;
+  - **Gắn bó tối đa** (max bond, spirit pets only): bond 100.
+  A familiar's power comes from its kind, aptitude and realm.
 - Bonding, feeding, evolving… stay in the game's own Familiars screen.
 
 <br clear="right">
@@ -278,6 +307,28 @@ only raises, never lowers. The panel is empty until you've met someone.
 
 Add lifespan to **Gia đình & đạo lữ** (family and partner) or **Tất cả NPC đã quen** (every NPC you know) so they
 don't die of old age. It does not prevent deaths from tribulations or failed breakthroughs.
+
+<br clear="right">
+
+<a id="npc-editor"></a>
+
+## 🧙 Chỉnh NPC — NPC editor
+
+<img src="images/p-npc-edit.png" align="right" width="260" alt="NPC editor panel">
+
+Edit the people close to you like your own character, within what the game stores for NPCs. Only **family, partner
+and friends** (bằng hữu, tri kỷ, kết nghĩa) can be edited, never strangers or enemies. NPCs have **no traits** (căn
+cốt, ngộ tính…) and no meridians of their own: their combat strength follows their realm.
+
+- Pick a group (**Gia đình & đạo lữ**, family and partner, or **Bằng hữu**, friends), then the person.
+- **Cảnh giới** (realm): pick the great and minor realm and press **Đặt cảnh giới**, or **Ngang ta** (same as
+  you). Their tu vi starts from 0 at the new realm; the game's Nhân mạch (relations) screen shows the new realm at once.
+- **Tư chất** (talent): thường, khá, thiên tài, thiên kiêu. Higher talent cultivates faster each year and breaks
+  through more easily.
+- **Linh căn** (spirit root) and **Thể chất** (constitution): picked as in the Spirit root / Constitution panels.
+  Children inherit their parents' spirit root and constitution.
+- **Cả nhóm: ngang ta + thiên kiêu** (whole group): everyone in the group gets thiên kiêu talent and your realm (anyone
+  already higher keeps theirs).
 
 <br clear="right">
 

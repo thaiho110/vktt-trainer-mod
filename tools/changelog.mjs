@@ -4,6 +4,7 @@
 //   CHANGELOG.md            English, newest first
 //   CHANGELOG.vi.md         Vietnamese, newest first
 //   docs/releases/vX.Y.Z.md bilingual notes, used as the GitHub release body
+// PR merge commits are left out (their commits are listed), unless they mark a breaking change.
 // Commit convention (Conventional Commits): "feat: …" Added, "fix: …" Fixed, anything else Changed.
 // Vietnamese text comes from a "Vi: …" line in the commit body, else docs/changelog-vi.json (by hash),
 // else the English subject.
@@ -97,7 +98,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (since === undefined) since = lastTag(version);
   const date = opt('--date') || new Date().toISOString().slice(0, 10);
   const commits = commitsSince(since || null, until);
-  const entries = commits.map(parse);
+  // A PR merge repeats the commits it brings in (and has no Vi line): list it only when it marks a breaking
+  // change, which its own commits may not say.
+  const entries = commits.map((c) => ({ c, e: parse(c) })).filter(({ c, e }) => !c.merge || e.breaking).map(({ e }) => e);
 
   const en = section(version, date, entries, 'en');
   const vi = section(version, date, entries, 'vi');

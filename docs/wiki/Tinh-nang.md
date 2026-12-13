@@ -6,11 +6,11 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 **⬆️ Cập nhật** dùng được mọi lúc). Số lượng không giới hạn, số lớn được viết gọn (xem
 [Số lượng và cách hiện số](#gioi-han)).
 
-**Mục lục:** [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
+**Mục lục:** [Cửa sổ riêng](#cua-so-rieng) · [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
 [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
 [Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
-[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
+[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Chỉnh NPC](#chinh-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
 [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
@@ -23,6 +23,24 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 
 ---
 
+<a id="cua-so-rieng"></a>
+
+## 🪟 Cửa sổ riêng
+
+<img src="images/p-popout.png" align="right" width="260" alt="Bảng Trainer trong cửa sổ riêng">
+
+Bấm **Mở cửa sổ riêng** để đưa mọi bảng Trainer sang một cửa sổ trình duyệt riêng. Kê cửa sổ đó cạnh game (hoặc sang
+màn hình thứ hai) là chơi game không bị bảng che nữa.
+
+- Chọn bảng ở ô trên cùng của cửa sổ; lần sau mở lại đúng bảng đang dùng.
+- Mọi nút chạy như trong game, số liệu tự cập nhật. Thông báo hiện cả ở dòng cuối cửa sổ.
+- Hộp thoại của game (ví dụ hỏi cập nhật) vẫn hiện trong cửa sổ game.
+- Cửa sổ tự đóng khi tải lại game; mở lại bằng nút trong bảng **Cửa sổ riêng**. Nút **Đóng** cũng đóng nó.
+- Nếu trình duyệt chặn popup, hãy cho phép popup cho trang game. Trên điện thoại cửa sổ mở thành thẻ mới, không tiện
+  bằng trên máy tính.
+
+<br clear="right">
+
 <a id="tai-nguyen"></a>
 
 ## 💎 Tài nguyên
@@ -30,7 +48,9 @@ Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự
 <img src="images/p-resources.png" align="right" width="260" alt="Bảng Tài nguyên">
 
 - **Linh thạch**: +1.000 / +10.000 / +100.000, hoặc nhập số rồi **+ Cộng**.
-- **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn.
+- **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn. Cộng cống hiến cũng cộng **công tích**, thứ tông môn xét
+  khi thăng cấp, giống phần thưởng của game. **Công tích = cống hiến** nâng công tích lên bằng cống hiến đang có (cho
+  cống hiến đã cộng bằng bản cũ). Chưa vào tông thì khi vào tông game đặt cống hiến về 0.
 - **Thọ nguyên**: cộng thêm năm sống (+100 / +500 hoặc tùy chọn).
 - **Sửa số lỗi**: sửa các số đã hỏng (rỗng, vô cực, quá lớn), ví dụ từ save cũ.
 - Số lớn hiện dạng gọn, ví dụ **1.000 nghìn tỷ**.
@@ -260,6 +280,14 @@ hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
   (Thánh huyết / Thông thần); cảnh giới không vượt chủ.
 - **Hoàn mỹ**: một con lên tư chất cao nhất, ngang cảnh giới của ngươi, lành thương.
 - **Nới rộng tối đa**: ngự linh đại chứa được nhiều nhất. **Chữa lành tất cả**: mọi con hết thương.
+- **Chỉnh chỉ số ngự linh**: chọn một con rồi đổi
+  - **cảnh giới** (theo tên phẩm/giai của game) hoặc **Ngang chủ**: cao hơn chủ thì tốn nhiều thần thức hơn khi mang ra
+    trận;
+  - **tư chất** và **hệ**;
+  - **Thiên phú tối đa**: bỏ thiên phú xấu, mọi thiên phú còn lại lên bậc cao nhất;
+  - **Chiêu tối đa**: mọi chiêu lên bậc 3;
+  - **Gắn bó tối đa** (chỉ linh thú): gắn bó 100.
+  Sức mạnh của ngự linh tính theo loại, tư chất và cảnh giới.
 - Kết khế, cho ăn, tiến hóa… vẫn làm ở màn hình Ngự linh của game.
 
 <br clear="right">
@@ -272,6 +300,27 @@ hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
 
 Cộng thọ nguyên cho **Gia đình & đạo lữ** hoặc **Tất cả NPC đã quen**, để họ không chết già. Không ngăn được cái chết
 do độ kiếp hay đột phá thất bại.
+
+<br clear="right">
+
+<a id="chinh-npc"></a>
+
+## 🧙 Chỉnh NPC
+
+<img src="images/p-npc-edit.png" align="right" width="260" alt="Bảng Chỉnh NPC">
+
+Chỉnh người thân và bạn bè như nhân vật chính, trong giới hạn những gì game lưu cho NPC. Chỉ chỉnh được **gia đình,
+đạo lữ và bằng hữu** (bằng hữu, tri kỷ, kết nghĩa), không chỉnh người lạ hay kẻ thù. NPC **không có chỉ số** (căn cốt,
+ngộ tính…) hay kinh mạch riêng: sức chiến đấu của họ đi theo cảnh giới.
+
+- Chọn nhóm (**Gia đình & đạo lữ** hoặc **Bằng hữu**) rồi chọn người.
+- **Cảnh giới**: chọn đại cảnh giới và tiểu cảnh giới rồi **Đặt cảnh giới**, hoặc **Ngang ta**. Tu vi về 0 ở cảnh
+  giới mới; bảng Nhân mạch của game hiện ngay cảnh giới mới.
+- **Tư chất**: thường, khá, thiên tài, thiên kiêu. Tư chất cao thì tu luyện mỗi năm nhanh hơn và dễ đột phá hơn.
+- **Linh căn** và **Thể chất**: chọn như ở bảng Linh căn / Căn cốt. Con cháu thừa hưởng linh căn và thể chất của
+  cha mẹ.
+- **Cả nhóm: ngang ta + thiên kiêu**: mọi người trong nhóm lên tư chất thiên kiêu và cảnh giới bằng ngươi (ai đã
+  cao hơn thì giữ nguyên).
 
 <br clear="right">
 

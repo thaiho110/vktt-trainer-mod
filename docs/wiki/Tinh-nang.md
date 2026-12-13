@@ -10,7 +10,7 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
 [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
 [Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
-[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
+[Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Chỉnh NPC](#chinh-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
 [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
@@ -298,6 +298,27 @@ hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
 
 Cộng thọ nguyên cho **Gia đình & đạo lữ** hoặc **Tất cả NPC đã quen**, để họ không chết già. Không ngăn được cái chết
 do độ kiếp hay đột phá thất bại.
+
+<br clear="right">
+
+<a id="chinh-npc"></a>
+
+## 🧙 Chỉnh NPC
+
+<img src="images/p-npc-edit.png" align="right" width="260" alt="Bảng Chỉnh NPC">
+
+Chỉnh người thân và bạn bè như nhân vật chính, trong giới hạn những gì game lưu cho NPC. Chỉ chỉnh được **gia đình,
+đạo lữ và bằng hữu** (bằng hữu, tri kỷ, kết nghĩa), không chỉnh người lạ hay kẻ thù. NPC **không có chỉ số** (căn cốt,
+ngộ tính…) hay kinh mạch riêng: sức chiến đấu của họ đi theo cảnh giới.
+
+- Chọn nhóm (**Gia đình & đạo lữ** hoặc **Bằng hữu**) rồi chọn người.
+- **Cảnh giới**: chọn đại cảnh giới và tiểu cảnh giới rồi **Đặt cảnh giới**, hoặc **Ngang ta**. Tu vi về 0 ở cảnh
+  giới mới; bảng Nhân mạch của game hiện ngay cảnh giới mới.
+- **Tư chất**: thường, khá, thiên tài, thiên kiêu. Tư chất cao thì tu luyện mỗi năm nhanh hơn và dễ đột phá hơn.
+- **Linh căn** và **Thể chất**: chọn như ở bảng Linh căn / Căn cốt. Con cháu thừa hưởng linh căn và thể chất của
+  cha mẹ.
+- **Cả nhóm: ngang ta + thiên kiêu**: mọi người trong nhóm lên tư chất thiên kiêu và cảnh giới bằng ngươi (ai đã
+  cao hơn thì giữ nguyên).
 
 <br clear="right">
 

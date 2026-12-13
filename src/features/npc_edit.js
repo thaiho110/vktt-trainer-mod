@@ -2,7 +2,7 @@
 import { getLiveCharacter, getRun } from '../core/helper.js';
 import { runAction } from '../core/actions.js';
 import {
-  GREAT_LABELS, MINOR_LABELS, TALENTS, TALENT_LABEL, constitutionText, npcIds, realmText, relationText, rootText,
+  GREAT_LABELS, MINOR_LABELS, TALENTS, TALENT_LABEL, constitutionText, groupTargets, npcEditError, npcIds, realmText, relationText, rootText,
   setNpcConstitution, setNpcRealm, setNpcRoot, setNpcTalent,
 } from '../core/npc_edit.js';
 import { resolveElements } from '../core/spirit_root.js';
@@ -20,29 +20,29 @@ export default {
     npcCanhGioi(actEnv, arg) {
       const run = actEnv && actEnv.run;
       const err = setNpcRealm(run, arg.id, arg.great, arg.minor);
-      return err ? undefined : `Trainer · ${name(run, arg.id)} → ${realmText(run.npc[arg.id])}`;
+      return err ? 'Trainer: ' + err : `Trainer · ${name(run, arg.id)} → ${realmText(run.npc[arg.id])}`;
     },
     npcTuChat(actEnv, arg) {
       const run = actEnv && actEnv.run;
       const err = setNpcTalent(run, arg.id, arg.talent);
-      return err ? undefined : `Trainer · ${name(run, arg.id)}: ${TALENT_LABEL[arg.talent]}`;
+      return err ? 'Trainer: ' + err : `Trainer · ${name(run, arg.id)}: ${TALENT_LABEL[arg.talent]}`;
     },
     npcLinhCan(actEnv, arg) {
       const run = actEnv && actEnv.run;
       const err = setNpcRoot(run, arg.id, arg.pham, arg.he);
-      return err ? undefined : `Trainer · ${name(run, arg.id)}: ${rootText(run.npc[arg.id])}`;
+      return err ? 'Trainer: ' + err : `Trainer · ${name(run, arg.id)}: ${rootText(run.npc[arg.id])}`;
     },
     npcTheChat(actEnv, arg) {
       const run = actEnv && actEnv.run;
       const err = setNpcConstitution(run, arg.id, arg.theChat);
-      return err ? undefined : `Trainer · ${name(run, arg.id)}: thể chất ${constitutionText(run.npc[arg.id])}`;
+      return err ? 'Trainer: ' + err : `Trainer · ${name(run, arg.id)}: thể chất ${constitutionText(run.npc[arg.id])}`;
     },
     // Everyone in the scope: the player's realm (never lowered) and thiên kiêu.
     npcCaNhom(actEnv, arg) {
       const run = actEnv && actEnv.run;
       const n = run && run.nhanVat;
       if (!n) return undefined;
-      const ids = npcIds(run, arg.scope);
+      const ids = groupTargets(run, arg.scope);
       ids.forEach((id) => {
         const p = run.npc[id];
         if ((p.canhGioi ?? 0) < n.canhGioi || (p.canhGioi === n.canhGioi && (p.tieuCanhGioi ?? 0) < n.tieuCanhGioi)) {
@@ -60,6 +60,12 @@ export default {
     const npc = () => { const run = getRun(); return run && run.npc && run.npc[selected]; };
     const ids = () => npcIds(getRun(), scope);
     const after = (text) => () => text;
+    // Check on a copy first: a refused change shows why instead of a success message.
+    const edit = (id, action, arg, apply, ok) => {
+      const err = npcEditError(getRun(), id, apply);
+      if (err) { toast('⚠ ' + err); return; }
+      runAction(action, arg, after(ok));
+    };
 
     const editor = ui.region((box, r) => {
       const run = getRun();
@@ -83,7 +89,7 @@ export default {
       // Realm
       let great = p.canhGioi ?? 0;
       let minor = p.tieuCanhGioi ?? 0;
-      const setRealm = (g, m) => runAction('npcCanhGioi', { id: selected, great: g, minor: m }, after('🧙 ' + p.ten + ' → ' + GREAT_LABELS[g] + ' ' + MINOR_LABELS[m] + '.'));
+      const setRealm = (g, m) => edit(selected, 'npcCanhGioi', { id: selected, great: g, minor: m }, (c) => setNpcRealm(c, selected, g, m), '🧙 ' + p.ten + ' → ' + GREAT_LABELS[g] + ' ' + MINOR_LABELS[m] + '.');
       box.append(
         r.section({ title: 'Cảnh giới' }),
         r.line(
@@ -102,9 +108,9 @@ export default {
         r.section({ title: 'Tư chất' }),
         r.presets(...TALENTS.map((t) => r.button({
           text: TALENT_LABEL[t], kind: t === p.phamChat ? 'chinh' : undefined,
-          onClick: () => runAction('npcTuChat', { id: selected, talent: t }, after('🧙 ' + p.ten + ': ' + TALENT_LABEL[t] + '.')),
+          onClick: () => edit(selected, 'npcTuChat', { id: selected, talent: t }, (c) => setNpcTalent(c, selected, t), '🧙 ' + p.ten + ': ' + TALENT_LABEL[t] + '.'),
         }))),
-        r.note('Tư chất cao thì tu vi mỗi năm nhiều hơn và dễ đột phá hơn.'),
+        r.note('Tư chất cao thì tu vi mỗi năm nhiều hơn và dễ đột phá hơn. Người không có linh căn cần được đặt linh căn trước.'),
       );
 
       // Spirit root
@@ -117,7 +123,7 @@ export default {
           onClick: () => {
             const res = resolveElements(root.pham, Array.from(root.he));
             if (res.error) { toast('⚠ ' + res.error); return; }
-            runAction('npcLinhCan', { id: selected, pham: root.pham, he: res.he }, after('🧙 ' + p.ten + ': đã đổi linh căn.'));
+            edit(selected, 'npcLinhCan', { id: selected, pham: root.pham, he: res.he }, (c) => setNpcRoot(c, selected, root.pham, res.he), '🧙 ' + p.ten + ': đã đổi linh căn.');
           },
         })),
       );
@@ -127,7 +133,7 @@ export default {
       box.append(
         r.section({ title: 'Thể chất' }),
         constitutionPicker(r, con),
-        r.presets(r.button({ text: 'Đặt thể chất', onClick: () => runAction('npcTheChat', { id: selected, theChat: con.theChat }, after('🧙 ' + p.ten + ': đã đổi thể chất.')) })),
+        r.presets(r.button({ text: 'Đặt thể chất', onClick: () => edit(selected, 'npcTheChat', { id: selected, theChat: con.theChat }, (c) => setNpcConstitution(c, selected, con.theChat), '🧙 ' + p.ten + ': đã đổi thể chất.') })),
         r.note('Linh căn và thể chất của cha mẹ được con cháu thừa hưởng.'),
       );
     });
@@ -139,7 +145,11 @@ export default {
       ui.select({ options: Object.entries(SCOPES).map(([value, label]) => ({ value, label })), value: scope, onChange: (v) => { scope = v; editor.refresh(); } }),
       ui.presets(ui.button({
         text: '⬆ Cả nhóm: ngang ta + thiên kiêu',
-        onClick: () => { const count = ids().length; runAction('npcCaNhom', { scope }, after(count ? '🧙 Đã nâng ' + count + ' người.' : '⚠ Không có ai trong nhóm.')); },
+        onClick: () => {
+          const count = groupTargets(getRun(), scope).length;
+          if (!count) { toast('⚠ Không có ai trong nhóm có linh căn để nâng.'); return; }
+          runAction('npcCaNhom', { scope }, after('🧙 Đã nâng ' + count + ' người (bỏ qua người không có linh căn).'));
+        },
       })),
       editor.el,
     );

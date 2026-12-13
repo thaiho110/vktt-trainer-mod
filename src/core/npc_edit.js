@@ -73,10 +73,14 @@ export function setNpcRealm(run, id, great, minor) {
   return '';
 }
 
+// No spirit root ('vo'): the game never cultivates such an NPC, so talent stays 'vo' until a root is set.
+export const hasNoRoot = (p) => p.phamChat === 'vo' || (p.spiritRoot && p.spiritRoot.pham === 'vo');
+
 export function setNpcTalent(run, id, talent) {
   const p = alive(run, id);
   if (!p) return 'Không tìm thấy người này.';
   if (!TALENTS.includes(talent)) return 'Tư chất không hợp lệ.';
+  if (hasNoRoot(p)) return 'Người này không có linh căn: hãy đặt linh căn trước.';
   p.phamChat = talent;
   return '';
 }
@@ -99,4 +103,15 @@ export function setNpcConstitution(run, id, theChat) {
   if (!getConstitutionDef(theChat)) return 'Không có thể chất này.';
   p.constitution = theChat;
   return '';
+}
+
+// Who the group button changes: everyone in the scope who has a spirit root.
+export const groupTargets = (run, scope) => npcIds(run, scope).filter((id) => !hasNoRoot(run.npc[id]));
+
+// The error a setter would give, without changing the live state: it runs on a copy of that NPC.
+// apply(runCopy) → '' or an error text.
+export function npcEditError(run, id, apply) {
+  if (!run || !run.npc || !run.npc[id]) return 'Không tìm thấy người này.';
+  const copy = { ...run, npc: { ...run.npc, [id]: JSON.parse(JSON.stringify(run.npc[id])) } };
+  try { return apply(copy) || ''; } catch (e) { return String(e); }
 }

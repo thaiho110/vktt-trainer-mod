@@ -8,11 +8,8 @@ Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools
 ### Tính năng mới
 
 - Thêm Cửa sổ riêng: mở mọi bảng Trainer trong một cửa sổ trình duyệt riêng, kê cạnh game. (26cda8d)
-- Open the trainer panels in a separate window (#26) (235ce4f)
 - Thêm bảng Chỉnh NPC: đổi cảnh giới, tư chất, linh căn, thể chất của từng NPC. (265d45f)
 - Ngự linh: chỉnh cảnh giới, tư chất, hệ, thiên phú, chiêu và gắn bó của từng con. (e8f45eb)
-- NPC editor panel (realm, talent, spirit root, constitution) (#28) (4d34b0b)
-- Edit a familiar's stats in the Ngự linh panel (#29) (0ea4782)
 
 ### Sửa lỗi
 
@@ -28,7 +25,6 @@ Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools
 ### Tính năng mới
 
 - Thêm bảng Cờ vây: gợi ý nước đi ngay trên bàn, hoặc để Trainer tự đánh hộ cho thắng / cho thua. (9febc29)
-- Go (cờ vây) helper — hints, play to win, play to lose (#12) (9652559)
 - Bảng Cờ vây thành bảng Trò chơi nhỏ, thêm Ô ăn quan: gợi ý ô nên rải, hoặc tự chơi hộ cho thắng / cho thua. (9186375)
 - Trò chơi nhỏ thêm Giải trận và Phá cơ quan: hiện đáp án ngay trên bàn hoặc để Trainer tự giải. (4e34e1b)
 - Trợ giúp trò chơi nhỏ: Câu cá tự câu, Việc vặt làm hộ, Đám trẻ (trốn tìm, bắn bi, ô ăn quan, đá cầu, thả diều) gợi ý / chơi thắng / nhường. (1c94791)
@@ -39,16 +35,6 @@ Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools
 - Thêm bảng Ảnh chụp nhân vật: lưu mốc, xuất/nhập JSON nhân vật và nạp lại. (86fe18b)
 - Trợ giúp Truy tung (lộ dấu / tự truy), Tiềm hành (chỉ cách / tự lẻn), Điều tra (lộ hung thủ / tự phá án), Tranh đoạt (gợi ý / tự tranh). (db04cfd)
 - Sòng bạc (mặc định tắt): gợi ý cách thắng ván tới, hoặc thắng hộ 1/3/5/10 ván ở bàn đang ngồi. (e3384a0)
-- Mini-game helper framework, add Ô ăn quan (#14) (792e396)
-- Mini-games — solve formation and mechanism puzzles (#15) (c2418c1)
-- Mini-game helpers for fishing, chores and kids' games (#16) (6b31cb4)
-- Mini-game helpers for tracking, stealth, inquiry and race (#17) (fbb789e)
-- Opt-in casino helper (hints, win for you) (#18) (0e8accf)
-- Dị hỏa panel (strange fire) (#19) (a56f878)
-- Ý cảnh panel (intent) (#20) (3a7fd4f)
-- Linh bổ for pháp lực and weapon power (#21) (fc1d99a)
-- Ngự linh panel (familiars) (#22) (fde5bcb)
-- Character snapshot panel (save points, JSON export/import) (#24) (690981d)
 
 ### Sửa lỗi
 
@@ -63,7 +49,6 @@ Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools
 ### Thay đổi khác
 
 - Thêm `npm run dev` để cài bản đang sửa vào game đang mở và tự tải lại khi lưu. (d2d12f8)
-- Npm run dev hot-reloads the mod into a running game (#23) (9474a9d)
 
 ## 1.0.3 — 2026-12-12
 
@@ -74,7 +59,6 @@ Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools
 - Keep cultivation numbers below the safe ceiling (a59fb42)
 - Sửa số lỗi brings the cultivation multiplier back to its own cap (e385bc3)
 - Cap amounts at 1 triệu tỷ to leave the game headroom; read "0,500" as a decimal (dbfa97f)
-- Free amounts, steady panel layout; add the wiki (#9) (89833ff)
 
 ### Thay đổi khác
 

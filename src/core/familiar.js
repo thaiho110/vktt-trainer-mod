@@ -8,6 +8,7 @@
 // =========================================================================
 import { env } from './env.js';
 import { gameModule } from './helper.js';
+import { GREAT_REALM, MINOR_REALM } from './enum.js';
 
 const FAM = 'core/familiar/familiar';
 const CAP = 'core/familiar/capacity';
@@ -105,8 +106,9 @@ export function widenFamiliarBag(n) {
 // A familiar above its owner's realm costs more thần thức to take into battle (core/familiar/budget).
 const PASSIVE = 'core/familiar/passive';
 const AWAKEN = 'core/familiar/awaken';
-export const MAX_FAMILIAR_REALM = 5;
-export const MAX_FAMILIAR_STAGE = 3;
+// Familiars use the owner's realm scale (the game's 6 great realms, 4 stages each).
+export const MAX_FAMILIAR_REALM = Object.keys(GREAT_REALM).length - 1;
+export const MAX_FAMILIAR_STAGE = Object.keys(MINOR_REALM).length - 1;
 export const MAX_SKILL_TIER = 3;
 export const FAMILIAR_ELEMENTS = Object.freeze(['kim', 'moc', 'thuy', 'hoa', 'tho', 'loi', 'bang', 'phong', 'am', 'vo_sac']);
 
@@ -124,8 +126,11 @@ export const isPet = (f) => f.kind === 'linh_thu';
 export function setFamiliarRealm(n, id, realm, stage) {
   const f = findFamiliar(n, id);
   if (!f) return 'Không có con này.';
-  f.realm = Math.max(0, Math.min(MAX_FAMILIAR_REALM, Math.trunc(Number(realm) || 0)));
-  f.stage = Math.max(0, Math.min(MAX_FAMILIAR_STAGE, Math.trunc(Number(stage) || 0)));
+  // Never cap below the owner: "Ngang chủ" must reach the owner's realm even past the table.
+  const topRealm = Math.max(MAX_FAMILIAR_REALM, n.canhGioi || 0);
+  const topStage = Math.max(MAX_FAMILIAR_STAGE, n.tieuCanhGioi || 0);
+  f.realm = Math.max(0, Math.min(topRealm, Math.trunc(Number(realm) || 0)));
+  f.stage = Math.max(0, Math.min(topStage, Math.trunc(Number(stage) || 0)));
   f.exp = 0;
   return '';
 }

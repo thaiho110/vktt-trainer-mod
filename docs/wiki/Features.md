@@ -50,7 +50,9 @@ it beside the game (or on a second screen) and the panels no longer cover the ga
 <img src="images/p-resources.png" align="right" width="260" alt="Resources panel">
 
 - **Linh thạch** (spirit stones): +1,000 / +10,000 / +100,000, or type an amount and click **+ Cộng**.
-- **Cống hiến** (sect contribution): +100 / +1,000 or a custom amount.
+- **Cống hiến** (sect contribution): +100 / +1,000 or a custom amount. Adding it also adds **công tích** (sect merit),
+  which the sect checks for promotion, the way the game's own rewards do. **Công tích = cống hiến** raises công tích
+  to the cống hiến you hold (for merit added with older versions). Not in a sect yet? Joining one resets cống hiến to 0.
 - **Thọ nguyên** (lifespan): extra years of life (+100 / +500 or custom).
 - **Sửa số lỗi** (fix broken numbers): repairs empty, infinite or too-large values, for example from an old save.
 - Big numbers are shown short, for example **1.000 nghìn tỷ** (1,000 trillion).

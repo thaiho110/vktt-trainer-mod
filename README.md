@@ -11,8 +11,7 @@ và bộ giao diện (ui.kit) của game. Mỗi tính năng là một bảng ri�
 ## Lời cảm ơn
 
 Xin chân thành cảm ơn **Hải Quân** ([vuhaiquan2001](https://vuhaiquan2001.itch.io/myriad-fates-path-to-immortality)),
-tác giả của Vạn Kiếp Tu Tiên (*Myriad Fates: Path to Immortality*). Anh đã tự làm ra một thế giới tu tiên rất công phu,
-và còn mở hẳn API mod, có tài liệu và mod mẫu đầy đủ. Mod này chỉ có được nhờ những công cụ đó.
+tác giả của Vạn Kiếp Tu Tiên (*Myriad Fates: Path to Immortality*).
 
 - Chơi trên web: <https://van-kiep-tu-tien.vuhaiquan2k1.workers.dev/>
 - Wiki của game: <https://wiki-myriad-fate.vuhaiquan2k1.workers.dev>

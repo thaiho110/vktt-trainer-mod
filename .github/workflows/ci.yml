@@ -32,8 +32,20 @@ jobs:
       - run: npm ci
       - name: Syntax, imports, offline item rules, manifest
         run: npm run check
-      - name: Smoke test (fake game, every panel and button)
-        run: npm run smoke
+      - name: Unit tests + smoke test with coverage (lines 83%, branches 70%, functions 73%)
+        run: |
+          set -o pipefail
+          npm run coverage | tee coverage.txt
+      - name: Coverage summary
+        if: always() && matrix.node == 24
+        run: |
+          { echo '## Coverage'; echo '```'; sed -n '/start of coverage report/,/end of coverage report/p' coverage.txt | sed 's/^ℹ //' | grep -v 'coverage report'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.node == 24
+        with:
+          name: coverage-lcov
+          path: lcov.info
+          retention-days: 30
       - name: Generated items are up to date
         run: |
           npm run gen

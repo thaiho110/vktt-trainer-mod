@@ -81,7 +81,7 @@ Cần Node.js 22 trở lên. Hai lệnh kiểm tra với game thật cần thêm
 
 ```text
 npm install              # cài js-yaml cho các công cụ
-npm test                 # check + smoke
+npm test                 # check + kiểm thử đơn vị + smoke, có ngưỡng độ phủ mã
 npm run check            # cú pháp, đường import, luật vật phẩm, phiên bản khớp nhau
 npm run smoke            # chạy mod trong game giả lập: mở mọi bảng, bấm mọi nút
 npm run gen              # sinh lại content/items/than_khi.yaml và linh_bo.yaml

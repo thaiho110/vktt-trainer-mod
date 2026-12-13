@@ -3,3 +3,4 @@ tien_trainer.zip
 *.log
 .DS_Store
 Thumbs.db
+lcov.info

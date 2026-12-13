@@ -29,7 +29,12 @@ on the game's mod API v1. Plain ES modules, no runtime dependencies; Node is onl
 
 ## Commands
 
-- `npm test`: syntax/import/offline item checks + smoke test (fake game). Run before every commit.
+- `npm test`: syntax/import/offline item checks, then unit tests (`test/*.test.mjs`) and the smoke test (fake game)
+  under coverage. Run before every commit.
+- `npm run coverage`: that coverage run alone (Node's built-in coverage, `tools/` and `test/` excluded); fails under
+  lines 83 %, branches 70 %, functions 73 %. Writes `lcov.info` (git-ignored). `npm run unit` runs the unit tests
+  without coverage; `test/fake_env.mjs` installs a fake game behind `env.TT`.
+- New code comes with tests; raise the thresholds when coverage goes up, never lower them to make a change pass.
 - `npm run gen`: regenerate item YAML and the item count. CI fails if they are stale.
 - `npm run validate`, `npm run test:placement`: run the REAL game (live site, headless Chrome) — validator on
   our items, and placement on a real meridian grid. Need Chrome (`CHROME_PATH`) and network.

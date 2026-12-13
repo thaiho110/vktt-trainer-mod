@@ -19,6 +19,9 @@ Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools
 - Không còn chữ "null" thừa trong phần chỉnh chỉ số ngự linh với linh thú không phải thú cưng. (fadd7e8)
 - Đổi cảnh giới ngự linh thì danh sách tiểu cảnh giới cập nhật theo tên của cảnh giới đó. (6956502)
 - "Ngang chủ" luôn đưa ngự linh lên đúng cảnh giới chủ; giới hạn cảnh giới lấy từ bảng cảnh giới chung. (afa79f2)
+- Nhật ký thay đổi không còn ghi trùng mỗi thay đổi hai lần. (9147728)
+- Phiên bản vẫn tính theo tiêu đề PR; chỉ nhật ký thay đổi bỏ mục trùng của commit gộp. (b52de5f)
+- Cộng cống hiến giờ cộng cả công tích nên tông môn tính khi thăng cấp; thêm nút "Công tích = cống hiến". (673769c)
 
 ## 1.1.0 — 2026-12-12
 

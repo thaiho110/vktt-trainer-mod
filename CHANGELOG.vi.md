@@ -3,6 +3,26 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.2.0 — 2026-12-13
+
+### Tính năng mới
+
+- Thêm Cửa sổ riêng: mở mọi bảng Trainer trong một cửa sổ trình duyệt riêng, kê cạnh game. (26cda8d)
+- Open the trainer panels in a separate window (#26) (235ce4f)
+- Thêm bảng Chỉnh NPC: đổi cảnh giới, tư chất, linh căn, thể chất của từng NPC. (265d45f)
+- Ngự linh: chỉnh cảnh giới, tư chất, hệ, thiên phú, chiêu và gắn bó của từng con. (e8f45eb)
+- NPC editor panel (realm, talent, spirit root, constitution) (#28) (4d34b0b)
+- Edit a familiar's stats in the Ngự linh panel (#29) (0ea4782)
+
+### Sửa lỗi
+
+- Chỉnh NPC chỉ áp dụng cho gia đình, đạo lữ và bằng hữu. (7dc25ee)
+- Chỉnh NPC: báo rõ khi không đổi được; bỏ qua người không có linh căn. (c89b370)
+- Ngự linh: không đoán bậc thiên phú khi không đọc được từ game. (2b428bd)
+- Không còn chữ "null" thừa trong phần chỉnh chỉ số ngự linh với linh thú không phải thú cưng. (fadd7e8)
+- Đổi cảnh giới ngự linh thì danh sách tiểu cảnh giới cập nhật theo tên của cảnh giới đó. (6956502)
+- "Ngang chủ" luôn đưa ngự linh lên đúng cảnh giới chủ; giới hạn cảnh giới lấy từ bảng cảnh giới chung. (afa79f2)
+
 ## 1.1.0 — 2026-12-12
 
 ### Tính năng mới

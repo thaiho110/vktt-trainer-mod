@@ -11,7 +11,7 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 [Meridians](#meridians) · [Strange fire](#strange-fire) · [Add items](#add-items) · [Storage](#storage) ·
 [Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) ·
 [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) · [NPC lifespan](#npc-lifespan) ·
-[Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
+[NPC editor](#npc-editor) · [Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
@@ -297,6 +297,28 @@ only raises, never lowers. The panel is empty until you've met someone.
 
 Add lifespan to **Gia đình & đạo lữ** (family and partner) or **Tất cả NPC đã quen** (every NPC you know) so they
 don't die of old age. It does not prevent deaths from tribulations or failed breakthroughs.
+
+<br clear="right">
+
+<a id="npc-editor"></a>
+
+## 🧙 Chỉnh NPC — NPC editor
+
+<img src="images/p-npc-edit.png" align="right" width="260" alt="NPC editor panel">
+
+Edit the people close to you like your own character, within what the game stores for NPCs. Only **family, partner
+and friends** (bằng hữu, tri kỷ, kết nghĩa) can be edited, never strangers or enemies. NPCs have **no traits** (căn
+cốt, ngộ tính…) and no meridians of their own: their combat strength follows their realm.
+
+- Pick a group (**Gia đình & đạo lữ**, family and partner, or **Bằng hữu**, friends), then the person.
+- **Cảnh giới** (realm): pick the great and minor realm and press **Đặt cảnh giới**, or **Ngang ta** (same as
+  you). Their tu vi starts from 0 at the new realm; the game's Nhân mạch (relations) screen shows the new realm at once.
+- **Tư chất** (talent): thường, khá, thiên tài, thiên kiêu. Higher talent cultivates faster each year and breaks
+  through more easily.
+- **Linh căn** (spirit root) and **Thể chất** (constitution): picked as in the Spirit root / Constitution panels.
+  Children inherit their parents' spirit root and constitution.
+- **Cả nhóm: ngang ta + thiên kiêu** (whole group): everyone in the group gets thiên kiêu talent and your realm (anyone
+  already higher keeps theirs).
 
 <br clear="right">
 

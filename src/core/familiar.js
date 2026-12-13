@@ -116,7 +116,8 @@ export const skillName = (id) => { try { const d = env.TT.content.chieuDich.get(
 export const skillTierOf = (f, id) => (f.skillTiers && f.skillTiers[id]) || 1;
 export const passiveText = (x) => call(PASSIVE, 'passiveText', x) || x.id;
 export const passiveTierName = (x) => call(PASSIVE, 'passiveTierName', x) || String(x.tier);
-const maxPassiveTier = (id) => { const t = call(PASSIVE, 'maxTier', id); return Number.isFinite(t) ? t : 4; };
+// The game's top tier for a passive, or null when it can't be read (never guess: tiers differ by passive).
+const maxPassiveTier = (id) => { const t = call(PASSIVE, 'maxTier', id); return Number.isFinite(t) && t >= 0 ? t : null; };
 const isBadPassive = (id) => !!call(PASSIVE, 'isBadPassive', id);
 export const isPet = (f) => f.kind === 'linh_thu';
 
@@ -148,7 +149,10 @@ export function setFamiliarElement(n, id, he) {
 export function maxFamiliarPassives(n, id) {
   const f = findFamiliar(n, id);
   if (!f) return 'Không có con này.';
-  f.passives = (f.passives || []).filter((x) => !isBadPassive(x.id)).map((x) => ({ ...x, tier: maxPassiveTier(x.id) }));
+  const kept = (f.passives || []).filter((x) => !isBadPassive(x.id));
+  const tops = kept.map((x) => maxPassiveTier(x.id));
+  if (tops.some((t) => t === null)) return 'Không đọc được bậc thiên phú của game, chưa đổi gì.';
+  f.passives = kept.map((x, i) => ({ ...x, tier: tops[i] }));
   if (!f.passives.length) delete f.passives;
   return '';
 }

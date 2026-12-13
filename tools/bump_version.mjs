@@ -27,12 +27,14 @@ export function lastTag(below) {
 }
 
 // Commits in ref..until (all history up to `until` when ref is null): [{ hash, subject, body }], oldest first,
-// release and merge commits skipped.
+// release and merge commits skipped. PRs reach beta as merge commits titled "<PR title> (#N)": the commits they
+// bring in are listed already, so the merge itself would be a duplicate (with no Vi line). Squash merges are
+// ordinary commits and stay.
 export function commitsSince(ref, until = 'HEAD') {
   const SEP = '\u001e';
   const END = '\u001f';
   const range = ref ? [`${ref}..${until}`] : [until];
-  const raw = git('log', '--reverse', `--format=%H${SEP}%s${SEP}%b${END}`, ...range);
+  const raw = git('log', '--reverse', '--no-merges', `--format=%H${SEP}%s${SEP}%b${END}`, ...range);
   return raw.split(END).map((c) => c.trim()).filter(Boolean).map((c) => {
     const [hash, subject, body = ''] = c.split(SEP);
     return { hash, subject: subject.trim(), body: body.trim() };

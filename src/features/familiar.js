@@ -144,7 +144,7 @@ export default {
         ...(passives.length ? passives.map((x) => r.note('• [' + passiveTierName(x) + '] ' + passiveText(x))) : [r.note('Không có thiên phú.')]),
         r.section({ title: 'Chiêu thức' }),
         ...(skills.length ? skills.map((s) => r.note('• ' + skillName(s) + ' · bậc ' + skillTierOf(f, s) + '/' + MAX_SKILL_TIER)) : [r.note('Chưa có chiêu.')]),
-        isPet(f) ? r.row({ label: 'Gắn bó', value: String(f.bond ?? 0) + '/100' }) : null,
+        ...(isPet(f) ? [r.row({ label: 'Gắn bó', value: String(f.bond ?? 0) + '/100' })] : []),
         r.presets(
           r.button({ text: '✨ Thiên phú tối đa', onClick: () => runAction('nlThienPhu', { id: f.id }, done(name + ': thiên phú lên bậc cao nhất, bỏ thiên phú xấu.')) }),
           r.button({ text: '⚔ Chiêu tối đa', onClick: () => runAction('nlChieu', { id: f.id }, done(name + ': mọi chiêu lên bậc ' + MAX_SKILL_TIER + '.')) }),

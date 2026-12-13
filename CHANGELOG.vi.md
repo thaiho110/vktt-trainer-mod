@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.2.1 — 2026-12-13
+
+### Thay đổi khác
+
+- Refine acknowledgment section in README.md (c3ce382)
+
 ## 1.2.0 — 2026-12-13
 
 ### Tính năng mới

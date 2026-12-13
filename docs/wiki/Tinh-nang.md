@@ -48,7 +48,9 @@ màn hình thứ hai) là chơi game không bị bảng che nữa.
 <img src="images/p-resources.png" align="right" width="260" alt="Bảng Tài nguyên">
 
 - **Linh thạch**: +1.000 / +10.000 / +100.000, hoặc nhập số rồi **+ Cộng**.
-- **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn.
+- **Cống hiến** (tông môn): +100 / +1.000 hoặc tùy chọn. Cộng cống hiến cũng cộng **công tích**, thứ tông môn xét
+  khi thăng cấp, giống phần thưởng của game. **Công tích = cống hiến** nâng công tích lên bằng cống hiến đang có (cho
+  cống hiến đã cộng bằng bản cũ). Chưa vào tông thì khi vào tông game đặt cống hiến về 0.
 - **Thọ nguyên**: cộng thêm năm sống (+100 / +500 hoặc tùy chọn).
 - **Sửa số lỗi**: sửa các số đã hỏng (rỗng, vô cực, quá lớn), ví dụ từ save cũ.
 - Số lớn hiện dạng gọn, ví dụ **1.000 nghìn tỷ**.

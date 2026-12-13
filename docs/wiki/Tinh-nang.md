@@ -278,6 +278,14 @@ hạ. Chưa quen ai thì bảng trống: ra ngoài gặp NPC rồi quay lại.
   (Thánh huyết / Thông thần); cảnh giới không vượt chủ.
 - **Hoàn mỹ**: một con lên tư chất cao nhất, ngang cảnh giới của ngươi, lành thương.
 - **Nới rộng tối đa**: ngự linh đại chứa được nhiều nhất. **Chữa lành tất cả**: mọi con hết thương.
+- **Chỉnh chỉ số ngự linh**: chọn một con rồi đổi
+  - **cảnh giới** (theo tên phẩm/giai của game) hoặc **Ngang chủ**: cao hơn chủ thì tốn nhiều thần thức hơn khi mang ra
+    trận;
+  - **tư chất** và **hệ**;
+  - **Thiên phú tối đa**: bỏ thiên phú xấu, mọi thiên phú còn lại lên bậc cao nhất;
+  - **Chiêu tối đa**: mọi chiêu lên bậc 3;
+  - **Gắn bó tối đa** (chỉ linh thú): gắn bó 100.
+  Sức mạnh của ngự linh tính theo loại, tư chất và cảnh giới.
 - Kết khế, cho ăn, tiến hóa… vẫn làm ở màn hình Ngự linh của game.
 
 <br clear="right">

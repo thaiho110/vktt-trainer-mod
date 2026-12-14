@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.2.3 — 2026-12-14
+
+### Sửa lỗi
+
+- Thêm bảng Ma Đạo: ấn thu phục cho từng loại linh vật và đồ liễm tức +100 (#40). (934427a)
+
 ## 1.2.2 — 2026-12-14
 
 ### Sửa lỗi

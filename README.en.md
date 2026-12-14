@@ -83,7 +83,7 @@ Requires Node.js 22 or newer. The two real-game checks also need Google Chrome.
 
 ```text
 npm install              # js-yaml for the tools
-npm test                 # check + smoke
+npm test                 # check + unit tests + smoke, with coverage minimums
 npm run check            # syntax, imports, item rules, matching versions
 npm run smoke            # runs the mod in a fake game: opens every panel, clicks every button
 npm run gen              # regenerate content/items/than_khi.yaml and linh_bo.yaml

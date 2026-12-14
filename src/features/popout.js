@@ -2,12 +2,14 @@
 import { toast } from '../core/env.js';
 import { closePopout, onPopoutChange, openPopout, popoutOpen } from '../core/popout.js';
 import { panelMount } from '../ui/kit.js';
-import { FEATURES } from './index.js';
 
 export const POPOUT_ID = 'cua_so';
 
-// The panels the window can show: every feature except this one.
-const panels = () => FEATURES.filter((f) => f.id !== POPOUT_ID);
+// The panels the window can show: every feature except this one. index.js hands the list over, so this file
+// never imports index.js: the game cannot load a mod whose imports go round in a cycle.
+let features = [];
+export const setFeatureList = (list) => { features = list; };
+const panels = () => features.filter((f) => f.id !== POPOUT_ID);
 
 export default {
   id: POPOUT_ID,

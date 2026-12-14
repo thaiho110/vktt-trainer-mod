@@ -3,6 +3,16 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.2.2 — 2026-12-14
+
+### Sửa lỗi
+
+- Sửa lỗi mod không tải được trong game (vòng import giữa Cửa sổ riêng và danh sách bảng). (5402b95)
+
+### Thay đổi khác
+
+- Thêm kiểm thử đơn vị và đo độ phủ mã (tối thiểu 83% dòng, 70% nhánh, 73% hàm) vào npm test và CI. (c8a111d)
+
 ## 1.2.1 — 2026-12-13
 
 ### Thay đổi khác

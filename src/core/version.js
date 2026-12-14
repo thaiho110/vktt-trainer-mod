@@ -2,7 +2,7 @@
 //  TRAINER - VERSION (one place; tools/bump_version.mjs rewrites VERSION, tools/check.mjs checks it)
 // =========================================================================
 export const MOD_ID = 'tien_trainer'; // must match mod.yaml
-export const VERSION = '1.2.3';
+export const VERSION = '1.3.0';
 
 // Where released builds are published (branch "dist" of the public repo, written by publish.yml):
 //   latest.json      version, game version, size, sha256, release notes

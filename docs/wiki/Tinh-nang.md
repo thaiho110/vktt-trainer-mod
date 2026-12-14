@@ -191,6 +191,16 @@ Chỉnh **SL** (số lượng) rồi bấm **Thêm**.
 - **Càn Khôn Giới** (+60 ô), túi tốt nhất;
 - **Tụ Bảo Bồn** (+50 ô, mua rẻ / bán đắt) cho người hay buôn bán.
 
+Phần **Trang bị** cho xem món đang đeo ở từng ô (Trữ vật, Dị hỏa, Đan lô, Phù bút, Đỉnh, Trận bút, Phương tiện).
+Nút **⭐ Đồ tốt nhất cho mọi ô** lấy món tốt nhất của game cho các ô đang trống hoặc có món kém hơn, xếp hạng theo
+đúng cách game tự chọn đồ:
+
+- phương tiện chỉ lấy loại hợp cảnh giới, vì game không dùng phương tiện cảnh giới cao hơn;
+- dị hỏa đã luyện hóa được giữ nguyên; ô dị hỏa trống thì nhận lửa tốt nhất, đã luyện hóa (nâng bậc ở bảng
+  [Dị hỏa](#di-hoa));
+- món cũ ở lại trong túi;
+- bản mệnh cần nghi thức hiến tế nên không có ở đây.
+
 <br clear="right">
 
 <a id="than-khi"></a>

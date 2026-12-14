@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.3.0 — 2026-12-14
+
+### Tính năng mới
+
+- Thêm nút "Đồ tốt nhất cho mọi ô" ở bảng Túi chứa đồ: trang bị món tốt nhất cho Trữ vật, Dị hỏa, Đan lô, Phù bút, Đỉnh, Trận bút và Phương tiện. (6bc4ccc)
+
 ## 1.2.3 — 2026-12-14
 
 ### Sửa lỗi

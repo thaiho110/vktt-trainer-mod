@@ -34,6 +34,24 @@ for (const f of ['main.js', ...walk('src')]) {
     else if (!fs.existsSync(target)) fail(`${f}: import "${m[1]}" not found`);
   }
 }
+// No import cycles: a mod stored in the game without a base URL is loaded by inlining each import, which
+// cannot be done around a cycle; the game then leaves "./x.js" unresolved and the whole mod fails to load.
+{
+  const deps = new Map();
+  for (const f of ['main.js', ...walk('src')]) {
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    deps.set(f, [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"](\.{1,2}\/[^'"\n]+)['"]/g)]
+      .map((m) => path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1]))));
+  }
+  const done = new Set();
+  const visit = (f, stack) => {
+    if (stack.includes(f)) { fail(`import cycle: ${[...stack.slice(stack.indexOf(f)), f].join(' → ')}`); return; }
+    if (done.has(f)) return;
+    for (const d of deps.get(f) || []) visit(d, [...stack, f]);
+    done.add(f);
+  };
+  visit('main.js', []);
+}
 
 // ---- 2. content -----------------------------------------------------------------
 const ID = /^item\.tien_trainer_[a-z0-9_]+$/;

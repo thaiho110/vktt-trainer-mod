@@ -9,13 +9,13 @@ Mở nút **Mod** ở góc phải dưới rồi chọn một bảng. Hầu hết
 **Mục lục:** [Cửa sổ riêng](#cua-so-rieng) · [Tài nguyên](#tai-nguyen) · [Chỉ số & thân thể](#chi-so) · [Tu luyện](#tu-luyen) ·
 [Khởi đầu kiếp](#khoi-dau-kiep) · [Linh căn](#linh-can) · [Căn cốt](#can-cot) · [Ý cảnh](#y-canh) ·
 [Kinh mạch](#kinh-mach) · [Dị hỏa](#di-hoa) · [Thêm vật phẩm](#them-vat-pham) · [Túi chứa đồ](#tui-chua-do) ·
-[Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Hào cảm NPC](#hao-cam) ·
+[Thần khí](#than-khi) · [Linh bổ](#linh-bo) · [Pháp bảo Thủy/Băng](#phap-bao) · [Ma Đạo](#ma-dao) · [Hào cảm NPC](#hao-cam) ·
 [Cầu tự](#cau-tu) · [Ngự linh](#ngu-linh) · [Thọ nguyên NPC](#tho-nguyen-npc) · [Chỉnh NPC](#chinh-npc) · [Ảnh chụp nhân vật](#anh-chup) ·
 [Trò chơi nhỏ](#tro-choi) · [Cập nhật](#cap-nhat) · [Số lượng](#gioi-han)
 
 ## Quy tắc chung khi đặt mảnh lên kinh mạch
 
-Các bảng **Thần khí**, **Linh bổ** và **Pháp bảo Thủy/Băng** tự đặt mảnh vào lưới kinh mạch:
+Các bảng **Thần khí**, **Linh bổ**, **Pháp bảo Thủy/Băng** và **Ma Đạo** tự đặt mảnh vào lưới kinh mạch:
 
 - chỉ đặt vào chỗ **không sinh điểm nghịch**; nếu không còn chỗ hợp màu thì đặt bản **Vô sắc** (không bao giờ nghịch);
 - mảnh được **luyện hóa trọn** ngay và **bỏ qua yêu cầu cảnh giới**;
@@ -246,6 +246,18 @@ Pháp bảo hệ Thủy và Băng (chính đạo), cân bằng theo từng cản
 kinh mạch hoặc **Vào túi**.
 
 <br clear="right">
+
+<a id="ma-dao"></a>
+
+## 😈 Ma Đạo
+
+Đồ cho lối chơi ma tu, phẩm Nghịch Thiên, hệ Vô sắc. **Đặt** lên kinh mạch hoặc **Vào túi**.
+
+- **Ấn thu phục**: mỗi loại linh vật một ấn (yêu thú/linh thú, cổ trùng, khôi lỗi, thi khôi, âm hồn). Hạ gục địch
+  đúng loại bằng chiêu của ấn thì thu phục nó. Tỉ lệ thu do game tính theo độ khó của địch, không vật phẩm nào tăng
+  được; địch cảnh giới quá cao so với bậc Ngự Linh thì không thu được.
+- **Liễm tức**: một tâm pháp và một bảo vật, mỗi món +100 liễm tức. Liễm tức trừ thẳng vào ma khí tỏa ra, nên che
+  hết ma khí trước đất chính đạo và làm kẻ truy đuổi khó bám dấu.
 
 <a id="hao-cam"></a>
 

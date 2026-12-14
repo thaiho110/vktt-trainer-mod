@@ -55,20 +55,25 @@ export default {
         const id = n.trangBi && n.trangBi[s.o];
         return id ? ((getItemDef(id) || {}).ten || id) : '—';
       })),
+      ui.charRow('Bản mệnh', (n) => (n.natal && n.natal.item ? ((getItemDef(n.natal.item) || {}).ten || n.natal.item) : '—')),
       ui.button({
         text: '⭐ Đồ tốt nhất cho mọi ô',
         onClick: () => {
           const live = getLiveCharacter();
           const before = { ...((live && live.trangBi) || {}) };
+          const hadNatal = !!(live && live.natal);
           runAction('trangBiTotNhat', {}, (r) => {
             const now = (r.nv && r.nv.trangBi) || {};
             const changed = SLOTS.filter((s) => now[s.o] && now[s.o] !== before[s.o]).map((s) => s.ten + ': ' + ((getItemDef(now[s.o]) || {}).ten || now[s.o]));
+            const natal = r.nv && r.nv.natal;
+            if (!hadNatal && natal) changed.push('Bản mệnh: ' + ((getItemDef(natal.item) || {}).ten || natal.item));
             return changed.length ? '⭐ ' + changed.join(' · ') : 'Mọi ô đã có đồ tốt nhất.';
           });
         },
       }),
       ui.note('Xếp hạng theo cách game tự chọn đồ. Phương tiện chỉ lấy loại hợp cảnh giới (cao hơn thì game không dùng). '
-        + 'Dị hỏa đã luyện hóa được giữ nguyên. Đồ cũ ở lại trong túi. Bản mệnh cần nghi thức hiến tế nên không có ở đây.'),
+        + 'Dị hỏa đã luyện hóa và bản mệnh đang có được giữ nguyên. Đồ cũ ở lại trong túi. '
+        + 'Chưa có bản mệnh (từ Trúc Cơ) thì nhận món tốt nhất mà tế luyện chấp nhận ở cảnh giới hiện tại, như tế luyện thành công nhưng không tốn linh thạch, thọ nguyên.'),
     );
   }),
 };

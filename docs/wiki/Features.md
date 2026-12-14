@@ -204,7 +204,9 @@ empty or holds something worse, ranked the way the game picks gear itself:
 - a refined strange fire is kept; an empty fire slot gets the best fire, already refined (raise its tier in the
   [Strange fire](#strange-fire) panel);
 - the replaced item stays in the bag;
-- the natal treasure (bản mệnh) needs the game's ritual, so it is not included.
+- **natal treasure (bản mệnh)**: if you have none yet (from Trúc Cơ), you get the best item the refining ritual accepts at
+  your realm (highest grade, then highest value), as if the ritual succeeded but with no spirit stone or lifespan cost;
+  an existing one is kept.
 
 <br clear="right">
 

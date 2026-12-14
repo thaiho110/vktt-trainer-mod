@@ -26,7 +26,7 @@ import npcEdit from './npc_edit.js';
 import snapshot from './snapshot.js';
 import minigames from './minigames.js';
 import update from './update.js';
-import popout from './popout.js';
+import popout, { setFeatureList } from './popout.js';
 
 export const FEATURES = Object.freeze([
   popout,
@@ -53,3 +53,4 @@ export const FEATURES = Object.freeze([
   minigames,
   update,
 ]);
+setFeatureList(FEATURES);

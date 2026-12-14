@@ -9,13 +9,13 @@ Open the **Mod** button in the bottom-right corner and pick a panel. Most panels
 **Contents:** [Separate window](#separate-window) · [Resources](#resources) · [Stats & body](#stats) · [Cultivation](#cultivation) ·
 [New life](#new-life) · [Spirit root](#spirit-root) · [Constitution](#constitution) · [Intent](#intent) ·
 [Meridians](#meridians) · [Strange fire](#strange-fire) · [Add items](#add-items) · [Storage](#storage) ·
-[Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) ·
+[Divine artifacts](#divine-artifacts) · [Spirit tonics](#tonics) · [Water/Ice treasures](#water-ice) · [Demonic path](#ma-dao) ·
 [NPC affinity](#affinity) · [Offspring](#offspring) · [Familiars](#familiars) · [NPC lifespan](#npc-lifespan) ·
 [NPC editor](#npc-editor) · [Character snapshot](#snapshot) · [Mini-games](#mini-games) · [Updates](#updates) · [Amounts](#limits)
 
 ## How pieces are placed on the meridian grid
 
-The **Thần khí**, **Linh bổ** and **Pháp bảo Thủy/Băng** panels place pieces on your meridian grid for you:
+The **Thần khí**, **Linh bổ**, **Pháp bảo Thủy/Băng** and **Ma Đạo** panels place pieces on your meridian grid for you:
 
 - only where they **add no backlash (nghịch)**; if no cell of the right colour is left, the **Vô sắc** (colourless)
   version is placed, which never causes backlash;
@@ -253,6 +253,19 @@ Water and Ice treasures (righteous path), balanced for each realm, listed from t
 one on the grid, **Vào túi** puts it in the bag.
 
 <br clear="right">
+
+<a id="ma-dao"></a>
+
+## 😈 Ma Đạo — Demonic path
+
+Gear for a demonic cultivator, Nghịch Thiên grade, colourless (Vô sắc). **Đặt** places one on the grid, **Vào túi** puts
+it in the bag.
+
+- **Capture seals**: one per familiar kind (beasts/spirit beasts, gu insects, puppets, corpses, ghosts). Knock out an
+  enemy of that kind with the seal's move and you capture it. The capture chance is the game's own (it depends on the
+  enemy's difficulty) and no item can raise it; enemies too far above your Ngự Linh rank can't be captured.
+- **Concealment (liễm tức)**: a heart technique and a treasure, +100 liễm tức each. Liễm tức is subtracted straight
+  from the demonic aura you give off, so it hides all of it in righteous lands and makes pursuers lose your trail.
 
 <a id="affinity"></a>
 

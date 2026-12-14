@@ -1,0 +1,133 @@
+# Ma Đạo của Trainer (issue #40): ấn thu phục thần phẩm cho từng loại linh vật, và đồ liễm tức che ma khí.
+# Viết tay (không do tools/gen_god_items.mjs sinh). Phẩm 8 + di_bao, hệ vô sắc (không gây nghịch).
+# Thu phục: chiêu có `bat: true` hạ gục địch cùng loại `ngu_linh.loai` thì thu nó. Tỉ lệ thu do game tính
+# (độ khó của địch, tinh anh, cảnh giới), không vật phẩm nào tăng được — các ấn này chỉ đánh mạnh và rẻ.
+# Liễm tức: ma khí = 100 × tỉ phần ô tà − liễm tức, nên an_tuc 100 che hết ma khí, và từ ngưỡng của game
+# trở lên thì không lên Thiên Kiêu Bảng.
+
+- id: item.tien_trainer_ma_ngu_thu_an
+  ten: "Vạn Thú Quy Tâm Ấn"
+  loai: cong_phap
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [ngu_linh, di_bao]
+  hinh: ["X"]
+  ngu_linh: { loai: thu }
+  mo_ta: "Ấn ngự thú của ma tu: một ấn đánh xuống, yêu thú lẫn linh thú gục ngã đều cúi đầu nhận chủ."
+  goi_y: "Ấn thu phục do Trainer rèn — hạ gục yêu thú, linh thú bằng chiêu này để thu phục."
+  chieu:
+    dang: cong
+    ten: "Vạn Thú Quy Tâm"
+    phi: 0
+    hoi: 0
+    uy: 3
+    bat: true
+
+- id: item.tien_trainer_ma_thu_co_an
+  ten: "Vạn Cổ Phệ Tâm Ấn"
+  loai: cong_phap
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [ngu_linh, di_bao]
+  hinh: ["X"]
+  ngu_linh: { loai: trung }
+  mo_ta: "Ấn luyện cổ của ma tu: cổ trùng trúng ấn mà gục thì chui vào ống cổ của người kết ấn."
+  goi_y: "Ấn thu phục do Trainer rèn — hạ gục cổ trùng bằng chiêu này để thu phục."
+  chieu:
+    dang: cong
+    ten: "Vạn Cổ Phệ Tâm"
+    phi: 0
+    hoi: 0
+    uy: 3
+    bat: true
+
+- id: item.tien_trainer_ma_nhiep_hach_an
+  ten: "Thiên Cơ Nhiếp Hạch Ấn"
+  loai: cong_phap
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [ngu_linh, di_bao]
+  hinh: ["X"]
+  ngu_linh: { loai: khoi_loi }
+  mo_ta: "Ấn nhiếp hạch của ma tu: khôi lỗi gãy đổ dưới ấn thì lõi hạch đổi chủ."
+  goi_y: "Ấn thu phục do Trainer rèn — hạ gục khôi lỗi bằng chiêu này để thu phục."
+  chieu:
+    dang: cong
+    ten: "Thiên Cơ Nhiếp Hạch"
+    phi: 0
+    hoi: 0
+    uy: 3
+    bat: true
+
+- id: item.tien_trainer_ma_luyen_thi_an
+  ten: "Cửu U Luyện Thi Ấn"
+  loai: cong_phap
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [ngu_linh, di_bao]
+  hinh: ["X"]
+  ngu_linh: { loai: thi }
+  mo_ta: "Ấn luyện thi của ma tu: thi khôi ngã xuống dưới ấn thì đứng dậy theo người kết ấn."
+  goi_y: "Ấn thu phục do Trainer rèn — hạ gục thi khôi bằng chiêu này để thu phục."
+  chieu:
+    dang: cong
+    ten: "Cửu U Luyện Thi"
+    phi: 0
+    hoi: 0
+    uy: 3
+    bat: true
+
+- id: item.tien_trainer_ma_nhiep_hon_an
+  ten: "U Minh Nhiếp Hồn Ấn"
+  loai: cong_phap
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [ngu_linh, quy, di_bao]
+  hinh: ["X"]
+  ngu_linh: { loai: hon }
+  mo_ta: "Ấn nhiếp hồn của ma tu: âm hồn tan dưới ấn thì bị thu vào hồn phiên."
+  goi_y: "Ấn thu phục do Trainer rèn — hạ gục âm hồn bằng chiêu này để thu phục."
+  chieu:
+    dang: cong
+    ten: "U Minh Nhiếp Hồn"
+    phi: 0
+    hoi: 0
+    uy: 3
+    bat: true
+
+- id: item.tien_trainer_ma_liem_tuc_kinh
+  ten: "Vô Tướng Liễm Tức Kinh"
+  loai: cong_phap
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [liem_tuc, di_bao]
+  hinh: ["X"]
+  linh_luc: 1
+  bi_dong: { an_tuc: 100 }
+  mo_ta: "Tâm pháp ma tu dùng để ẩn mình giữa đất chính đạo: khí tức thu về một điểm, ma khí không lộ ra ngoài."
+  goi_y: "Tâm pháp liễm tức do Trainer rèn — +100 liễm tức, che hết ma khí."
+
+- id: item.tien_trainer_ma_liem_tuc_boi
+  ten: "Vô Tướng Liễm Tức Bội"
+  loai: phap_khi
+  pham_cap: 8
+  canh_gioi: 0
+  he: [vo_sac]
+  gia: 3000
+  tag: [liem_tuc, di_bao]
+  hinh: ["X"]
+  bi_dong: { an_tuc: 100 }
+  mo_ta: "Ngọc bội đen không hoa văn; đeo vào thì khí tức chìm hẳn, kẻ truy đuổi khó bám dấu."
+  goi_y: "Bảo vật liễm tức do Trainer rèn — +100 liễm tức, che hết ma khí."

@@ -18,6 +18,7 @@ import storage from './storage.js';
 import godItems from './god_items.js';
 import buffItems from './buff_items.js';
 import waterItems from './water_items.js';
+import maDao from './ma_dao.js';
 import affinity from './affinity.js';
 import offspring from './offspring.js';
 import familiar from './familiar.js';
@@ -44,6 +45,7 @@ export const FEATURES = Object.freeze([
   godItems,
   buffItems,
   waterItems,
+  maDao,
   affinity,
   offspring,
   familiar,

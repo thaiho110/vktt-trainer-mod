@@ -196,6 +196,16 @@ Equip a storage pouch at once:
 - **Càn Khôn Giới** (+60 slots), the best one;
 - **Tụ Bảo Bồn** (+50 slots, buy cheaper / sell higher) for traders.
 
+The **Trang bị** part shows what is equipped in each slot (storage, strange fire, pill furnace, talisman brush,
+forge cauldron, formation brush, vehicle). **⭐ Đồ tốt nhất cho mọi ô** puts the game's best item in every slot that is
+empty or holds something worse, ranked the way the game picks gear itself:
+
+- vehicles are limited to your realm, since the game ignores a vehicle of a higher realm;
+- a refined strange fire is kept; an empty fire slot gets the best fire, already refined (raise its tier in the
+  [Strange fire](#strange-fire) panel);
+- the replaced item stays in the bag;
+- the natal treasure (bản mệnh) needs the game's ritual, so it is not included.
+
 <br clear="right">
 
 <a id="divine-artifacts"></a>

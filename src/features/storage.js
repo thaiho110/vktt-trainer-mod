@@ -1,6 +1,7 @@
-// 🎒 Túi chứa đồ: equip a storage item in the tru_vat slot at any realm.
-import { getBag, getCharacter, getCharacterStorage, getItemDef, setNum } from '../core/helper.js';
+// 🎒 Túi chứa đồ: equip a storage item in the tru_vat slot at any realm, or the best item in every slot.
+import { getBag, getCharacter, getCharacterStorage, getItemDef, getLiveCharacter, setNum } from '../core/helper.js';
 import { runAction } from '../core/actions.js';
+import { SLOTS, equipBest } from '../core/equip.js';
 import { panelMount } from '../ui/kit.js';
 
 const BAGS = [
@@ -30,6 +31,13 @@ export default {
       }
       return 'Trainer · Đeo ' + ((def && def.ten) || id);
     },
+    trangBiTotNhat(actEnv) {
+      const n = getCharacter(actEnv);
+      if (!n) return undefined;
+      const changed = equipBest(n, actEnv.content);
+      const name = (id) => (getItemDef(id, actEnv.content) || {}).ten || id;
+      return changed.length ? 'Trainer · Trang bị: ' + changed.map((c) => name(c.id)).join(', ') : undefined;
+    },
   },
   mount: panelMount((el, ui) => {
     el.append(
@@ -42,6 +50,25 @@ export default {
         ui.itemIcon({ id: b.id }),
         ui.button({ text: b.text, onClick: () => runAction('deoTui', { id: b.id }, (r) => '🎒 Đã đeo ' + b.name + ' · sức chứa ' + capacityText(r.nv)) }),
       )),
+      ui.section({ title: 'Trang bị' }),
+      ...SLOTS.map((s) => ui.charRow(s.ten, (n) => {
+        const id = n.trangBi && n.trangBi[s.o];
+        return id ? ((getItemDef(id) || {}).ten || id) : '—';
+      })),
+      ui.button({
+        text: '⭐ Đồ tốt nhất cho mọi ô',
+        onClick: () => {
+          const live = getLiveCharacter();
+          const before = { ...((live && live.trangBi) || {}) };
+          runAction('trangBiTotNhat', {}, (r) => {
+            const now = (r.nv && r.nv.trangBi) || {};
+            const changed = SLOTS.filter((s) => now[s.o] && now[s.o] !== before[s.o]).map((s) => s.ten + ': ' + ((getItemDef(now[s.o]) || {}).ten || now[s.o]));
+            return changed.length ? '⭐ ' + changed.join(' · ') : 'Mọi ô đã có đồ tốt nhất.';
+          });
+        },
+      }),
+      ui.note('Xếp hạng theo cách game tự chọn đồ. Phương tiện chỉ lấy loại hợp cảnh giới (cao hơn thì game không dùng). '
+        + 'Dị hỏa đã luyện hóa được giữ nguyên. Đồ cũ ở lại trong túi. Bản mệnh cần nghi thức hiến tế nên không có ở đây.'),
     );
   }),
 };

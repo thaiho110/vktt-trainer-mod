@@ -199,7 +199,8 @@ Nút **⭐ Đồ tốt nhất cho mọi ô** lấy món tốt nhất của game 
 - dị hỏa đã luyện hóa được giữ nguyên; ô dị hỏa trống thì nhận lửa tốt nhất, đã luyện hóa (nâng bậc ở bảng
   [Dị hỏa](#di-hoa));
 - món cũ ở lại trong túi;
-- bản mệnh cần nghi thức hiến tế nên không có ở đây.
+- **bản mệnh**: nếu chưa có (từ Trúc Cơ) thì nhận món tốt nhất mà tế luyện chấp nhận ở cảnh giới hiện tại (phẩm cao nhất,
+  rồi giá trị cao nhất), như tế luyện thành công nhưng không tốn linh thạch, thọ nguyên; bản mệnh đang có được giữ nguyên.
 
 <br clear="right">
 

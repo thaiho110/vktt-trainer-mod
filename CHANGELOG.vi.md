@@ -3,6 +3,14 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.4.0 — 2026-12-17
+
+### Tính năng mới
+
+- Nút "Đồ tốt nhất cho mọi ô" giờ cũng cho bản mệnh tốt nhất (khi chưa có, từ Trúc Cơ), như tế luyện thành công. (d888d6a)
+- Đồ liễm tức của bảng Ma Đạo che 100% ma khí, dù tâm ma cao tới đâu. (74aa630)
+- Bảng Tu luyện đặt được cảnh giới và tu vi của bản thân; Chỉnh NPC có thanh kéo tu vi và chỉnh được đệ tử, đối thủ, kẻ thù, người quen. (c73ae71)
+
 ## 1.3.0 — 2026-12-14
 
 ### Tính năng mới

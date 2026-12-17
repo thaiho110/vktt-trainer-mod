@@ -1,10 +1,12 @@
 // 😈 Ma Đạo (issue #40): items from content/items/ma_dao.yaml — capture seals per familiar kind and liễm tức gear.
+import { patchDemonAura } from '../core/conceal.js';
 import { CAPTURE_KINDS, MA_PREFIX, grantAndPlace, grantToBag, groupMaItems, loadItems } from '../core/items.js';
 import { panelMount } from '../ui/kit.js';
 
 export default {
   id: 'ma_dao',
   title: '😈 Ma Đạo',
+  boot: (tt, mod) => patchDemonAura(tt, mod),
   // Placing uses the 'placeItem' action registered by the Thần khí feature.
   mount: panelMount((el, ui) => {
     const row = (it, label) => ui.listRow(
@@ -24,8 +26,9 @@ export default {
         + 'địch cảnh giới quá cao so với bậc Ngự Linh của bạn thì không thu được.'),
       ...capture.map((it) => row(it, CAPTURE_KINDS[it.ngu_linh.loai] || it.ngu_linh.loai)),
       ui.section({ title: 'Liễm tức' }),
-      ui.note('Liễm tức trừ thẳng vào ma khí tỏa ra (tối đa 100): giấu ma khí trước chính đạo, khó bị truy đuổi.'),
-      ...conceal.map((it) => row(it, '+' + it.bi_dong.an_tuc + ' liễm tức')),
+      ui.note('Đặt một món lên kinh mạch (đang thông) là che 100% ma khí, dù tâm ma cao tới đâu: đất chính đạo không soi ra, kẻ truy đuổi khó bám dấu. '
+        + 'Mỗi món còn cộng 100 liễm tức.'),
+      ...conceal.map((it) => row(it, 'che 100% ma khí')),
     );
   }),
 };

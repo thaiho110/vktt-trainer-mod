@@ -77,6 +77,10 @@ màn hình thứ hai) là chơi game không bị bảng che nữa.
 
 - **Hệ số tu luyện**: nhân thẳng tốc độ tu luyện khi ngồi thiền / bế quan (×2, ×5, ×10, ×50 hoặc tự nhập, tới
   ×1 tỷ). Lưu vào save; **↺ Về ×1** để trả về bình thường.
+- **Đặt cảnh giới & tu vi**: chọn đại cảnh giới, tiểu cảnh giới rồi kéo thanh tu vi (0–100 %), tăng hay giảm đều được.
+  Nâng thì đi qua từng bước đột phá thành công của game (kinh mạch, thọ nguyên, chỉ số) với phẩm Hoàn Mỹ, không cần
+  điều kiện, không thất bại. Hạ thì mất phẩm đột phá và vùng kinh mạch của cảnh giới đã bỏ (mảnh đặt ở đó về túi); không
+  hạ được nếu tuổi đã vượt thọ nguyên của cảnh giới thấp hơn.
 - **Nhảy thẳng tu vi**: cộng ngay lượng tu vi bằng X năm ngồi thiền tự nhiên (không giới hạn số năm). Game tự
   lên tiểu cảnh giới; **đột phá đại cảnh giới vẫn phải tự làm**, tu vi dư dồn vào bình cảnh.
 
@@ -199,7 +203,8 @@ Nút **⭐ Đồ tốt nhất cho mọi ô** lấy món tốt nhất của game 
 - dị hỏa đã luyện hóa được giữ nguyên; ô dị hỏa trống thì nhận lửa tốt nhất, đã luyện hóa (nâng bậc ở bảng
   [Dị hỏa](#di-hoa));
 - món cũ ở lại trong túi;
-- bản mệnh cần nghi thức hiến tế nên không có ở đây.
+- **bản mệnh**: nếu chưa có (từ Trúc Cơ) thì nhận món tốt nhất mà tế luyện chấp nhận ở cảnh giới hiện tại (phẩm cao nhất,
+  rồi giá trị cao nhất), như tế luyện thành công nhưng không tốn linh thạch, thọ nguyên; bản mệnh đang có được giữ nguyên.
 
 <br clear="right">
 
@@ -266,8 +271,8 @@ kinh mạch hoặc **Vào túi**.
 - **Ấn thu phục**: mỗi loại linh vật một ấn (yêu thú/linh thú, cổ trùng, khôi lỗi, thi khôi, âm hồn). Hạ gục địch
   đúng loại bằng chiêu của ấn thì thu phục nó. Tỉ lệ thu do game tính theo độ khó của địch, không vật phẩm nào tăng
   được; địch cảnh giới quá cao so với bậc Ngự Linh thì không thu được.
-- **Liễm tức**: một tâm pháp và một bảo vật, mỗi món +100 liễm tức. Liễm tức trừ thẳng vào ma khí tỏa ra, nên che
-  hết ma khí trước đất chính đạo và làm kẻ truy đuổi khó bám dấu.
+- **Liễm tức**: một tâm pháp và một bảo vật. Chỉ cần **một** món đặt trên kinh mạch (đang thông) là che **100 %** ma khí
+  trước đất chính đạo, dù tâm ma cao tới đâu. Mỗi món còn +100 liễm tức, làm kẻ truy đuổi khó bám dấu.
 
 <a id="hao-cam"></a>
 
@@ -331,18 +336,21 @@ do độ kiếp hay đột phá thất bại.
 
 <img src="images/p-npc-edit.png" align="right" width="260" alt="Bảng Chỉnh NPC">
 
-Chỉnh người thân và bạn bè như nhân vật chính, trong giới hạn những gì game lưu cho NPC. Chỉ chỉnh được **gia đình,
-đạo lữ và bằng hữu** (bằng hữu, tri kỷ, kết nghĩa), không chỉnh người lạ hay kẻ thù. NPC **không có chỉ số** (căn cốt,
+Chỉnh mọi người đã gặp như nhân vật chính, trong giới hạn những gì game lưu cho NPC. Người chưa gặp thì không chỉnh
+được. NPC **không có chỉ số** (căn cốt,
 ngộ tính…) hay kinh mạch riêng: sức chiến đấu của họ đi theo cảnh giới.
 
-- Chọn nhóm (**Gia đình & đạo lữ** hoặc **Bằng hữu**) rồi chọn người.
-- **Cảnh giới**: chọn đại cảnh giới và tiểu cảnh giới rồi **Đặt cảnh giới**, hoặc **Ngang ta**. Tu vi về 0 ở cảnh
-  giới mới; bảng Nhân mạch của game hiện ngay cảnh giới mới.
+- Chọn nhóm (**Gia đình & đạo lữ**, **Bằng hữu**, **Đệ tử**, **Đối thủ**, **Kẻ thù**, **Người quen khác**) rồi chọn
+  người (gõ tên để lọc).
+- **Cảnh giới & tu vi**: chọn đại cảnh giới, tiểu cảnh giới, kéo thanh tu vi (0–100 %) rồi **Đặt cảnh giới & tu vi**,
+  tăng hay giảm đều được. **Ngang ta** đặt bằng cảnh giới của ngươi, tu vi 0. Thanh đầy 100 % thì sang năm người đó tự lên
+  tiểu cảnh giới; ở Đại Viên Mãn thì tự đột phá, có thể thất bại hoặc chết. Hạ đại cảnh giới thì thọ nguyên cũng giảm,
+  người đã quá tuổi sẽ chết già. Bảng Nhân mạch của game hiện ngay cảnh giới mới.
 - **Tư chất**: thường, khá, thiên tài, thiên kiêu. Tư chất cao thì tu luyện mỗi năm nhanh hơn và dễ đột phá hơn.
 - **Linh căn** và **Thể chất**: chọn như ở bảng Linh căn / Căn cốt. Con cháu thừa hưởng linh căn và thể chất của
   cha mẹ.
 - **Cả nhóm: ngang ta + thiên kiêu**: mọi người trong nhóm lên tư chất thiên kiêu và cảnh giới bằng ngươi (ai đã
-  cao hơn thì giữ nguyên).
+  cao hơn thì giữ nguyên). Không có nút này cho đối thủ và kẻ thù.
 
 <br clear="right">
 

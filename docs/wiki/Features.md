@@ -79,6 +79,10 @@ it beside the game (or on a second screen) and the panels no longer cover the ga
 
 - **Hệ số tu luyện** (multiplier): multiplies your cultivation speed while meditating or in closed-door training
   (×2, ×5, ×10, ×50 or custom, up to ×1 billion). Saved with the run; **↺ Về ×1** resets it.
+- **Đặt cảnh giới & tu vi** (set realm): pick the great and minor realm and drag the tu vi bar (0–100 %), up or down.
+  Going up runs the game's own successful breakthroughs one by one (meridians, lifespan, traits) at perfect grade (Hoàn
+  Mỹ), with no requirements and no failure. Going down loses the breakthrough grades and meridian regions of the realms
+  given up (pieces there return to the bag); it is refused when you are older than the lower realm's lifespan.
 - **Nhảy thẳng tu vi** (jump): adds the cultivation of X years of natural meditation at once (any number of
   years). The game raises minor realms by itself; **major breakthroughs are still up to you**, and the surplus waits
   at the bottleneck.
@@ -204,7 +208,9 @@ empty or holds something worse, ranked the way the game picks gear itself:
 - a refined strange fire is kept; an empty fire slot gets the best fire, already refined (raise its tier in the
   [Strange fire](#strange-fire) panel);
 - the replaced item stays in the bag;
-- the natal treasure (bản mệnh) needs the game's ritual, so it is not included.
+- **natal treasure (bản mệnh)**: if you have none yet (from Trúc Cơ), you get the best item the refining ritual accepts at
+  your realm (highest grade, then highest value), as if the ritual succeeded but with no spirit stone or lifespan cost;
+  an existing one is kept.
 
 <br clear="right">
 
@@ -274,8 +280,9 @@ it in the bag.
 - **Capture seals**: one per familiar kind (beasts/spirit beasts, gu insects, puppets, corpses, ghosts). Knock out an
   enemy of that kind with the seal's move and you capture it. The capture chance is the game's own (it depends on the
   enemy's difficulty) and no item can raise it; enemies too far above your Ngự Linh rank can't be captured.
-- **Concealment (liễm tức)**: a heart technique and a treasure, +100 liễm tức each. Liễm tức is subtracted straight
-  from the demonic aura you give off, so it hides all of it in righteous lands and makes pursuers lose your trail.
+- **Concealment (liễm tức)**: a heart technique and a treasure. **One** of them working on the grid hides **100 %** of your
+  demonic aura in righteous lands, however high your heart demon is. Each also gives +100 liễm tức, which makes pursuers
+  lose your trail.
 
 <a id="affinity"></a>
 
@@ -339,19 +346,23 @@ don't die of old age. It does not prevent deaths from tribulations or failed bre
 
 <img src="images/p-npc-edit.png" align="right" width="260" alt="NPC editor panel">
 
-Edit the people close to you like your own character, within what the game stores for NPCs. Only **family, partner
-and friends** (bằng hữu, tri kỷ, kết nghĩa) can be edited, never strangers or enemies. NPCs have **no traits** (căn
+Edit everyone you have met like your own character, within what the game stores for NPCs. People you have not met
+can't be edited. NPCs have **no traits** (căn
 cốt, ngộ tính…) and no meridians of their own: their combat strength follows their realm.
 
-- Pick a group (**Gia đình & đạo lữ**, family and partner, or **Bằng hữu**, friends), then the person.
-- **Cảnh giới** (realm): pick the great and minor realm and press **Đặt cảnh giới**, or **Ngang ta** (same as
-  you). Their tu vi starts from 0 at the new realm; the game's Nhân mạch (relations) screen shows the new realm at once.
+- Pick a group (**Gia đình & đạo lữ**, family and partner; **Bằng hữu**, friends; **Đệ tử**, disciples; **Đối thủ**,
+  rivals; **Kẻ thù**, enemies; **Người quen khác**, other acquaintances), then the person (type to filter).
+- **Cảnh giới & tu vi** (realm and cultivation): pick the great and minor realm, drag the tu vi bar (0–100 %) and press
+  **Đặt cảnh giới & tu vi**, up or down. **Ngang ta** sets your realm with an empty bar. With a full bar the NPC advances a
+  minor realm the next year; at the peak (Đại Viên Mãn) they try to break through, which can fail or kill them. A lower
+  great realm also means a shorter lifespan: someone already too old dies of old age. The game's Nhân mạch (relations)
+  screen shows the new realm at once.
 - **Tư chất** (talent): thường, khá, thiên tài, thiên kiêu. Higher talent cultivates faster each year and breaks
   through more easily.
 - **Linh căn** (spirit root) and **Thể chất** (constitution): picked as in the Spirit root / Constitution panels.
   Children inherit their parents' spirit root and constitution.
 - **Cả nhóm: ngang ta + thiên kiêu** (whole group): everyone in the group gets thiên kiêu talent and your realm (anyone
-  already higher keeps theirs).
+  already higher keeps theirs). Not offered for rivals and enemies.
 
 <br clear="right">
 

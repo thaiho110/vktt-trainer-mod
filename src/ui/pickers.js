@@ -6,6 +6,8 @@ import {
   SPIRIT_ROOT_IDS, allowedElements, getElementCountRange, getElementLabel, getSpiritRootDef, getSpiritRootLabel,
 } from '../core/spirit_root.js';
 import { describeTraits, listConstitutions } from '../core/constitution.js';
+import { GREAT_LABELS, MINOR_LABELS, clampRealm, tuViAt, tuViNeed } from '../core/realm.js';
+import { formatNumber } from '../core/helper.js';
 
 const rangeText = ([min, max]) => (min === max ? String(min) : min + '–' + max);
 
@@ -72,6 +74,25 @@ export function constitutionPicker(ui, state) {
       value: state.theChat,
       onChange: (v) => { state.theChat = v; show(); },
     }),
+    info,
+  );
+}
+
+// Great + minor realm selects and a draggable tu vi bar. state: { great, minor, percent }.
+export function realmPicker(ui, state) {
+  const info = ui.note('');
+  const show = () => {
+    const r = clampRealm(state.great, state.minor);
+    info.textContent = `Tu vi ${formatNumber(tuViAt(r.great, r.minor, state.percent))} / ${formatNumber(tuViNeed(r.great, r.minor))} (${state.percent}%)`;
+  };
+  show();
+  const select = (labels, key) => ui.select({
+    options: labels.map((label, value) => ({ value, label })), value: state[key],
+    onChange: (v) => { state[key] = Number(v); show(); },
+  });
+  return ui.div('',
+    ui.line(select(GREAT_LABELS, 'great'), select(MINOR_LABELS, 'minor')),
+    Object.assign(ui.div('', ui.slider({ value: state.percent, min: 0, max: 100, step: 1, onChange: (v) => { state.percent = Number(v); show(); } })), { className: 'tt-slider' }),
     info,
   );
 }

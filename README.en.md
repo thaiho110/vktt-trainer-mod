@@ -29,7 +29,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | 🪟 Separate window (Cửa sổ riêng) | Every panel in its own browser window, beside the game instead of on top of it |
 | 💎 Resources (Tài nguyên) | Spirit stones, contribution, lifespan (no limits; big numbers shortened) |
 | 📊 Stats & body (Chỉ số & thân thể) | Raise traits, heal injuries, reset pill counters |
-| ⚡ Cultivation (Tu luyện) | Cultivation multiplier, jump years of cultivation |
+| ⚡ Cultivation (Tu luyện) | Cultivation multiplier, set your realm and tu vi, jump years of cultivation |
 | ✨ New life (Khởi đầu kiếp) | Choose spirit root and constitution; asked again at every new life |
 | 🌱 Spirit root (Linh căn) | Change spirit root, optionally recolour the whole meridian grid |
 | 🦴 Constitution (Căn cốt) | Change constitution (thể chất) |
@@ -42,7 +42,7 @@ If you enjoy the game, please support the developer on itch.io or through the Su
 | 🧪 Spirit tonics (Linh bổ) | One-cell heart techniques, 14 kinds × every element, each buffs one stat |
 | 🌊 Water/Ice treasures (Pháp bảo Thủy/Băng) | Water and ice treasures balanced for their realm |
 | 💞 NPC affinity · 💒 Offspring · ⏳ NPC lifespan | NPC helpers |
-| 🧙 NPC editor (Chỉnh NPC) | Set the realm, talent, spirit root and constitution of family and friends; raise a whole group to your realm |
+| 🧙 NPC editor (Chỉnh NPC) | Set the realm, tu vi, talent, spirit root and constitution of everyone you have met (family, friends, disciples, rivals, enemies…); raise a whole group to your realm |
 | 🐾 Familiars (Ngự linh) | Take any familiar (top aptitude), perfect one, heal all, widen the pouch; edit realm, aptitude, element, passives, skills, bond |
 | 📸 Character snapshot | Save / export the character as JSON and load it back |
 | 🎲 Mini-games (Trò chơi nhỏ) | Go, mandarin square capturing: hints, or play to win / to lose; formation and mechanism puzzles: show the answer or auto-solve; fishing, chores, kids' games: done for you; tracking, stealth, inquiry, race: show the answer or play it; casino (opt-in): hints / win for you |

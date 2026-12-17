@@ -1,16 +1,24 @@
 // 🧙 Chỉnh NPC: an NPC's realm, talent, spirit root and constitution (run.npc[id]).
-import { getLiveCharacter, getRun } from '../core/helper.js';
+import { formatNumber, getLiveCharacter, getRun } from '../core/helper.js';
 import { runAction } from '../core/actions.js';
 import {
-  GREAT_LABELS, MINOR_LABELS, TALENTS, TALENT_LABEL, constitutionText, groupTargets, npcEditError, npcIds, realmText, relationText, rootText,
+  TALENTS, TALENT_LABEL, canRaiseGroup, constitutionText, groupTargets, npcEditError, npcIds, realmText, relationText, rootText,
   setNpcConstitution, setNpcRealm, setNpcRoot, setNpcTalent,
 } from '../core/npc_edit.js';
+import { GREAT_LABELS, clampRealm, tuViNeed, tuViPercent } from '../core/realm.js';
 import { resolveElements } from '../core/spirit_root.js';
 import { toast } from '../core/env.js';
 import { panelMount } from '../ui/kit.js';
-import { constitutionPicker, spiritRootPicker } from '../ui/pickers.js';
+import { constitutionPicker, realmPicker, spiritRootPicker } from '../ui/pickers.js';
 
-const SCOPES = { giaDinh: 'Gia đình & đạo lữ', banBe: 'Bằng hữu (bằng hữu, tri kỷ, kết nghĩa)' };
+const SCOPES = {
+  giaDinh: 'Gia đình & đạo lữ', banBe: 'Bằng hữu (bằng hữu, tri kỷ, kết nghĩa)', deTu: 'Đệ tử',
+  doiThu: 'Đối thủ', keThu: 'Kẻ thù', nguoiQuen: 'Người quen khác',
+};
+const EMPTY_TEXT = {
+  giaDinh: 'Chưa có đạo lữ hay con cháu.', banBe: 'Chưa có bằng hữu, tri kỷ hay huynh đệ kết nghĩa.', deTu: 'Chưa có đệ tử.',
+  doiThu: 'Chưa có đối thủ.', keThu: 'Chưa có kẻ thù.', nguoiQuen: 'Chưa quen ai khác.',
+};
 const name = (run, id) => ((run.npc || {})[id] || {}).ten || 'người này';
 
 export default {
@@ -19,8 +27,8 @@ export default {
   actions: {
     npcCanhGioi(actEnv, arg) {
       const run = actEnv && actEnv.run;
-      const err = setNpcRealm(run, arg.id, arg.great, arg.minor);
-      return err ? 'Trainer: ' + err : `Trainer · ${name(run, arg.id)} → ${realmText(run.npc[arg.id])}`;
+      const err = setNpcRealm(run, arg.id, arg.great, arg.minor, arg.percent);
+      return err ? 'Trainer: ' + err : `Trainer · ${name(run, arg.id)} → ${realmText(run.npc[arg.id])}, tu vi ${tuViPercent(run.npc[arg.id])}%`;
     },
     npcTuChat(actEnv, arg) {
       const run = actEnv && actEnv.run;
@@ -41,7 +49,7 @@ export default {
     npcCaNhom(actEnv, arg) {
       const run = actEnv && actEnv.run;
       const n = run && run.nhanVat;
-      if (!n) return undefined;
+      if (!n || !canRaiseGroup(arg.scope)) return undefined;
       const ids = groupTargets(run, arg.scope);
       ids.forEach((id) => {
         const p = run.npc[id];
@@ -54,8 +62,8 @@ export default {
     },
   },
   mount: panelMount((el, ui) => {
-    // Family first; everyone known when there is no family yet.
-    let scope = npcIds(getRun(), 'giaDinh').length ? 'giaDinh' : 'banBe';
+    // The first group that has someone in it.
+    let scope = Object.keys(SCOPES).find((s) => npcIds(getRun(), s).length) || 'giaDinh';
     let selected = '';
     const npc = () => { const run = getRun(); return run && run.npc && run.npc[selected]; };
     const ids = () => npcIds(getRun(), scope);
@@ -70,16 +78,18 @@ export default {
     const editor = ui.region((box, r) => {
       const run = getRun();
       const list = ids();
-      if (!list.length) { box.append(r.empty({ text: scope === 'banBe' ? 'Chưa có bằng hữu, tri kỷ hay huynh đệ kết nghĩa.' : 'Chưa có đạo lữ hay con cháu.' })); return; }
+      if (!list.length) { box.append(r.empty({ text: EMPTY_TEXT[scope] })); return; }
       if (!list.includes(selected)) selected = list[0];
       // Short enough for a 300px panel: name · great realm (· relation for family).
       const label = (id) => { const p = run.npc[id]; const rel = relationText(p); return p.ten + ' · ' + (GREAT_LABELS[p.canhGioi] || '') + (rel && p.danhPhan !== 'quen_biet' ? ' · ' + rel : ''); };
-      box.append(r.select({ options: list.map((id) => ({ value: id, label: label(id) })), value: selected, onChange: (v) => { selected = v; editor.refresh(); } }));
+      // Filterable: acquaintances can be a long list.
+      box.append(r.combobox({ options: list.map((id) => ({ value: id, label: label(id) })), value: selected, onChange: (v) => { selected = v; editor.refresh(); } }));
 
       const p = run.npc[selected];
       box.append(
         r.liveRow('Quan hệ', () => (npc() ? relationText(npc()) || '—' : '—')),
         r.liveRow('Cảnh giới', () => (npc() ? realmText(npc()) : '—')),
+        r.liveRow('Tu vi', () => { const q = npc(); return q ? formatNumber(Math.floor(q.tuVi || 0)) + ' / ' + formatNumber(tuViNeed(q.canhGioi ?? 0, q.tieuCanhGioi ?? 0)) + ' (' + tuViPercent(q) + '%)' : '—'; }),
         r.liveRow('Tư chất', () => (npc() ? TALENT_LABEL[npc().phamChat] || npc().phamChat : '—')),
         r.liveRow('Linh căn', () => (npc() ? rootText(npc()) : '—')),
         r.liveRow('Thể chất', () => (npc() ? constitutionText(npc()) : '—')),
@@ -87,20 +97,21 @@ export default {
       );
 
       // Realm
-      let great = p.canhGioi ?? 0;
-      let minor = p.tieuCanhGioi ?? 0;
-      const setRealm = (g, m) => edit(selected, 'npcCanhGioi', { id: selected, great: g, minor: m }, (c) => setNpcRealm(c, selected, g, m), '🧙 ' + p.ten + ' → ' + GREAT_LABELS[g] + ' ' + MINOR_LABELS[m] + '.');
+      const realm = { great: p.canhGioi ?? 0, minor: p.tieuCanhGioi ?? 0, percent: tuViPercent(p) };
+      const setRealm = (great, minor, percent) => {
+        const to = clampRealm(great, minor);
+        edit(selected, 'npcCanhGioi', { id: selected, ...to, percent }, (c) => setNpcRealm(c, selected, to.great, to.minor, percent),
+          '🧙 ' + p.ten + ' → ' + realmText({ canhGioi: to.great, tieuCanhGioi: to.minor }) + ', tu vi ' + percent + '%.');
+      };
       box.append(
-        r.section({ title: 'Cảnh giới' }),
-        r.line(
-          r.select({ options: GREAT_LABELS.map((t, i) => ({ value: i, label: t })), value: great, onChange: (v) => { great = Number(v); } }),
-          r.select({ options: MINOR_LABELS.map((t, i) => ({ value: i, label: t })), value: minor, onChange: (v) => { minor = Number(v); } }),
-        ),
+        r.section({ title: 'Cảnh giới & tu vi' }),
+        realmPicker(r, realm),
         r.presets(
-          r.button({ text: 'Đặt cảnh giới', kind: 'chinh', onClick: () => setRealm(great, minor) }),
-          r.button({ text: 'Ngang ta', onClick: () => { const n = getLiveCharacter(); if (n) setRealm(n.canhGioi, n.tieuCanhGioi || 0); } }),
+          r.button({ text: 'Đặt cảnh giới & tu vi', kind: 'chinh', onClick: () => setRealm(realm.great, realm.minor, realm.percent) }),
+          r.button({ text: 'Ngang ta', onClick: () => { const n = getLiveCharacter(); if (n) setRealm(n.canhGioi, n.tieuCanhGioi || 0, 0); } }),
         ),
-        r.note('Đặt lại tu vi về 0 ở cảnh giới mới. Sức chiến đấu của NPC theo cảnh giới.'),
+        r.note('Kéo thanh để chọn tu vi. Đầy 100% thì sang năm người đó tự lên tiểu cảnh giới; ở Đại Viên Mãn thì tự đột phá, có thể thất bại hoặc chết. '
+          + 'Sức chiến đấu theo cảnh giới. Hạ đại cảnh giới thì thọ nguyên cũng giảm: người đã quá tuổi sẽ chết già.'),
       );
 
       // Talent
@@ -140,17 +151,22 @@ export default {
     // Rebuild when the people in the list change (met, died, realm changed by the game).
     ui.watch(() => { const run = getRun(); return ids().map((id) => id + ':' + run.npc[id].canhGioi + '.' + run.npc[id].tieuCanhGioi + ':' + run.npc[id].phamChat + ':' + JSON.stringify(run.npc[id].spiritRoot || '') + ':' + (run.npc[id].constitution || '')).join('|'); }, () => editor.refresh());
 
-    el.append(
-      ui.note('Chỉnh người thân và bạn bè: cảnh giới, tư chất, linh căn, thể chất. Chỉ áp dụng cho gia đình, đạo lữ và bằng hữu (không cho người lạ hay kẻ thù). NPC không có chỉ số riêng như nhân vật chính; sức mạnh của họ theo cảnh giới.'),
-      ui.select({ options: Object.entries(SCOPES).map(([value, label]) => ({ value, label })), value: scope, onChange: (v) => { scope = v; editor.refresh(); } }),
-      ui.presets(ui.button({
+    const groupBox = ui.region((box, r) => {
+      if (!canRaiseGroup(scope)) return;
+      box.append(r.presets(r.button({
         text: '⬆ Cả nhóm: ngang ta + thiên kiêu',
         onClick: () => {
           const count = groupTargets(getRun(), scope).length;
           if (!count) { toast('⚠ Không có ai trong nhóm có linh căn để nâng.'); return; }
           runAction('npcCaNhom', { scope }, after('🧙 Đã nâng ' + count + ' người (bỏ qua người không có linh căn).'));
         },
-      })),
+      })));
+    });
+
+    el.append(
+      ui.note('Chỉnh mọi người đã gặp: cảnh giới, tu vi, tư chất, linh căn, thể chất. NPC không có chỉ số riêng như nhân vật chính; sức mạnh của họ theo cảnh giới.'),
+      ui.select({ options: Object.entries(SCOPES).map(([value, label]) => ({ value, label })), value: scope, onChange: (v) => { scope = v; editor.refresh(); groupBox.refresh(); } }),
+      groupBox.el,
       editor.el,
     );
   }),

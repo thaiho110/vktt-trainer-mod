@@ -8,16 +8,11 @@
 //  children constitution (a thể chất id) used by inheritance. The player sees an NPC's realm through
 //  p.seen { year, slot, canhGioi, tieuCanhGioi, via }, the last time they met.
 // =========================================================================
-import { GREAT_REALM, MINOR_REALM } from './enum.js';
-import { gameModule, setNum } from './helper.js';
+import { gameModule } from './helper.js';
+import { GREAT_LABELS, MINOR_LABELS, clampRealm, tuViAt } from './realm.js';
 import { resolveElements, getSpiritRootLabel, getElementLabel } from './spirit_root.js';
 import { getConstitutionLabel, getConstitutionDef } from './constitution.js';
 import { RELATION_LABEL, knownNpcIds, lifespanTargetIds } from './npc.js';
-
-export const GREAT_LABELS = Object.values(GREAT_REALM);
-export const MINOR_LABELS = Object.values(MINOR_REALM);
-export const MAX_GREAT = GREAT_LABELS.length - 1;
-export const MAX_MINOR = MINOR_LABELS.length - 1;
 
 export const TALENTS = Object.freeze(['pham', 'kha', 'thien_tai', 'thien_kieu']);
 export const TALENT_LABEL = Object.freeze({
@@ -32,19 +27,25 @@ function isFriend(p) {
   return FRIEND_RELATIONS.includes(p.danhPhan);
 }
 
-// Only people close to the player can be edited.
-// scope 'giaDinh' (đạo lữ, con cháu, gia đình) | 'banBe' (bằng hữu, tri kỷ, kết nghĩa, not already family).
+// Everyone alive the player has met can be edited, each in one group (issue #51):
+// 'giaDinh' (đạo lữ, con cháu, gia đình) | 'banBe' (bằng hữu, tri kỷ, kết nghĩa) | 'deTu' | 'doiThu' |
+// 'keThu' (kẻ thù, tử thù) | 'nguoiQuen' (everyone else met, sư phụ included).
+const GROUP_OF_RELATION = Object.freeze({ de_tu: 'deTu', doi_thu: 'doiThu', ke_thu: 'keThu', tu_thu: 'keThu' });
+const groupOf = (p) => GROUP_OF_RELATION[p.danhPhan] || (isFriend(p) ? 'banBe' : 'nguoiQuen');
 export function npcIds(run, scope) {
   const family = lifespanTargetIds(run, 'giaDinh');
-  if (scope !== 'banBe') return family;
+  if (scope === 'giaDinh') return family;
   const fam = new Set(family);
-  return knownNpcIds(run).filter((id) => !fam.has(id) && isFriend(run.npc[id]));
+  return knownNpcIds(run).filter((id) => !fam.has(id) && groupOf(run.npc[id]) === scope);
 }
 
-export const editableNpc = (run, id) => npcIds(run, 'giaDinh').includes(id) || npcIds(run, 'banBe').includes(id);
+// Groups the "raise everyone" button works on: not the player's rivals and enemies.
+export const canRaiseGroup = (scope) => scope !== 'doiThu' && scope !== 'keThu';
+
+export const editableNpc = (run, id) => knownNpcIds(run).includes(id) || lifespanTargetIds(run, 'giaDinh').includes(id);
 
 export const realmText = (p) => (GREAT_LABELS[p.canhGioi] || 'CG ' + p.canhGioi) + ' ' + (MINOR_LABELS[p.tieuCanhGioi] || '');
-const MORE_RELATIONS = Object.freeze({ quen_biet: 'Quen biết', con: 'Con', chau: 'Cháu', doi_thu: 'Đối thủ', ke_thu: 'Kẻ thù' });
+const MORE_RELATIONS = Object.freeze({ quen_biet: 'Quen biết', con: 'Con', chau: 'Cháu', doi_thu: 'Đối thủ', ke_thu: 'Kẻ thù', tu_thu: 'Tử thù' });
 export const relationText = (p) => (p.danhPhan ? RELATION_LABEL[p.danhPhan] || MORE_RELATIONS[p.danhPhan] || p.danhPhan : '');
 export const rootText = (p) => {
   const r = p.spiritRoot;
@@ -60,14 +61,14 @@ const alive = (run, id) => {
   return p && p.song && editableNpc(run, id) ? p : null;
 };
 
-export function setNpcRealm(run, id, great, minor) {
+// percent = how full the tu vi bar is at that realm. A full bar makes the NPC advance on its next year.
+export function setNpcRealm(run, id, great, minor, percent = 0) {
   const p = alive(run, id);
   if (!p) return 'Không tìm thấy người này.';
-  const g = Math.max(0, Math.min(MAX_GREAT, Math.trunc(setNum(great))));
-  const m = Math.max(0, Math.min(MAX_MINOR, Math.trunc(setNum(minor))));
+  const { great: g, minor: m } = clampRealm(great, minor);
   p.canhGioi = g;
   p.tieuCanhGioi = m;
-  p.tuVi = 0;
+  p.tuVi = tuViAt(g, m, percent);
   // The game shows an NPC's realm as last seen (p.seen): refresh it, or the change stays hidden.
   if (p.seen && typeof p.seen === 'object') p.seen = { ...p.seen, canhGioi: g, tieuCanhGioi: m, year: run.nam ?? p.seen.year };
   return '';

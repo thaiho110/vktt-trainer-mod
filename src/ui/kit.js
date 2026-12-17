@@ -70,6 +70,9 @@ const LAYOUT_CSS = `
 .tt-input-row>.mod-kit-input{flex:1 1 0;min-width:0}
 .tt-input-row>.mod-kit-input>input{width:100%;min-width:0;box-sizing:border-box}
 .tt-input-row>.mod-kit-button,.tt-input-row>span:not(.mod-kit){flex:0 0 auto;white-space:nowrap}
+.tt-slider>.mod-kit{display:block;width:100%}
+.tt-slider>.mod-kit>*{width:100%}
+.tt-slider input[type=range]{flex:1 1 100%;width:100%;max-width:none;box-sizing:border-box}
 `;
 function ensureLayoutCss() {
   if (typeof document === 'undefined' || !document.head || document.getElementById('tt-trainer-layout')) return;
@@ -124,7 +127,7 @@ export function createUi(tt, scope) {
   });
   // In the separate window the kit's dropdown list would open in the game window: use a native select.
   const foreign = typeof document !== 'undefined' && scope.doc && scope.doc !== document;
-  if (foreign) ui.select = (props) => nativeSelect(scope.doc, props);
+  if (foreign) { ui.select = (props) => nativeSelect(scope.doc, props); ui.combobox = ui.select; }
 
   // ---- Plain DOM ------------------------------------------------------------
   ui.div = (style, ...kids) => {

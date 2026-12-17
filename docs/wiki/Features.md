@@ -280,8 +280,9 @@ it in the bag.
 - **Capture seals**: one per familiar kind (beasts/spirit beasts, gu insects, puppets, corpses, ghosts). Knock out an
   enemy of that kind with the seal's move and you capture it. The capture chance is the game's own (it depends on the
   enemy's difficulty) and no item can raise it; enemies too far above your Ngự Linh rank can't be captured.
-- **Concealment (liễm tức)**: a heart technique and a treasure, +100 liễm tức each. Liễm tức is subtracted straight
-  from the demonic aura you give off, so it hides all of it in righteous lands and makes pursuers lose your trail.
+- **Concealment (liễm tức)**: a heart technique and a treasure. **One** of them working on the grid hides **100 %** of your
+  demonic aura in righteous lands, however high your heart demon is. Each also gives +100 liễm tức, which makes pursuers
+  lose your trail.
 
 <a id="affinity"></a>
 

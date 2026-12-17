@@ -267,8 +267,8 @@ kinh mạch hoặc **Vào túi**.
 - **Ấn thu phục**: mỗi loại linh vật một ấn (yêu thú/linh thú, cổ trùng, khôi lỗi, thi khôi, âm hồn). Hạ gục địch
   đúng loại bằng chiêu của ấn thì thu phục nó. Tỉ lệ thu do game tính theo độ khó của địch, không vật phẩm nào tăng
   được; địch cảnh giới quá cao so với bậc Ngự Linh thì không thu được.
-- **Liễm tức**: một tâm pháp và một bảo vật, mỗi món +100 liễm tức. Liễm tức trừ thẳng vào ma khí tỏa ra, nên che
-  hết ma khí trước đất chính đạo và làm kẻ truy đuổi khó bám dấu.
+- **Liễm tức**: một tâm pháp và một bảo vật. Chỉ cần **một** món đặt trên kinh mạch (đang thông) là che **100 %** ma khí
+  trước đất chính đạo, dù tâm ma cao tới đâu. Mỗi món còn +100 liễm tức, làm kẻ truy đuổi khó bám dấu.
 
 <a id="hao-cam"></a>
 

@@ -2,8 +2,9 @@
 # Viết tay (không do tools/gen_god_items.mjs sinh). Phẩm 8 + di_bao, hệ vô sắc (không gây nghịch).
 # Thu phục: chiêu có `bat: true` hạ gục địch cùng loại `ngu_linh.loai` thì thu nó. Tỉ lệ thu do game tính
 # (độ khó của địch, tinh anh, cảnh giới), không vật phẩm nào tăng được — các ấn này chỉ đánh mạnh và rẻ.
-# Liễm tức: ma khí = 100 × tỉ phần ô tà − liễm tức, nên an_tuc 100 che hết ma khí, và từ ngưỡng của game
-# trở lên thì không lên Thiên Kiêu Bảng.
+# Liễm tức: ma khí = 100 × tỉ phần ô tà + tâm ma × 0,5 (đường tà) − liễm tức, không có trần, nên số an_tuc nào
+# cũng có lúc không đủ. src/core/conceal.js cho ma khí = 0 khi một món ma_liem_tuc_* đang thông trên lưới.
+# an_tuc giữ ở 100 (đủ giấu chính khí, tối đa 100): số quá lớn làm treo trò lẻn vào (mỗi 5 liễm tức = 1 hơi vẽ ra).
 
 - id: item.tien_trainer_ma_ngu_thu_an
   ten: "Vạn Thú Quy Tâm Ấn"
@@ -117,7 +118,7 @@
   linh_luc: 1
   bi_dong: { an_tuc: 100 }
   mo_ta: "Tâm pháp ma tu dùng để ẩn mình giữa đất chính đạo: khí tức thu về một điểm, ma khí không lộ ra ngoài."
-  goi_y: "Tâm pháp liễm tức do Trainer rèn — +100 liễm tức, che hết ma khí."
+  goi_y: "Tâm pháp liễm tức do Trainer rèn — che 100% ma khí, dù tâm ma cao tới đâu."
 
 - id: item.tien_trainer_ma_liem_tuc_boi
   ten: "Vô Tướng Liễm Tức Bội"
@@ -130,4 +131,4 @@
   hinh: ["X"]
   bi_dong: { an_tuc: 100 }
   mo_ta: "Ngọc bội đen không hoa văn; đeo vào thì khí tức chìm hẳn, kẻ truy đuổi khó bám dấu."
-  goi_y: "Bảo vật liễm tức do Trainer rèn — +100 liễm tức, che hết ma khí."
+  goi_y: "Bảo vật liễm tức do Trainer rèn — che 100% ma khí, dù tâm ma cao tới đâu."

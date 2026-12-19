@@ -151,6 +151,8 @@ export const BUFFS = [
   { key: 'dot_pha', ten: 'Phá Cảnh Tâm Pháp', mo: '+50% tỉ lệ đột phá đại cảnh (game kẹp tổng)', bi_dong: { dot_pha: 0.5 } },
   { key: 'tam_ma', ten: 'Thanh Tâm Chú', mo: '+90% kháng tâm ma', bi_dong: { khang_tam_ma: 0.9 } },
   { key: 'linh_luc', ten: 'Linh Hải Quyết', mo: '+50 linh lực (pháp lực ra chiêu)', linh_luc: 50 },
+  // Base linh lực is only 1–16 per turn (by realm); the game sums linh_luc linearly with no cap, max = 3× per turn.
+  { key: 'linh_luc_dai', ten: 'Vạn Linh Hải Quyết', mo: '+1000 linh lực (pháp lực ra chiêu, gần như vô tận)', linh_luc: 1000 },
   { key: 'phap_luc', ten: 'Pháp Hải Kinh', mo: '+200% pháp lực', bi_dong: { phap_luc: 2 } },
   // vu_khi_uy: the validator allows at most 0.3 per weapon kind, even at grade 8.
   { key: 'vu_khi', ten: 'Binh Hồn Quyết', mo: '+30% uy chiêu của kiếm, đao, trọng binh, ám khí (mức trần của game)', bi_dong: { vu_khi_uy: { kiem: 0.3, dao: 0.3, trong_binh: 0.3, am_khi: 0.3 } } },

@@ -3,6 +3,16 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.5.0 — 2026-12-19
+
+### Tính năng mới
+
+- Add Vạn Linh Hải Quyết, a +1000 linh lực tâm pháp (#57) (3528842)
+
+### Sửa lỗi
+
+- Declare realm 2 on grade 8 items to silence the game's content warnings (#56) (977a211)
+
 ## 1.4.0 — 2026-12-17
 
 ### Tính năng mới

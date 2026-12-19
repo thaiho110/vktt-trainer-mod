@@ -454,6 +454,12 @@ Trò chơi với bọn trẻ trong làng. **Gợi ý**: trốn tìm khoanh chỗ
 nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **Chơi thắng**: Trainer tự chơi tới khi thắng (trốn tìm mở
 đúng chỗ, bắn bi tính đường bi, đá cầu và thả diều ghi điểm vượt kỷ lục). **Nhường**: Trainer chịu thua cho bọn trẻ.
 
+### 🎵 Đi diễn: tửu lâu, hội hoa đăng, hợp tấu
+
+Đánh đàn, thổi sáo ở cả ba nơi diễn: **tửu lâu**, **hội hoa đăng**, và **Hợp tấu** với người mê nhạc. **Diễn hộ**: Trainer soạn một khúc mới
+(giữ giọng, đi liền bậc, đúng nhịp, đủ dài), chấm trước bằng chính cách chấm của game rồi diễn: được Tốt dù tay nghề
+thấp, và khách không chán vì khúc nào cũng mới. Cần mang đàn hoặc sáo.
+
 ### 👣 Truy tung
 
 <img src="images/tracking-reveal.png" alt="Lối kẻ bị truy (vàng), kế hoạch (xanh), chỗ hắn đang ở (đỏ) và hang ổ (vòng vàng)">

@@ -1,0 +1,21 @@
+{
+  "version": "1.6.0",
+  "game_version": "0.3.3",
+  "date": "2026-12-19",
+  "zip": "tien_trainer.zip",
+  "size": 146069,
+  "sha256": "c7eec6e6e3cad353d70d46a9e2709e0b3b50ade9ef0c13c35a927f98f826abbf",
+  "notes": {
+    "vi": [
+      "Trò chơi nhỏ: thêm Đi diễn · Hợp tấu, chế độ Diễn hộ soạn và diễn một khúc mới, luôn đạt Tốt.",
+      "Đi diễn: trợ thủ Diễn hộ chơi ở cả tửu lâu, hội hoa đăng và hợp tấu.",
+      "Việc vặt: Làm hộ nhặt luôn đồ giấu của việc (linh thảo dại, quặng hiếm, quyển lạ); tắt được ở \"Nhặt cả đồ hiếm\"."
+    ],
+    "en": [
+      "Auto-play performances and Hợp tấu duets",
+      "Name all three performance venues in the helper",
+      "Chore auto mode also picks up the job's hidden find"
+    ]
+  },
+  "release_url": "https://github.com/thaiho110/vktt-trainer-mod/releases/tag/v1.6.0"
+}

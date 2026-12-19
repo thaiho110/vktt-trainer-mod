@@ -14,6 +14,7 @@ const PERF = 'core/encounter/quest_mode/performance';
 const SCORE = 'core/encounter/quest_mode/performance/score';
 
 const VENUE = Object.freeze({ tavern: 'Diễn ở tửu lâu', lantern_fest: 'Diễn ở hội hoa đăng', duet: 'Hợp tấu' });
+export const VENUES = Object.keys(VENUE);
 const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 const SECONDS = 90;     // past the length the audience wants (full marks from 60 s), under the 180 s cap
 const TRIES = 12;       // tunes composed per performance; the best one is played
@@ -66,7 +67,7 @@ export function bestTune(q, salt = Date.now()) {
 
 export const perform = {
   kind: 'performance',
-  title: 'Đi diễn · Hợp tấu',
+  title: 'Đi diễn (tửu lâu, hội hoa đăng, hợp tấu)',
   modes: { off: 'Tắt', auto: 'Diễn hộ' },
   defaultMode: 'off',
   window: { side: '.qm-perf .ins-main', after: '.ins-perf' },

@@ -188,3 +188,12 @@ test('performance still plays without the game scorer', () => {
   assert.equal(perform.decide(q, 'auto').type, 'perform_finish');
   assert.match(perform.status(q, null, 'off'), /^Đi diễn:/);
 });
+
+test('performance names every venue', async () => {
+  const { VENUES } = await import('../src/core/games/performance.js');
+  assert.deepEqual(VENUES, ['tavern', 'lantern_fest', 'duet']);
+  fakeGame({ src: { 'core/encounter/quest_mode/performance': {} } });
+  const ins = { instrument: { name: 'Sáo', tier: 1 } };
+  assert.match(perform.status({ params: { venue: 'lantern_fest' }, data: ins }, null, 'auto'), /^Diễn ở hội hoa đăng: đang diễn hộ/);
+  assert.match(perform.status({ params: { venue: 'tavern' }, data: ins }, null, 'auto'), /^Diễn ở tửu lâu: đang diễn hộ/);
+});

@@ -99,7 +99,7 @@
   ten: "Vạn Linh Hải Quyết · Vô Sắc"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   hinh: ["X"]
@@ -292,7 +292,7 @@
   ten: "Vạn Linh Hải Quyết · Kim"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [kim]
   gia: 3000
   hinh: ["X"]
@@ -485,7 +485,7 @@
   ten: "Vạn Linh Hải Quyết · Mộc"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [moc]
   gia: 3000
   hinh: ["X"]
@@ -678,7 +678,7 @@
   ten: "Vạn Linh Hải Quyết · Thủy"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [thuy]
   gia: 3000
   hinh: ["X"]
@@ -871,7 +871,7 @@
   ten: "Vạn Linh Hải Quyết · Hỏa"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [hoa]
   gia: 3000
   hinh: ["X"]
@@ -1064,7 +1064,7 @@
   ten: "Vạn Linh Hải Quyết · Thổ"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [tho]
   gia: 3000
   hinh: ["X"]
@@ -1257,7 +1257,7 @@
   ten: "Vạn Linh Hải Quyết · Lôi"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [loi]
   gia: 3000
   hinh: ["X"]
@@ -1450,7 +1450,7 @@
   ten: "Vạn Linh Hải Quyết · Phong"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [phong]
   gia: 3000
   hinh: ["X"]
@@ -1643,7 +1643,7 @@
   ten: "Vạn Linh Hải Quyết · Băng"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [bang]
   gia: 3000
   hinh: ["X"]
@@ -1836,7 +1836,7 @@
   ten: "Vạn Linh Hải Quyết · Ám"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [am]
   gia: 3000
   hinh: ["X"]

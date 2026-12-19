@@ -3,6 +3,17 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.6.0 — 2026-12-19
+
+### Tính năng mới
+
+- Trò chơi nhỏ: thêm Đi diễn · Hợp tấu, chế độ Diễn hộ soạn và diễn một khúc mới, luôn đạt Tốt. (d826e0f)
+- Đi diễn: trợ thủ Diễn hộ chơi ở cả tửu lâu, hội hoa đăng và hợp tấu. (a4af60c)
+
+### Sửa lỗi
+
+- Việc vặt: Làm hộ nhặt luôn đồ giấu của việc (linh thảo dại, quặng hiếm, quyển lạ); tắt được ở "Nhặt cả đồ hiếm". (46c778d)
+
 ## 1.5.0 — 2026-12-19
 
 ### Tính năng mới

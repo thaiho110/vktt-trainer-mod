@@ -10,7 +10,7 @@
   ten: "Vạn Thú Quy Tâm Ấn"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [ngu_linh, di_bao]
@@ -30,7 +30,7 @@
   ten: "Vạn Cổ Phệ Tâm Ấn"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [ngu_linh, di_bao]
@@ -50,7 +50,7 @@
   ten: "Thiên Cơ Nhiếp Hạch Ấn"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [ngu_linh, di_bao]
@@ -70,7 +70,7 @@
   ten: "Cửu U Luyện Thi Ấn"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [ngu_linh, di_bao]
@@ -90,7 +90,7 @@
   ten: "U Minh Nhiếp Hồn Ấn"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [ngu_linh, quy, di_bao]
@@ -110,7 +110,7 @@
   ten: "Vô Tướng Liễm Tức Kinh"
   loai: cong_phap
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [liem_tuc, di_bao]
@@ -124,7 +124,7 @@
   ten: "Vô Tướng Liễm Tức Bội"
   loai: phap_khi
   pham_cap: 8
-  canh_gioi: 0
+  canh_gioi: 2
   he: [vo_sac]
   gia: 3000
   tag: [liem_tuc, di_bao]

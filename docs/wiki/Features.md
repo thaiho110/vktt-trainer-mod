@@ -474,6 +474,14 @@ capturing marks the best move as above; marbles gives the angle and power to sho
 trainer plays until it wins (opens the right spots, works out marble shots, beats the record in shuttlecock and kite
 flying). **Nhường** (let them win): the trainer gives the game to the kids.
 
+### 🎵 Đi diễn — Performances (tavern, lantern festival, duet)
+
+Playing the zither or flute at any of the three venues: a **tửu lâu** (tavern), the **hội hoa đăng** (lantern
+festival), or a **Hợp tấu** (duet) with a music lover. **Diễn hộ**
+(perform for me): the trainer composes a new tune (in key, stepwise, on the beat, long enough), checks it with the
+game's own scoring, then plays it: a Tốt (good) result even with low skill, and the audience never tires of it
+because every tune is new. You need a zither or flute.
+
 ### 👣 Truy tung — Tracking
 
 <img src="images/tracking-reveal.png" alt="The target's route (gold), the plan (green), where it is now (red) and its lair (gold ring)">

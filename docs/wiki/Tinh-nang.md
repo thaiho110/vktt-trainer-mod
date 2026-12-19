@@ -444,7 +444,9 @@ quăng** (1 / 3 / 6 / 12, mặc định 6).
 
 ### 🧹 Việc vặt
 
-Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt.").
+Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt."). Ở ba việc có
+đồ giấu, Trainer nhặt luôn: trừ sâu được gốc linh thảo dại, dò mạch quặng được khối quặng hiếm, quét Kinh Các được
+quyển lạ ngoài mục lục. Tắt ở **Nhặt cả đồ hiếm** nếu không muốn.
 
 ### 🧒 Đám trẻ
 

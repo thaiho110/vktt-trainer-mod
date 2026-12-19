@@ -10,11 +10,12 @@ import casino from '../core/games/casino.js';
 import go from '../core/games/go.js';
 import mancala from '../core/games/mancala.js';
 import { formation, mechanism } from '../core/games/puzzles.js';
+import perform from '../core/games/performance.js';
 import { chore, fishing, kids } from '../core/games/skill.js';
 import { inquiry, race, stealth, tracking } from '../core/games/quests.js';
 import { panelMount } from '../ui/kit.js';
 
-export const GAMES = [go, mancala, formation, mechanism, fishing, chore, kids, tracking, stealth, inquiry, race, casino];
+export const GAMES = [go, mancala, formation, mechanism, fishing, chore, kids, perform, tracking, stealth, inquiry, race, casino];
 GAMES.forEach(registerGame);
 
 // The goal "do one move for me" uses in each mode.

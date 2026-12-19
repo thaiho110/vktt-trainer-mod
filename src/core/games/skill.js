@@ -1,7 +1,7 @@
 // =========================================================================
 //  SKILL GAMES: CÂU CÁ (fishing), VIỆC VẶT (chores), ĐÁM TRẺ (children's games).
 //  These are played in real time inside the game's window, which then reports only the outcome to the
-//  game: fishing { type: 'fishing_cast', outcome, clean }, chores { type: 'chore_finish', score },
+//  game: fishing { type: 'fishing_cast', outcome, clean }, chores { type: 'chore_finish', score, found? },
 //  kite / shuttlecock { type: 'kids_result', score }. Auto mode reports the best outcome directly.
 //  The turn-based children's games are played for real:
 //   - ô ăn quan (data.oaq.st): the mancala search (mancala.js);
@@ -61,6 +61,19 @@ export const fishing = {
 };
 
 // ---- Việc vặt ---------------------------------------------------------------------------------
+// Three jobs hide a bonus the player can turn up while working; the game takes it with chore_finish
+// ({ found }) and the job's event gives an item for it. Auto mode reports it like a careful player would.
+export const CHORE_FIND = Object.freeze({ tru_sau: 'linh_thao', do_quang: 'quang_hiem', quet_kinh_cac: 'quyen_la' });
+const FIND_NAME = Object.freeze({ linh_thao: 'gốc linh thảo dại', quang_hiem: 'khối quặng hiếm', quyen_la: 'quyển lạ ngoài mục lục' });
+export const FINDS = Object.freeze({ 1: 'Có', 0: 'Không' });
+const findOf = (q, s) => {
+  if (q.data && q.data.found) return q.data.found;
+  if (s && String(s.finds) === '0') return '';
+  const f = CHORE_FIND[q.params && q.params.viec] || '';
+  const c = gameModule(CHORE);
+  return f && (!c || typeof c.validFind !== 'function' || c.validFind(f)) ? f : '';
+};
+
 export const chore = {
   kind: 'chore',
   title: 'Việc vặt',
@@ -73,8 +86,17 @@ export const chore = {
   myTurn: () => true,
   over: () => false,
   needsAnalysis: () => false,
-  decide: (q, goal) => (goal === 'auto' ? { type: 'chore_finish', score: 100, ...(q.data.found && { found: q.data.found }) } : null),
-  status: (q, a, mode) => (mode === 'auto' ? 'Làm hộ: xong việc với điểm tối đa.' : 'Chọn Làm hộ để xong việc ngay với điểm tối đa.'),
+  options: [{ key: 'finds', label: 'Nhặt cả đồ hiếm (linh thảo dại, quặng hiếm, quyển lạ)', choices: FINDS, def: '1' }],
+  decide(q, goal, a, s) {
+    if (goal !== 'auto') return null;
+    const found = findOf(q, s);
+    return { type: 'chore_finish', score: 100, ...(found && { found }) };
+  },
+  status(q, a, mode) {
+    const f = mode === 'auto' ? findOf(q, null) : CHORE_FIND[q.params && q.params.viec];
+    const extra = f ? ', nhặt thêm ' + FIND_NAME[f] : '';
+    return mode === 'auto' ? 'Làm hộ: xong việc với điểm tối đa' + extra + '.' : 'Chọn Làm hộ để xong việc ngay với điểm tối đa' + extra + '.';
+  },
   clear: clearMarkLayers,
 };
 

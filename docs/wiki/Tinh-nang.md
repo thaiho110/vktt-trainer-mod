@@ -444,7 +444,9 @@ quăng** (1 / 3 / 6 / 12, mặc định 6).
 
 ### 🧹 Việc vặt
 
-Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt.").
+Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thành việc với kết quả tốt nhất ("Làm tốt."). Ở ba việc có
+đồ giấu, Trainer nhặt luôn: trừ sâu được gốc linh thảo dại, dò mạch quặng được khối quặng hiếm, quét Kinh Các được
+quyển lạ ngoài mục lục. Tắt ở **Nhặt cả đồ hiếm** nếu không muốn.
 
 ### 🧒 Đám trẻ
 
@@ -453,6 +455,12 @@ Chép kinh, trừ sâu, dò mạch quặng… **Làm hộ**: Trainer hoàn thàn
 Trò chơi với bọn trẻ trong làng. **Gợi ý**: trốn tìm khoanh chỗ từng đứa trốn và ghi tên chỗ; ô ăn quan đánh dấu
 nước tốt nhất như ở trên; bắn bi ghi góc và lực nên bắn. **Chơi thắng**: Trainer tự chơi tới khi thắng (trốn tìm mở
 đúng chỗ, bắn bi tính đường bi, đá cầu và thả diều ghi điểm vượt kỷ lục). **Nhường**: Trainer chịu thua cho bọn trẻ.
+
+### 🎵 Đi diễn: tửu lâu, hội hoa đăng, hợp tấu
+
+Đánh đàn, thổi sáo ở cả ba nơi diễn: **tửu lâu**, **hội hoa đăng**, và **Hợp tấu** với người mê nhạc. **Diễn hộ**: Trainer soạn một khúc mới
+(giữ giọng, đi liền bậc, đúng nhịp, đủ dài), chấm trước bằng chính cách chấm của game rồi diễn: được Tốt dù tay nghề
+thấp, và khách không chán vì khúc nào cũng mới. Cần mang đàn hoặc sáo.
 
 ### 👣 Truy tung
 

@@ -461,7 +461,9 @@ set in **Số lần quăng** (casts: 1 / 3 / 6 / 12, default 6).
 ### 🧹 Việc vặt — Chores
 
 Copying scripture, killing pests, tracing ore veins… **Làm hộ** (do it for me): the trainer finishes the chore with
-the best result ("Làm tốt.").
+the best result ("Làm tốt."). In the three jobs with a hidden find it picks that up too: a wild spirit herb when
+killing pests, a rare ore when tracing veins, an odd scroll when sorting the library. Turn it off with **Nhặt cả đồ
+hiếm** (pick up rare finds).
 
 ### 🧒 Đám trẻ — Kids' games
 
@@ -471,6 +473,14 @@ Games with the village kids. **Gợi ý** (hint): hide-and-seek circles each kid
 capturing marks the best move as above; marbles gives the angle and power to shoot. **Chơi thắng** (play to win): the
 trainer plays until it wins (opens the right spots, works out marble shots, beats the record in shuttlecock and kite
 flying). **Nhường** (let them win): the trainer gives the game to the kids.
+
+### 🎵 Đi diễn — Performances (tavern, lantern festival, duet)
+
+Playing the zither or flute at any of the three venues: a **tửu lâu** (tavern), the **hội hoa đăng** (lantern
+festival), or a **Hợp tấu** (duet) with a music lover. **Diễn hộ**
+(perform for me): the trainer composes a new tune (in key, stepwise, on the beat, long enough), checks it with the
+game's own scoring, then plays it: a Tốt (good) result even with low skill, and the audience never tires of it
+because every tune is new. You need a zither or flute.
 
 ### 👣 Truy tung — Tracking
 

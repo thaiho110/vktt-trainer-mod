@@ -136,3 +136,55 @@ test('marbles: the best shot knocks the most marbles out without breaking', asyn
   fakeGame();
   assert.equal(await bestShot({ data: {} }), null);
 });
+
+import perform, { composeTune, tuneScore, bestTune } from '../src/core/games/performance.js';
+
+test('performance composes a stepwise major-scale tune on a steady beat', () => {
+  const notes = composeTune(42, { secs: 30, beat: 0.5 });
+  assert.ok(notes.length >= 30 && notes.length <= 60);
+  assert.ok(notes.every((x, i) => i === 0 || (x.t > notes[i - 1].t && Math.abs(x.n - notes[i - 1].n) <= 4 && x.n !== notes[i - 1].n)));
+  assert.ok(notes.every((x) => x.n >= 60 && x.n <= 84 && [0, 2, 4, 5, 7, 9, 11].includes(x.n % 12) && x.t < 30));
+  assert.deepEqual(composeTune(42, { secs: 30, beat: 0.5 }), notes);
+  assert.notDeepEqual(composeTune(43, { secs: 30, beat: 0.5 }), notes);
+});
+
+test('performance plays a fresh tune, scored with the game, and needs an instrument', () => {
+  // Fake scorer: a tune whose first note is 72 is "heard"; play is 100 for long tunes.
+  fakeGame({ src: {
+    'core/encounter/quest_mode/performance': { repeatFactor: (n) => 0.7 ** n },
+    'core/encounter/quest_mode/performance/score': {
+      analyzePerformance: (notes) => ({ play: notes.length > 100 ? 100 : 50 }),
+      tuneFingerprint: (notes) => String(notes[0].n),
+    },
+  } });
+  assert.ok(perform.available());
+  const q = { seed: 's', moves: 0, params: { venue: 'duet' }, data: { instrument: { name: 'Đàn', tier: 2 }, skill: 0.4, heard: { 72: 2 } } };
+  assert.ok(Math.abs(tuneScore(q, [{ t: 0, n: 72, d: 0.3 }]) - 24.5) < 1e-9);
+  const best = bestTune(q, 1);
+  assert.equal(best.score, 100);
+  const act = perform.decide(q, 'auto');
+  assert.equal(act.type, 'perform_finish');
+  assert.equal(act.duration, 90);
+  assert.ok(act.notes.length > 100 && act.notes.every((x) => x.t <= 90));
+  assert.equal(perform.decide(q, 'off'), null);
+  assert.ok(perform.myTurn(q));
+  assert.equal(perform.over(q), false);
+  assert.equal(perform.key(q), 's:0');
+  assert.match(perform.status(q, null, 'auto'), /^Hợp tấu: đang diễn hộ/);
+  assert.match(perform.status(q, null, 'off'), /Diễn hộ/);
+  assert.deepEqual(perform.info(q), [['Nơi diễn', 'Hợp tấu'], ['Nhạc cụ', 'Đàn · bậc 2'], ['Tay nghề', '4/10']]);
+  const bare = { ...q, params: { venue: 'tavern' }, data: { skill: 0 } };
+  assert.equal(perform.decide(bare, 'auto'), null);
+  assert.ok(!perform.myTurn(bare));
+  assert.match(perform.status(bare, null, 'auto'), /^Diễn ở tửu lâu: cần mang đàn/);
+  assert.deepEqual(perform.info(bare)[1], ['Nhạc cụ', 'không có']);
+});
+
+test('performance still plays without the game scorer', () => {
+  fakeGame({ src: { 'core/encounter/quest_mode/performance': {} } });
+  const q = { seed: 1, moves: 2, params: {}, data: { instrument: { name: 'Sáo', tier: 1 } } };
+  assert.equal(tuneScore(q, []), null);
+  assert.equal(bestTune(q, 1).score, null);
+  assert.equal(perform.decide(q, 'auto').type, 'perform_finish');
+  assert.match(perform.status(q, null, 'off'), /^Đi diễn:/);
+});

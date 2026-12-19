@@ -461,7 +461,9 @@ set in **Số lần quăng** (casts: 1 / 3 / 6 / 12, default 6).
 ### 🧹 Việc vặt — Chores
 
 Copying scripture, killing pests, tracing ore veins… **Làm hộ** (do it for me): the trainer finishes the chore with
-the best result ("Làm tốt.").
+the best result ("Làm tốt."). In the three jobs with a hidden find it picks that up too: a wild spirit herb when
+killing pests, a rare ore when tracing veins, an odd scroll when sorting the library. Turn it off with **Nhặt cả đồ
+hiếm** (pick up rare finds).
 
 ### 🧒 Đám trẻ — Kids' games
 

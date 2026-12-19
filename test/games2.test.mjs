@@ -124,6 +124,20 @@ test('chore finishes with full marks, keeping what was found', () => {
   assert.match(chore.status({}, null, 'off'), /Chọn Làm hộ/);
 });
 
+test('chore also turns up the job\'s hidden find, unless turned off', () => {
+  fakeGame({ src: { 'core/encounter/quest_mode/chore': { validFind: (f) => f !== 'quyen_la' } } });
+  const pest = { params: { viec: 'tru_sau' }, data: {} };
+  assert.deepEqual(chore.decide(pest, 'auto', null, { finds: '1' }), { type: 'chore_finish', score: 100, found: 'linh_thao' });
+  assert.deepEqual(chore.decide(pest, 'auto', null, { finds: '0' }), { type: 'chore_finish', score: 100 });
+  assert.deepEqual(chore.decide({ params: { viec: 'do_quang' }, data: {} }, 'auto', null, {}), { type: 'chore_finish', score: 100, found: 'quang_hiem' });
+  assert.deepEqual(chore.decide({ params: { viec: 'quet_kinh_cac' }, data: {} }, 'auto', null, {}), { type: 'chore_finish', score: 100 });
+  assert.deepEqual(chore.decide({ params: { viec: 'ganh_nuoc' }, data: {} }, 'auto', null, {}), { type: 'chore_finish', score: 100 });
+  assert.match(chore.status(pest, null, 'auto'), /nhặt thêm gốc linh thảo dại\.$/);
+  assert.match(chore.status({ params: { viec: 'do_quang' }, data: {} }, null, 'off'), /khối quặng hiếm\.$/);
+  fakeGame({ src: { 'core/encounter/quest_mode/chore': {} } });
+  assert.equal(chore.decide({ params: { viec: 'quet_kinh_cac' }, data: {} }, 'auto', null, {}).found, 'quyen_la');
+});
+
 test('marbles: the best shot knocks the most marbles out without breaking', async () => {
   // Aiming near angle 0 at power ≥ 0.3 takes 2 marbles; power above the safe limit breaks.
   fakeGame({ src: { 'core/encounter/quest_mode/kids/marbles': {

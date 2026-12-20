@@ -1,7 +1,7 @@
 // 🕳️ Kinh mạch: open every cell, recolour the whole grid to the linh căn, reset the tẩy tủy cap.
 import { getCharacter, setNum } from '../core/helper.js';
 import { runAction } from '../core/actions.js';
-import { countForeignCells, fillGridWithRoot, recalcGrid, tayTurns } from '../core/meridian.js';
+import { countAcupoints, countForeignCells, fillGridWithRoot, makeAllAcupoints, recalcGrid, tayTurns } from '../core/meridian.js';
 import { describeSpiritRoot } from '../core/spirit_root.js';
 import { panelMount } from '../ui/kit.js';
 
@@ -17,6 +17,10 @@ const cellsText = (n) => {
 const foreignText = (n) => {
   const c = countForeignCells(n);
   return c.foreign ? c.foreign + ' / ' + c.total + ' ô' : 'không còn (kín màu)';
+};
+const huyetText = (n) => {
+  const c = countAcupoints(n);
+  return c.huyet + (c.total ? ' / ' + c.total + ' ô' : '');
 };
 const tayText = (n) => tayTurns(n)
   .map((t) => t.name + ' ' + (t.left == null ? '?' : t.left) + '/' + (t.cap == null ? '?' : t.cap))
@@ -45,6 +49,15 @@ export default {
       if (!changed) return undefined;
       recalcGrid(n, actEnv.content);
       return `Trainer · Tẩy kinh ${changed} ô sang hệ linh căn`;
+    },
+    // Every cell (except the đan điền) becomes a huyệt khiếu: pieces on them get hệ số ×2 +0.25/huyệt.
+    huyetKhapLuoi(actEnv) {
+      const n = getCharacter(actEnv);
+      if (!n || !n.kinhMach) return undefined;
+      const added = makeAllAcupoints(n, actEnv.content);
+      if (!added) return undefined;
+      recalcGrid(n, actEnv.content);
+      return `Trainer · Khai ${added} huyệt khiếu (${huyetText(n)})`;
     },
     // Forget the used tẩy tủy count (pills work again this life) and give free recolour turns.
     hoiLuotTay(actEnv, arg) {
@@ -78,6 +91,15 @@ export default {
           const c = countForeignCells(r.nv);
           return c.foreign ? '⚠ Còn ' + c.foreign + ' ô chưa đổi được.' : '🎨 Lưới đã kín màu linh căn.';
         }),
+      })),
+
+      ui.section({ title: 'Huyệt khiếu' }),
+      ui.charRow('Ô là huyệt', huyetText),
+      ui.note('Mảnh phủ lên huyệt có hệ số ×2, mỗi huyệt phủ thêm +0,25 (mảnh 5 ô phủ toàn huyệt = ×3). '
+        + 'Biến MỌI ô (trừ đan điền) thành huyệt. Đổi linh căn / thể chất sẽ dựng lại lưới và mất các huyệt này — bấm lại sau khi đổi.'),
+      ui.line(ui.button({
+        text: '✨ Biến mọi ô thành huyệt', kind: 'chinh',
+        onClick: () => runAction('huyetKhapLuoi', {}, (r) => '✨ Huyệt khiếu: ' + huyetText(r.nv)),
       })),
 
       ui.section({ title: 'Lượt tẩy tủy (của game)' }),

@@ -157,6 +157,9 @@ and bonuses; the current one is marked. Some constitutions (Cửu Âm, Cửu U�
 - **Thông hết kinh mạch**: opens every cell, ignoring the region and opening limits, for the most room for pieces.
 - **Tô kín lưới theo linh căn**: recolours grey / off-colour cells to the nearest root element. Placed pieces stay;
   no marrow-cleansing turns are used.
+- **Biến mọi ô thành huyệt**: makes every cell except the đan điền an acupoint (huyệt). A piece on an acupoint gets
+  ×2, +0.25 per further acupoint it covers (a 5-cell piece fully on acupoints = ×3). Changing linh căn / thể chất
+  rebuilds the grid and drops them: press it again afterwards.
 - **Hồi lượt tẩy tủy**: the game limits marrow-cleansing pills per run; this clears the count and gives extra
   element-change turns so you can recolour single cells in the game's own screen.
 

@@ -153,6 +153,8 @@ lại; thể chất đang dùng được đánh dấu. Một số thể chất (
 - **Thông hết kinh mạch**: mở toàn bộ ô, bỏ qua giới hạn vùng / lượt mở, để có tối đa chỗ đặt mảnh và thần khí.
 - **Tô kín lưới theo linh căn**: đổi các ô xám / lệch màu sang hệ linh căn gần nhất. Mảnh đang đặt giữ nguyên, không
   tốn lượt tẩy tủy.
+- **Biến mọi ô thành huyệt**: biến mọi ô (trừ đan điền) thành huyệt khiếu. Mảnh phủ huyệt có hệ số ×2, mỗi huyệt phủ
+  thêm +0,25 (mảnh 5 ô phủ toàn huyệt = ×3). Đổi linh căn / thể chất sẽ dựng lại lưới và mất các huyệt này: bấm lại sau đó.
 - **Hồi lượt tẩy tủy**: game giới hạn số đan tẩy tủy mỗi kiếp; nút này xóa số đã dùng và tặng thêm lượt chuyển hệ để
   tự đổi từng ô bằng giao diện của game.
 

@@ -1,0 +1,17 @@
+{
+  "version": "1.7.0",
+  "game_version": "0.3.3",
+  "date": "2026-12-20",
+  "zip": "tien_trainer.zip",
+  "size": 146764,
+  "sha256": "c4415258a8242445a85a78a3498304b668a656606058476fc7c15c6f4e5c851f",
+  "notes": {
+    "vi": [
+      "Thêm nút \"Biến mọi ô thành huyệt\" trong bảng Kinh mạch: mọi ô (trừ đan điền) thành huyệt khiếu."
+    ],
+    "en": [
+      "Make every kinh mạch cell a huyệt khiếu"
+    ]
+  },
+  "release_url": "https://github.com/thaiho110/vktt-trainer-mod/releases/tag/v1.7.0"
+}

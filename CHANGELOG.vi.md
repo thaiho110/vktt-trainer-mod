@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.7.0 — 2026-12-20
+
+### Tính năng mới
+
+- Thêm nút "Biến mọi ô thành huyệt" trong bảng Kinh mạch: mọi ô (trừ đan điền) thành huyệt khiếu. (7af518b)
+
 ## 1.6.0 — 2026-12-19
 
 ### Tính năng mới

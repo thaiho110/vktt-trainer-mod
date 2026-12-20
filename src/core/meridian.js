@@ -67,6 +67,36 @@ export function fillGridWithRoot(n, content) {
   return targets.length;
 }
 
+// Huyệt khiếu (game: kinhMach.huyetGoc from the thể chất template + kinhMach.huyetThem extras).
+// A piece covering huyệt gets hệ số ×2, +0.25 per further huyệt it covers, no cap.
+function acupointSet(t, km) {
+  const base = Array.isArray(km.huyetGoc) ? km.huyetGoc
+    : (Array.isArray(t.huyet) ? t.huyet.flatMap((h, i) => (h ? [i] : [])) : []);
+  return new Set([...base, ...(Array.isArray(km.huyetThem) ? km.huyetThem : [])]);
+}
+
+export function countAcupoints(n, content) {
+  const t = template(n, content);
+  const km = n && n.kinhMach;
+  if (!t || !km) return { huyet: 0, total: 0 };
+  const cells = validCells(t);
+  const set = acupointSet(t, km);
+  return { huyet: cells.filter((i) => set.has(i)).length, total: cells.length };
+}
+
+// Turn every real cell (not the đan điền, like the game's add_acupoint) into a huyệt by adding it to
+// huyetThem. Returns the number of cells added. A grid rebuild (linh căn / thể chất change) drops them.
+export function makeAllAcupoints(n, content) {
+  const t = template(n, content);
+  const km = n && n.kinhMach;
+  if (!t || !km) return 0;
+  if (!Array.isArray(km.huyetThem)) km.huyetThem = [];
+  const set = acupointSet(t, km);
+  const add = validCells(t).filter((i) => !set.has(i));
+  km.huyetThem.push(...add);
+  return add.length;
+}
+
 // Rebuild the grid for the character's current linh căn + thể chất (inside an action).
 // Game parts: taoKinhMach(theChatDef, linhCan, rng, phamDef) + moVung for every realm already reached.
 // Never nangCapKinhMach (it overwrites theChat). Kept from the old grid: recolour turns, tẩy count,

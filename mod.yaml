@@ -2,7 +2,7 @@ id: tien_trainer
 name: Trainer
 version: 1.6.0
 api_version: 1
-game_version: 0.3.3
+game_version: 0.3.5
 author: VKTT Modder
 description: >-
   Bộ cheat an toàn, mỗi tính năng một panel (mở từ nút nổi "Mod"): Tài nguyên, Chỉ số & thân thể,

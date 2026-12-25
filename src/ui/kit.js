@@ -11,8 +11,8 @@ import { logRecord } from '../core/env.js';
 import { getLiveCharacter, setNum } from '../core/helper.js';
 
 const KIT_FUNCTIONS = [
-  'button', 'select', 'combobox', 'checkbox', 'radio', 'input', 'toggle', 'textarea',
-  'stepper', 'slider', 'tabs', 'collapse', 'section', 'row', 'richText', 'icon',
+  'button', 'select', 'combobox', 'segmented', 'multiSelect', 'checkbox', 'radio', 'input', 'toggle', 'textarea',
+  'stepper', 'slider', 'tabs', 'card', 'actionBar', 'collapse', 'section', 'row', 'richText', 'icon',
   'itemIcon', 'itemTile', 'itemCard', 'badge', 'progress', 'empty', 'price',
 ];
 

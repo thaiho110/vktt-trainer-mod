@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.8.0 — 2026-12-25
+
+### Tính năng mới
+
+- Adopt game 0.3.5h UI kit (segmented Thần khí picker, new kit wrappers) (#68) (193993b)
+
 ## 1.7.0 — 2026-12-20
 
 ### Tính năng mới

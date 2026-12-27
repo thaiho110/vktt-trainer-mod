@@ -105,9 +105,9 @@ export default {
       ui.note('Thêm vào túi + TỰ ĐẶT vào kinh mạch ở chỗ KHÔNG sinh nghịch, luyện hóa trọn ngay (×1,1), bỏ qua yêu cầu cảnh giới. Nếu chỗ hợp màu đều sinh nghịch thì tự đặt bản Vô sắc.'),
       ui.charRow('Màu lưới (ô đã thông)', (n) => elementsText(gridElements(n))),
       ui.charRow('Đang có', (n) => countGodItems(n) + ' thần khí'),
-      ui.radio({
+      ui.segmented({
         options: Object.entries(GOD_KINDS).map(([value, k]) => ({ value, label: k.label })),
-        value: kind, inline: true,
+        value: kind,
         onChange: (v) => { kind = v; body.refresh(); },
       }),
       body.el,

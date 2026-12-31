@@ -1,0 +1,17 @@
+{
+  "version": "1.8.1",
+  "game_version": "0.3.6",
+  "date": "2026-12-31",
+  "zip": "tien_trainer.zip",
+  "size": 146777,
+  "sha256": "92631a240206572b32681d103f85acfa7bc630de55b55a3f5ac3d789fa3e8a87",
+  "notes": {
+    "vi": [
+      "Update for game 0.3.6 (#71)"
+    ],
+    "en": [
+      "Update for game 0.3.6 (#71)"
+    ]
+  },
+  "release_url": "https://github.com/thaiho110/vktt-trainer-mod/releases/tag/v1.8.1"
+}

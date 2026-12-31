@@ -3,6 +3,12 @@
 Mọi thay đổi đáng kể của mod Trainer. Tạo tự động bởi `tools/changelog.mjs` mỗi lần phát hành.
 [English](CHANGELOG.md)
 
+## 1.8.1 — 2026-12-31
+
+### Sửa lỗi
+
+- Update for game 0.3.6 (#71) (537e640)
+
 ## 1.8.0 — 2026-12-25
 
 ### Tính năng mới
